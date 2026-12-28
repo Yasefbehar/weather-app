@@ -86,18 +86,34 @@
   .sky[data-mode="sunny"] .silhouette .land,.sky[data-mode="partly"] .silhouette .land{fill:rgba(16,74,84,.88)}
   .sky[data-mode="sunny"] .silhouette .tree,.sky[data-mode="partly"] .silhouette .tree{fill:rgba(14,84,52,.92)}
   .sky[data-mode="snow"] .silhouette .land{fill:rgba(70,98,128,.92)}
-  .sky-inner{position:relative;z-index:3;padding:22px 20px 158px}
+  .sky-inner{position:relative;z-index:3;padding:27px 20px 158px}
   @media(min-width:760px){.sky-inner{padding:30px 34px 168px}}
 
-  .toprow{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
-  .barrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
-  .barrow .unit{justify-self:start;margin-left:10px}
-  .favlabel{text-align:center;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#cfe8ff;text-shadow:0 1px 8px rgba(0,20,50,.55);margin-bottom:-4px}
-  @media(max-width:560px){.favlabel{font-size:11.5px;letter-spacing:.06em}.barrow .unit{margin-left:8px}}
+  /* Top header: the favorites title sits alone, centered and
+     balanced, clear of the top edge; below it the city pills and
+     the small separate °F/°C pill sit together on one line,
+     vertically centered as one group. */
+  .toprow{display:flex;flex-direction:column;gap:11px;align-items:center;justify-content:center}
+  /* Balanced row: the cities pill sits in the middle column, dead
+     center on the page, and the °F/°C pill sits next to it in the
+     right column. The empty left column mirrors the °F/°C side, so
+     nothing is pushed off-center. With the two city buttons equal
+     width, the gap between Oceanside and Istanbul is the exact
+     center — and "Add city" below, also centered, lands right
+     under that gap, between the two cities. */
+  .barrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;gap:10px;width:100%}
+  .barrow .cities{grid-column:2}
+  .barrow .unit{grid-column:3;justify-self:start}
+  .favlabel{text-align:center;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#cfe8ff;text-shadow:0 1px 8px rgba(0,20,50,.55);margin:0;line-height:1.2}
+  @media(max-width:560px){.favlabel{font-size:11.5px;letter-spacing:.06em}}
   .cities{display:flex;gap:6px;align-items:center;background:rgba(8,24,48,.45);border:1px solid rgba(255,255,255,.3);
     padding:5px;border-radius:999px;backdrop-filter:blur(8px);flex-wrap:wrap}
+  /* Equal-width city buttons: Oceanside and Istanbul take the same
+     space, so the gap between them is the pill's exact center. */
   .cities button{border:0;background:transparent;color:#dceeff;font-weight:700;font-size:15px;
-    padding:7px 14px;border-radius:999px;min-height:40px;min-width:132px;text-align:center;white-space:nowrap}
+    padding:7px 14px;border-radius:999px;min-height:40px;min-width:132px;text-align:center;white-space:nowrap;
+    flex:1 1 0}
   .addcity{border:1.5px dashed rgba(255,255,255,.55);background:rgba(8,24,48,.35);color:#fff;
     font-weight:700;font-size:14.5px;padding:7px 15px;border-radius:999px;min-height:40px;
     backdrop-filter:blur(8px);align-self:center}
@@ -107,8 +123,14 @@
   .cities button .ft{font-weight:800;color:#ffd9a8}
   .cities button[aria-pressed="true"]{background:#fff;color:#123a63;box-shadow:0 4px 14px rgba(0,0,0,.25)}
   .cities button[aria-pressed="true"] .ft{color:#d96c00}
-  .unit{display:flex;gap:2px;background:rgba(8,24,48,.35);border:1px solid rgba(255,255,255,.25);
-    padding:2px;border-radius:999px;flex:none;backdrop-filter:blur(8px)}
+  .unit{position:relative;display:flex;gap:2px;background:rgba(8,24,48,.35);border:1px solid rgba(255,255,255,.25);
+    padding:2px;border-radius:999px;flex:none;backdrop-filter:blur(8px);
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y;
+    transition:transform .22s ease,box-shadow .22s ease}
+  /* Press-and-hold zoom, like the fact boxes: hold the °F/°C pill
+     and it blows up big; let go and it shrinks back. */
+  .unit.zoomed{transform:scale(2.3);z-index:30;background:rgba(8,24,48,.72);
+    border-color:#fff;box-shadow:0 22px 46px rgba(0,18,40,.5)}
   .unit button{border:0;background:transparent;color:#dceeff;font-weight:700;font-size:12px;
     width:31px;padding:3px 0;border-radius:999px;min-height:26px;line-height:1}
   .unit button[aria-pressed="true"]{background:#ffb04d;color:#4a2700}
@@ -191,6 +213,23 @@
   .chip-sunrise{background:linear-gradient(135deg,#ffe9a8,#fff6d8)}
   .chip-sunset{background:linear-gradient(135deg,#ffd9bd,#ffeee0)}
   .chip-moon{background:linear-gradient(135deg,#ffdce6,#fff0f4)}
+  /* Press-and-hold zoom, for low vision: hold a fact box and it
+     blows up big; let go and it shrinks back. Boxes at the edges
+     grow inward, so a zoomed box never runs off the screen. */
+  .chip{position:relative;cursor:pointer;
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+    touch-action:pan-y;
+    transition:transform .22s ease,box-shadow .22s ease}
+  .chips .chip:nth-child(1){transform-origin:left top}
+  .chips .chip:nth-child(2){transform-origin:center top}
+  .chips .chip:nth-child(3){transform-origin:right top}
+  .chips .chip:nth-child(4){transform-origin:left bottom}
+  .chips .chip:nth-child(5){transform-origin:center bottom}
+  .chips .chip:nth-child(6){transform-origin:right bottom}
+  .chip.zoomed{transform:scale(2);z-index:30;border-color:#fff;
+    box-shadow:0 26px 54px rgba(0,18,40,.5)}
+  .chip:focus-visible{outline:3px solid #ffb04d;outline-offset:2px}
+  @media(max-width:640px){.chip.zoomed{transform:scale(2.05)}}
   /* playful icon motion */
   .chip svg .w1,.chip svg .w2,.chip svg .w3,
   .detail .label svg .w1,.detail .label svg .w2,.detail .label svg .w3{animation:windSlide 1.6s ease-in-out infinite}
@@ -218,7 +257,7 @@
     backdrop-filter:blur(8px);max-width:660px;line-height:1.45}
   .alert svg{width:24px;height:24px;flex:none;margin-top:1px}
   .alert[hidden]{display:none}
-  .updated{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:#e3f2ff;text-shadow:0 1px 8px rgba(0,20,50,.6)}
+  .updated{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:10px;font-size:14.5px;font-weight:600;color:#e3f2ff;text-shadow:0 1px 8px rgba(0,20,50,.6)}
   .updated[hidden]{display:none}
   .updated button{border:1px solid rgba(255,255,255,.45);background:rgba(8,24,48,.45);color:#fff;
     border-radius:999px;padding:7px 16px;font-size:14.5px;font-weight:700;min-height:40px;backdrop-filter:blur(8px)}
@@ -429,9 +468,11 @@
     border:1.5px solid var(--line);background:var(--card-solid);color:var(--red);font-size:17px;font-weight:900;
     line-height:1;padding:0;z-index:2}
 
-  .foot{margin-top:20px;color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.6;padding:0 4px}
+  /* Footer stack, both lines centered: "Made by Yasef" first,
+     the Open-Meteo update line directly under it. */
+  .made{text-align:center;margin:22px auto 0;font-size:16px;font-weight:700;color:var(--muted)}
+  .foot{margin:4px auto 0;max-width:760px;text-align:center;color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.6;padding:0 4px}
   .foot a{color:var(--accent);font-weight:700}
-  .made{text-align:center;margin-top:22px;font-size:16px;font-weight:700;color:var(--muted)}
 
   /* ---------- COMPACT: tab headers on the first screen, no scrolling ---------- */
   .sky{min-height:0}
@@ -442,16 +483,18 @@
     .app{padding:10px 10px 28px}
     .sky{border-radius:24px}
     .silhouette{height:54px}
-    .sky-inner{padding:13px 14px 56px}
-    .toprow{display:grid;grid-template-areas:"label add" "bar bar";
-      grid-template-columns:1fr auto;align-items:center;gap:6px 8px}
-    .favlabel{grid-area:label;text-align:left;margin:0;font-size:10.5px}
-    .barrow{grid-area:bar;grid-template-columns:auto auto;justify-content:space-between}
-    .barrow>span{display:none}
-    .barrow .unit{margin-left:6px}
-    .addcity{grid-area:add;justify-self:end;padding:4px 11px;min-height:32px;font-size:13px}
+    .sky-inner{padding:19px 14px 56px}
+    .toprow{gap:9px}
+    .favlabel{margin:0;font-size:10.5px}
+    /* Slightly tighter on phones so the balanced row — cities dead
+       center, °F/°C beside them, mirrored empty space on the left —
+       fits the screen with "Add city" centered under the gap. */
+    .barrow{gap:6px}
+    .addcity{padding:6px 9px;min-height:40px;font-size:12.5px}
     .cityhint{display:none}
-    .cities button{min-width:0;padding:6px 10px}
+    .cities{padding:3px;gap:3px}
+    .cities button{min-width:0;padding:6px 6px;font-size:12px}
+    .unit button{width:24px;font-size:10.5px}
     .place{margin-top:11px}
     .place h1{font-size:25px}
     .place .when{font-size:13.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -484,6 +527,16 @@
     .acc-chev{width:29px;height:29px;font-size:14px}
   }
 
+  /* Very narrow phones: shrink the top row a touch more so the
+     centered, balanced layout still fits without anything
+     running off the edge. */
+  @media(max-width:380px){
+    .barrow{gap:5px}
+    .cities button{padding:6px 4px;font-size:11px}
+    .unit button{width:21px;font-size:10px}
+    .addcity{padding:6px 8px;font-size:12px}
+  }
+
   /* ---------- WIDGET ---------- */
   .widget{display:none}
   html[data-hatch-view="widget"] body{background:transparent}
@@ -514,6 +567,7 @@
     .temp-card{transition:none}
     .acc.open .acc-body,.day-detail.open{animation:none}
     .acc-chev{transition:none}
+    .chip,.unit{transition:none}
   }
 </style>
 </head>
@@ -609,9 +663,8 @@
       <div class="toprow">
         <div class="favlabel">★ My two favorite cities</div>
         <div class="barrow">
-          <span aria-hidden="true"></span>
           <div class="cities" id="favBar" role="group" aria-label="Favorite cities"></div>
-          <div class="unit" id="unitToggle" role="group" aria-label="Temperature unit">
+          <div class="unit" id="unitToggle" role="group" aria-label="Temperature unit. Tap to switch, press and hold to make it bigger." title="Tap to switch · press and hold to make it big">
             <button id="btnF" aria-pressed="true">°F</button>
             <button id="btnC" aria-pressed="false">°C</button>
           </div>
@@ -653,7 +706,7 @@
     </div>
   </section>
 
-  <p class="acc-hint">Tap a section to open it — only one stays open.</p>
+  <p class="acc-hint">Hold a box above to zoom it — let go, it goes back.</p>
   <div class="accordion" id="accordion">
 
     <section class="panel acc" data-acc="hours" aria-label="Hourly forecast">
@@ -712,6 +765,8 @@
     </section>
   </div>
 
+  <!-- Footer, centered: Made by Yasef first, the Open-Meteo
+       update line directly under it, both dead center. -->
   <p class="made">Made by Yasef ❤️</p>
   <p class="foot" id="footLive">Live from Open-Meteo</p>
 </main>
@@ -1256,7 +1311,9 @@ function renderWeather(c, data){
     ? daily.precipitation_probability_max[0] : null;
   var m = moonInfo(new Date());
   function chip(cls, iconSvg, label, value){
-    return '<span class="chip ' + cls + '">' + iconSvg +
+    return '<span class="chip ' + cls + '" tabindex="0" role="button" aria-label="' +
+      esc(label + ": " + value + ". Press and hold to make it bigger.") +
+      '" title="Press and hold to make it big">' + iconSvg +
       '<span class="chip-text"><span class="chip-label">' + label + "</span><b>" +
       value + "</b></span></span>";
   }
@@ -1875,8 +1932,92 @@ $("cityName").addEventListener("click", openCityPicker);
 $("cityName").addEventListener("keydown", function(ev){
   if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openCityPicker(); }
 });
-$("btnF").addEventListener("click", function(){ setUnit("F"); });
-$("btnC").addEventListener("click", function(){ setUnit("C"); });
+/* ---------- press-and-hold zoom on the fact boxes ----------
+   Wind, Humidity, Rain today, Sunrise, Sunset and Moon blow up
+   while a finger (or mouse, or Enter/Space key) is held on them,
+   and shrink back the moment it is released. Next hours and the
+   other sections are untouched. */
+(function bindChipZoom(){
+  var box = $("chips"), held = null;
+  function release(){
+    if(held){ held.classList.remove("zoomed"); held = null; }
+  }
+  function chipOf(ev){
+    var el = ev.target;
+    while(el && el !== box){
+      if(el.classList && el.classList.contains("chip")) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  box.addEventListener("pointerdown", function(ev){
+    var chip = chipOf(ev);
+    if(!chip) return;
+    if(ev.pointerType === "mouse" && ev.button !== 0) return;
+    release();
+    held = chip;
+    chip.classList.add("zoomed");
+  });
+  /* Release anywhere — finger lifted, scroll took over, or the
+     pointer left — and the box goes back to normal size. */
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+  box.addEventListener("pointerleave", release);
+  /* No long-press menu or text selection while holding a box. */
+  box.addEventListener("contextmenu", function(ev){
+    if(chipOf(ev)) ev.preventDefault();
+  });
+  box.addEventListener("keydown", function(ev){
+    if(ev.key !== "Enter" && ev.key !== " ") return;
+    var chip = chipOf(ev);
+    if(!chip) return;
+    ev.preventDefault();
+    if(!ev.repeat){ release(); held = chip; chip.classList.add("zoomed"); }
+  });
+  box.addEventListener("keyup", function(ev){
+    if(ev.key === "Enter" || ev.key === " ") release();
+  });
+  box.addEventListener("focusout", release);
+})();
+/* ---------- °F/°C pill: quick tap switches, press-and-hold zooms ----------
+   A quick tap on °F or °C switches the unit as before. Holding a
+   finger down instead blows the whole pill up big (like the fact
+   boxes); letting go shrinks it back WITHOUT switching. */
+(function bindUnitZoom(){
+  var pill = $("unitToggle"), timer = null, zoomed = false, suppressClick = false;
+  function release(){
+    if(timer){ clearTimeout(timer); timer = null; }
+    if(zoomed){
+      zoomed = false;
+      pill.classList.remove("zoomed");
+      /* The click that follows letting go must not switch units. */
+      suppressClick = true;
+      setTimeout(function(){ suppressClick = false; }, 450);
+    }
+  }
+  pill.addEventListener("pointerdown", function(ev){
+    if(ev.pointerType === "mouse" && ev.button !== 0) return;
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(function(){
+      timer = null;
+      zoomed = true;
+      pill.classList.add("zoomed");
+    }, 280);
+  });
+  window.addEventListener("pointerup", release);
+  window.addEventListener("pointercancel", release);
+  pill.addEventListener("pointerleave", release);
+  /* No long-press menu or text selection while holding the pill. */
+  pill.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
+  $("btnF").addEventListener("click", function(){
+    if(suppressClick){ suppressClick = false; return; }
+    setUnit("F");
+  });
+  $("btnC").addEventListener("click", function(){
+    if(suppressClick){ suppressClick = false; return; }
+    setUnit("C");
+  });
+})();
 function setUnit(u){
   unit = u; saveState();
   $("btnF").setAttribute("aria-pressed", unit === "F");
