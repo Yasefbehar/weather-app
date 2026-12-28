@@ -1,0 +1,25 @@
+{
+  "name": "Weather App",
+  "short_name": "Weather",
+  "description": "Yasef's weather app \u2014 Oceanside and Istanbul first, live from Open-Meteo.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dff5e9",
+  "theme_color": "#dff5e9",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
