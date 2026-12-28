@@ -113,21 +113,19 @@
      space, so the gap between them is the pill's exact center. */
   /* Each favorite lives in its own equal-width slot, so the gap
      between the two stays dead center even if one spot is empty.
-     Under each city sits its own big orange Change button — one
-     finger push opens the drop-down panel to replace that city.
-     No tiny pencil, no press-and-hold needed. */
-  .favslot{position:relative;flex:1 1 0;min-width:198px;display:flex;flex-direction:column;gap:6px}
+     A small orange pencil sits next to each city: tap the city
+     for its weather, press and hold it to open the panel and
+     change it. The boxes stay big and easy to touch. */
+  .favslot{position:relative;flex:1 1 0;min-width:218px;display:flex}
   .cities .favbtn{border:0;background:transparent;color:#dceeff;font-weight:800;font-size:19px;
-    padding:12px 14px;border-radius:22px;min-height:58px;width:100%;text-align:center;white-space:nowrap;
+    padding:14px 12px;border-radius:22px;min-height:66px;width:100%;text-align:center;white-space:nowrap;
     display:flex;align-items:center;justify-content:center;gap:5px;
     -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}
   .cities .favbtn .fname{overflow:hidden;text-overflow:ellipsis;min-width:0}
   .cities .favbtn.empty{border:1.5px dashed rgba(255,255,255,.6);color:#fff}
-  .changefav{width:100%;min-height:57px;border:2px solid #fff;border-radius:999px;
-    background:#ffb04d;color:#4a2700;font-size:19px;font-weight:900;line-height:1.15;
-    padding:11px 10px;text-align:center;box-shadow:0 5px 14px rgba(0,18,40,.38)}
-  .changefav:active{transform:scale(.97);background:#ffcf87}
-  .changefav:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .cities .favbtn .pencil{flex:none;color:#ff9a3d;font-size:17px;font-weight:900;line-height:1;
+    text-shadow:0 1px 6px rgba(0,20,50,.45)}
+  .cities .favbtn[aria-pressed="true"] .pencil{color:#e67300;text-shadow:none}
   .addcity{border:2px dashed rgba(255,255,255,.65);background:rgba(8,24,48,.35);color:#fff;
     font-weight:800;font-size:20px;padding:13px 34px;border-radius:999px;min-height:58px;
     backdrop-filter:blur(8px);align-self:center;text-align:center;margin-inline:auto}
@@ -506,11 +504,11 @@
        fits the screen with "Add city" centered under the gap. */
     .barrow{gap:6px}
     .addcity{padding:12px 30px;min-height:56px;font-size:18.5px}
-    .cityhint{display:none}
+    .cityhint{order:5;flex:0 0 100%;font-size:13px;margin-top:0}
     .cities{padding:7px;gap:8px;border-radius:30px}
     .favslot{min-width:0}
-    .cities .favbtn{padding:11px 6px;font-size:17px;min-height:57px;gap:5px;letter-spacing:-.01em;border-radius:20px}
-    .changefav{min-height:55px;font-size:17.5px;padding:12px 6px}
+    .cities .favbtn{padding:13px 4px;font-size:16px;min-height:64px;gap:4px;letter-spacing:-.01em;border-radius:20px}
+    .cities .favbtn .pencil{font-size:14px}
     .unit button{width:36px;font-size:14.5px;min-height:38px}
     .place{margin-top:11px}
     .place h1{font-size:25px}
@@ -549,8 +547,8 @@
      running off the edge. */
   @media(max-width:380px){
     .favslot{min-width:0}
-    .cities .favbtn{padding:10px 4px;font-size:15.5px;min-height:54px}
-    .changefav{min-height:52px;font-size:16.5px}
+    .cities .favbtn{padding:12px 4px;font-size:15.5px;min-height:60px;gap:4px}
+    .cities .favbtn .pencil{font-size:14px}
     .unit button{width:32px;font-size:13.5px;min-height:36px}
     .addcity{padding:11px 22px;min-height:54px;font-size:17.5px}
   }
@@ -635,8 +633,8 @@
   <div class="w-hours" id="wHours"></div>
 </section>
 
-<!-- Change-a-favorite drop-down panel: opened by the big Change
-     button under a favorite (or by tapping an empty spot). -->
+<!-- Change-a-favorite panel: opened by pressing and holding a
+     favorite city up top (or by tapping an empty spot). -->
 <div class="favmodal" id="favModal" hidden>
   <div class="favcard" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
     <h2 id="favModalTitle">Change favorite</h2>
@@ -739,7 +737,7 @@
           </div>
         </div>
         <button class="addcity" id="addCityBtn" type="button">＋ Add city</button>
-        <div class="cityhint">Tap a city for its weather · tap its big Change button to replace it</div>
+        <div class="cityhint">Tap a city for its weather · press and hold a city ✎ to change it</div>
       </div>
 
       <div class="place">
@@ -823,7 +821,7 @@
         <span class="acc-chev" aria-hidden="true">▾</span>
       </button></h2>
       <div class="acc-body" id="acc-city-body" hidden>
-    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top. To change a favorite itself, tap the big orange Change button under it up top.</p>
+    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top. To change a favorite itself, press and hold it up top, by its orange pencil ✎.</p>
     <div class="searchrow">
       <input id="citySearch" type="search" placeholder="Type a city… e.g. Paris, Ankara, Miami" aria-label="Search for a city" autocomplete="off">
     </div>
@@ -1138,32 +1136,25 @@ function renderFavBar(){
   bar.innerHTML = favorites.map(function(c, slot){
     if(!c){
       return '<span class="favslot"><button class="favbtn empty" data-favslot="' + slot +
-        '" aria-label="Empty favorite spot. Tap to add a city here.">' +
-        '<span class="fname">＋ Add favorite</span></button>' +
-        '<button class="changefav" data-editfav="' + slot + '" aria-haspopup="dialog"' +
-        ' aria-label="Add a city to this favorite spot">＋ Add ▾</button></span>';
+        '" aria-haspopup="dialog" aria-label="Empty favorite spot. Tap to add a city here.">' +
+        '<span class="fname">＋ Add favorite</span></button></span>';
     }
     var hit = cache[c.id];
     var temp = hit ? '<span class="ft">' + deg(hit.data.current.temperature_2m) + "</span>" : "";
     return '<span class="favslot">' +
       '<button class="favbtn" data-city="' + c.id + '" data-favslot="' + slot +
       '" aria-pressed="' + (selectedId === c.id) +
-      '" aria-label="' + esc(c.name) + '. Tap for its weather. To replace it, tap the Change button below it.">' +
-      '<span class="fname">★ ' + esc(c.name) + "</span>" + temp + "</button>" +
-      '<button class="changefav" data-editfav="' + slot + '" aria-haspopup="dialog"' +
-      ' aria-label="Change the ' + esc(c.name) + ' favorite" title="Change this favorite">✎ Change ▾</button></span>';
+      '" aria-haspopup="dialog"' +
+      ' aria-label="' + esc(c.name) + '. Tap for its weather. Press and hold to change this favorite city."' +
+      ' title="Tap for weather · press and hold ✎ to change">' +
+      '<span class="fname">★ ' + esc(c.name) + "</span>" + temp +
+      '<span class="pencil" aria-hidden="true">✎</span></button></span>';
   }).join("");
   bindCityButtons(bar);
   var empties = bar.querySelectorAll(".favbtn.empty");
   for(var i = 0; i < empties.length; i++){
     empties[i].addEventListener("click", function(){
       openFavEditor(+this.getAttribute("data-favslot"));
-    });
-  }
-  var changers = bar.querySelectorAll("[data-editfav]");
-  for(var j = 0; j < changers.length; j++){
-    changers[j].addEventListener("click", function(){
-      openFavEditor(+this.getAttribute("data-editfav"));
     });
   }
 }
