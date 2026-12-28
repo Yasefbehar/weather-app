@@ -102,7 +102,7 @@
      center — and "Add city" below, also centered, lands right
      under that gap, between the two cities. */
   .barrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-    align-items:center;gap:10px;width:100%}
+    align-items:stretch;gap:10px;width:100%}
   .barrow .cities{grid-column:2}
   .barrow .unit{grid-column:3;justify-self:start}
   .favlabel{text-align:center;font-size:14.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#cfe8ff;text-shadow:0 1px 8px rgba(0,20,50,.55);margin:0;line-height:1.2}
@@ -113,19 +113,24 @@
      space, so the gap between them is the pill's exact center. */
   /* Each favorite lives in its own equal-width slot, so the gap
      between the two stays dead center even if one spot is empty.
-     A small orange pencil sits next to each city: tap the city
-     for its weather, press and hold it to open the panel and
-     change it. The boxes stay big and easy to touch. */
-  .favslot{position:relative;flex:1 1 0;min-width:218px;display:flex}
-  .cities .favbtn{border:0;background:transparent;color:#dceeff;font-weight:800;font-size:19px;
-    padding:14px 12px;border-radius:22px;min-height:66px;width:100%;text-align:center;white-space:nowrap;
-    display:flex;align-items:center;justify-content:center;gap:5px;
+     One tap on the whole city box opens a panel with two big
+     choices: show its weather, or change the city by typing.
+     No small extra button, no pressing and holding. */
+  .favslot{position:relative;flex:1 1 0;min-width:200px;display:flex;align-items:stretch;
+    border-radius:22px}
+  .favslot.selected{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .cities .favbtn{border:0;background:transparent;color:#dceeff;font-weight:800;font-size:20px;
+    padding:14px 14px;border-radius:22px;min-height:66px;flex:1 1 auto;min-width:0;width:100%;
+    text-align:center;white-space:nowrap;
+    display:flex;align-items:center;justify-content:center;gap:7px;
     -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+  .cities .favbtn:active{background:rgba(255,255,255,.18)}
+  .favslot.selected .favbtn:active{background:rgba(20,50,79,.08)}
   .cities .favbtn .fname{overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .cities .favbtn.empty{border:1.5px dashed rgba(255,255,255,.6);color:#fff}
-  .cities .favbtn .pencil{flex:none;color:#ff9a3d;font-size:17px;font-weight:900;line-height:1;
-    text-shadow:0 1px 6px rgba(0,20,50,.45)}
-  .cities .favbtn[aria-pressed="true"] .pencil{color:#e67300;text-shadow:none}
+  .cities .favbtn.empty{border:1.5px dashed rgba(255,255,255,.6);color:#fff;width:100%;
+    border-radius:22px;padding:14px 12px}
+  .cities .favbtn:focus-visible{
+    outline:3px solid #ffb04d;outline-offset:-3px}
   .addcity{border:2px dashed rgba(255,255,255,.65);background:rgba(8,24,48,.35);color:#fff;
     font-weight:800;font-size:20px;padding:13px 34px;border-radius:999px;min-height:58px;
     backdrop-filter:blur(8px);align-self:center;text-align:center;margin-inline:auto}
@@ -133,14 +138,17 @@
   .cityhint{width:100%;text-align:center;font-size:13.5px;font-weight:600;color:#cfe8ff;margin-top:-4px;
     text-shadow:0 1px 8px rgba(0,20,50,.55)}
   .cities .favbtn .ft{font-weight:800;color:#ffd9a8;flex:none}
-  .cities .favbtn[aria-pressed="true"]{background:#fff;color:#123a63;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-  .cities .favbtn[aria-pressed="true"] .ft{color:#d96c00}
-  /* °F/°C pill: comfortably sized all the time — just tap to switch.
+  .favslot.selected .favbtn{color:#123a63}
+  .favslot.selected .favbtn .ft{color:#d96c00}
+  /* °F/°C pill: on the right of the cities, same line and same
+     height as the cities bar — °F over °C in one tall pill, so
+     each is a big easy tap. Just tap to switch.
      (The press-and-hold zoom stays on the six fact boxes only.) */
-  .unit{position:relative;display:flex;gap:2px;background:rgba(8,24,48,.35);border:1px solid rgba(255,255,255,.25);
-    padding:3px;border-radius:999px;flex:none;backdrop-filter:blur(8px)}
-  .unit button{border:0;background:transparent;color:#dceeff;font-weight:800;font-size:14.5px;
-    width:39px;padding:4px 0;border-radius:999px;min-height:33px;line-height:1}
+  .unit{position:relative;display:flex;flex-direction:column;gap:2px;align-self:stretch;
+    background:rgba(8,24,48,.35);border:1px solid rgba(255,255,255,.25);
+    padding:4px;border-radius:24px;flex:none;backdrop-filter:blur(8px)}
+  .unit button{border:0;background:transparent;color:#dceeff;font-weight:800;font-size:15.5px;
+    width:46px;padding:4px 0;border-radius:18px;min-height:32px;flex:1;line-height:1}
   .unit button[aria-pressed="true"]{background:#ffb04d;color:#4a2700}
   @media(max-width:560px){
     .cities{gap:4px;padding:4px}
@@ -489,27 +497,27 @@
   .sky-inner{padding-bottom:104px}
   @media(min-width:760px){.sky-inner{padding-bottom:108px}}
   @media(max-width:640px){
-    .app{padding:10px 10px 28px}
+    .app{padding:10px 8px 28px}
     .sky{border-radius:24px}
     .silhouette{height:54px}
-    .sky-inner{padding:19px 14px 56px}
-    .toprow{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px}
-    .favlabel{flex:0 0 100%;margin:0;font-size:12px}
-    .barrow{display:contents}
-    .cities{order:2;flex:0 0 100%;width:100%}
-    .unit{order:3}
-    .addcity{order:4;margin-inline:0}
-    /* Slightly tighter on phones so the balanced row — cities dead
-       center, °F/°C beside them, mirrored empty space on the left —
-       fits the screen with "Add city" centered under the gap. */
-    .barrow{gap:6px}
-    .addcity{padding:12px 30px;min-height:56px;font-size:18.5px}
-    .cityhint{order:5;flex:0 0 100%;font-size:13px;margin-top:0}
-    .cities{padding:7px;gap:8px;border-radius:30px}
-    .favslot{min-width:0}
-    .cities .favbtn{padding:13px 4px;font-size:16px;min-height:64px;gap:4px;letter-spacing:-.01em;border-radius:20px}
-    .cities .favbtn .pencil{font-size:14px}
-    .unit button{width:36px;font-size:14.5px;min-height:38px}
+    .sky-inner{padding:19px 10px 56px}
+    .toprow{flex-direction:column;align-items:stretch;gap:9px}
+    .favlabel{margin:0;font-size:12px}
+    /* One line, same height: the two cities, then °F/°C in its
+       tall pill on the right. "Add city" sits centered below. */
+    .barrow{display:flex;align-items:stretch;gap:8px;width:100%}
+    .cities{flex:1 1 auto;min-width:0;padding:5px;gap:6px;border-radius:26px}
+    .unit{flex:none;border-radius:22px;padding:4px}
+    .unit button{width:44px;font-size:15px;min-height:30px;border-radius:16px}
+    .addcity{align-self:center;margin-inline:auto;padding:12px 30px;min-height:56px;font-size:18.5px}
+    .cityhint{font-size:13px;margin-top:0}
+    .favslot{min-width:0;border-radius:20px}
+    /* Name on its own line, temperature under it. The whole
+       box is the one tap target. */
+    .cities .favbtn{flex-direction:column;justify-content:center;gap:1px;line-height:1.15;
+      padding:9px 6px;font-size:16.5px;min-height:64px;letter-spacing:-.01em;border-radius:20px}
+    .cities .favbtn .ft{font-size:14.5px}
+    .cities .favbtn.empty{flex-direction:row;border-radius:20px;padding:13px 4px}
     .place{margin-top:11px}
     .place h1{font-size:25px}
     .place .when{font-size:13.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -542,14 +550,13 @@
     .acc-chev{width:29px;height:29px;font-size:14px}
   }
 
-  /* Very narrow phones: shrink the top row a touch more so the
-     centered, balanced layout still fits without anything
-     running off the edge. */
+  /* Very narrow phones: shrink the words a touch so the top row
+     still fits — the city box stays a big tap target. */
   @media(max-width:380px){
     .favslot{min-width:0}
-    .cities .favbtn{padding:12px 4px;font-size:15.5px;min-height:60px;gap:4px}
-    .cities .favbtn .pencil{font-size:14px}
-    .unit button{width:32px;font-size:13.5px;min-height:36px}
+    .cities .favbtn{padding:8px 5px;font-size:15px;min-height:60px}
+    .cities .favbtn.empty{padding:12px 4px}
+    .unit button{width:42px;font-size:14.5px}
     .addcity{padding:11px 22px;min-height:54px;font-size:17.5px}
   }
 
@@ -567,6 +574,15 @@
   .favcard h2{margin:0;font-size:28px;font-weight:900;line-height:1.25}
   .favcard .favsub{margin:9px auto 0;max-width:400px;font-size:17px;font-weight:600;
     color:var(--muted);line-height:1.5}
+  .favchoice{display:grid;gap:12px;margin-top:20px}
+  .favchoice[hidden],.favchange[hidden]{display:none}
+  .favbig{width:100%;border-radius:20px;padding:18px 16px;min-height:88px;
+    font-size:23px;font-weight:900;line-height:1.3;color:var(--ink);text-align:center}
+  .favbig small{display:block;font-size:16px;font-weight:700;color:var(--muted);margin-top:3px}
+  .favbig-weather{border:2px solid var(--pb-mint);background:linear-gradient(180deg,var(--p-mint),var(--card-solid))}
+  .favbig-change{border:2px solid var(--pb-peach);background:linear-gradient(180deg,var(--p-peach),var(--card-solid))}
+  .favbig:active{filter:brightness(.96)}
+  .favbig:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .favtype-label{display:block;margin-top:18px;font-size:20px;font-weight:900;color:var(--ink)}
   .favcard input{width:100%;margin-top:9px;font:inherit;font-size:22px;font-weight:700;color:var(--ink);
     background:var(--card-solid);border:3px solid #ffb04d;border-radius:18px;
@@ -633,18 +649,25 @@
   <div class="w-hours" id="wHours"></div>
 </section>
 
-<!-- Change-a-favorite panel: opened by pressing and holding a
-     favorite city up top (or by tapping an empty spot). -->
+<!-- Favorite-city panel: one tap on a city up top opens it,
+     with two big choices — show its weather, or change the
+     city by typing a new name. -->
 <div class="favmodal" id="favModal" hidden>
   <div class="favcard" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
-    <h2 id="favModalTitle">Change favorite</h2>
+    <h2 id="favModalTitle">Favorite city</h2>
     <p class="favsub" id="favModalSub"></p>
-    <label class="favtype-label" for="favSearch">⌨️ Type the city name here:</label>
-    <input id="favSearch" type="search" placeholder="Paris, Ankara, Miami…"
-      aria-label="Type a city name. Matching cities appear right away below; tap one to put it in this favorite spot."
-      autocomplete="off" autocapitalize="words" enterkeyhint="search">
-    <div class="favlist" id="favList" aria-live="polite"></div>
-    <button class="favremove" id="favRemove" type="button" hidden></button>
+    <div class="favchoice" id="favChoice">
+      <button class="favbig favbig-weather" id="favShowWeather" type="button"></button>
+      <button class="favbig favbig-change" id="favChangeCity" type="button"></button>
+    </div>
+    <div class="favchange" id="favChange" hidden>
+      <label class="favtype-label" for="favSearch">⌨️ Type the city name here:</label>
+      <input id="favSearch" type="search" placeholder="Paris, Ankara, Miami…"
+        aria-label="Type a city name. Matching cities appear right away below; tap one to put it in this favorite spot."
+        autocomplete="off" autocapitalize="words" enterkeyhint="search">
+      <div class="favlist" id="favList" aria-live="polite"></div>
+      <button class="favremove" id="favRemove" type="button" hidden></button>
+    </div>
     <button class="favcancel" id="favCancel" type="button">Cancel — keep it as it is</button>
   </div>
 </div>
@@ -737,7 +760,7 @@
           </div>
         </div>
         <button class="addcity" id="addCityBtn" type="button">＋ Add city</button>
-        <div class="cityhint">Tap a city for its weather · press and hold a city ✎ to change it</div>
+        <div class="cityhint">Tap a city — then choose: show its weather, or change it</div>
       </div>
 
       <div class="place">
@@ -821,7 +844,7 @@
         <span class="acc-chev" aria-hidden="true">▾</span>
       </button></h2>
       <div class="acc-body" id="acc-city-body" hidden>
-    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top. To change a favorite itself, press and hold it up top, by its orange pencil ✎.</p>
+    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top. To change a favorite itself, tap that city up top and choose “Change city”.</p>
     <div class="searchrow">
       <input id="citySearch" type="search" placeholder="Type a city… e.g. Paris, Ankara, Miami" aria-label="Search for a city" autocomplete="off">
     </div>
@@ -866,7 +889,7 @@ var added = [], selectedId = "oceanside", unit = "F";
    the app opens on it. */
 var favorites = FAVORITES.slice();
 var lastTempStr = "";
-var cache = {}; /* id -> {data, at} — prefilled from the baked saved */
+var cache = {}; /* id -> {data, at} — prefilled from saved numbers */
 Object.keys(SAVED.cities).forEach(function(id){ cache[id] = { data:SAVED.cities[id], at:Date.now() }; });
 var STORE_KEY = "yasef-weather-v1";
 
@@ -1141,19 +1164,19 @@ function renderFavBar(){
     }
     var hit = cache[c.id];
     var temp = hit ? '<span class="ft">' + deg(hit.data.current.temperature_2m) + "</span>" : "";
-    return '<span class="favslot">' +
-      '<button class="favbtn" data-city="' + c.id + '" data-favslot="' + slot +
-      '" aria-pressed="' + (selectedId === c.id) +
+    /* One tap on the whole city box opens the panel with two
+       big choices: show its weather, or change the city. */
+    return '<span class="favslot' + (selectedId === c.id ? " selected" : "") + '">' +
+      '<button class="favbtn" data-favslot="' + slot +
       '" aria-haspopup="dialog"' +
-      ' aria-label="' + esc(c.name) + '. Tap for its weather. Press and hold to change this favorite city."' +
-      ' title="Tap for weather · press and hold ✎ to change">' +
-      '<span class="fname">★ ' + esc(c.name) + "</span>" + temp +
-      '<span class="pencil" aria-hidden="true">✎</span></button></span>';
+      ' aria-label="' + esc(c.name) + '. Tap to choose: show its weather, or change the city."' +
+      ' title="Tap ' + esc(c.name) + '">' +
+      '<span class="fname">' + esc(c.name) + "</span>" + temp +
+      '</button></span>';
   }).join("");
-  bindCityButtons(bar);
-  var empties = bar.querySelectorAll(".favbtn.empty");
-  for(var i = 0; i < empties.length; i++){
-    empties[i].addEventListener("click", function(){
+  var favBtns = bar.querySelectorAll(".favbtn");
+  for(var i = 0; i < favBtns.length; i++){
+    favBtns[i].addEventListener("click", function(){
       openFavEditor(+this.getAttribute("data-favslot"));
     });
   }
@@ -1164,38 +1187,50 @@ var favEditSlot = 0;
 function openFavEditor(slot){
   favEditSlot = slot;
   var cur = favorites[slot];
-  $("favModalTitle").textContent = cur ? "Change ★ " + cur.name : "Add a favorite city";
-  $("favModalSub").textContent =
-    (slot === 0 ? "This is your main city — the app opens on it. " : "") +
-    (cur ? "Type a city name and matching cities appear right away — tap one and it takes " +
-           cur.name + "'s spot at the top. Or remove " + cur.name + " and leave the spot empty for now."
-         : "Type a city name and matching cities appear right away — tap one and it goes in this spot at the top.") +
-    " Your choice stays saved on this device.";
+  $("favSearch").value = "";
+  renderFavChoices("");
   var rm = $("favRemove");
   rm.hidden = !cur;
   if(cur) rm.textContent = "Remove " + cur.name + " from favorites";
   $("favCancel").textContent = cur ? "Cancel — keep " + cur.name : "Cancel";
-  $("favSearch").value = "";
-  renderFavChoices("");
+  if(cur){
+    /* First the two big choices. Typing stays hidden until
+       "Change city" is tapped. */
+    $("favModalTitle").textContent = "★ " + cur.name;
+    $("favModalSub").textContent = "What do you want to do?";
+    $("favShowWeather").innerHTML = "☀️ Show weather<small>See " + esc(cur.name) + " weather now</small>";
+    $("favChangeCity").innerHTML = "⌨️ Change city<small>Type a different city name</small>";
+    $("favChoice").hidden = false;
+    $("favChange").hidden = true;
+  }else{
+    showFavChange();
+  }
   $("favModal").hidden = false;
 }
+function showFavChange(){
+  var cur = favorites[favEditSlot];
+  $("favModalTitle").textContent = cur ? "Change ★ " + cur.name : "Add a favorite city";
+  $("favModalSub").textContent =
+    (favEditSlot === 0 ? "This is your main city — the app opens on it. " : "") +
+    (cur ? "Type a city name and matching cities appear right away — tap one and it takes " +
+           cur.name + "'s spot at the top. Or remove " + cur.name + " and leave the spot empty for now."
+         : "Type a city name and matching cities appear right away — tap one and it goes in this spot at the top.") +
+    " Your choice stays saved on this device.";
+  $("favChoice").hidden = true;
+  $("favChange").hidden = false;
+}
 function closeFavEditor(){ $("favModal").hidden = true; }
-var favSearchToken = 0, favSearchTimer = null;
-/* Accent-insensitive matching, so "istanbul" finds İstanbul. */
 function normCity(s){
   return String(s || "").toLowerCase().replace(/ı/g, "i")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
+var favSearchToken = 0, favSearchTimer = null;
 function sortByPrefix(list, q){
   if(!q) return list;
-  return list.slice().sort(function(a, b){
-    var as = normCity(a.name).indexOf(q) === 0 ? 0 : 1;
-    var bs = normCity(b.name).indexOf(q) === 0 ? 0 : 1;
-    return as - bs;
+  return list.slice().sort(function(a,b){
+    return (normCity(a.name).indexOf(q)===0?0:1)-(normCity(b.name).indexOf(q)===0?0:1);
   });
 }
-/* Typing shows matching cities right away: popular cities instantly,
-   then live Open-Meteo geocoding adds any other city in the world. */
 function renderFavChoices(raw){
   var q = normCity(raw).trim();
   var other = favorites[1 - favEditSlot];
@@ -1209,7 +1244,7 @@ function renderFavChoices(raw){
   clearTimeout(favSearchTimer);
   if(!q || q.length < 2) return;
   favSearchTimer = setTimeout(function(){
-    geocodeCities(raw.trim()).then(function(remote){
+    geocodeCities(String(raw).trim()).then(function(remote){
       if(token !== favSearchToken) return;
       remote = remote.filter(function(c){ return !(other && c.id === other.id); });
       renderFavList(mergeCities(local, remote), q);
@@ -1264,6 +1299,18 @@ function removeFavorite(slot){
 $("favSearch").addEventListener("input", function(){
   renderFavChoices(this.value);
 });
+$("favShowWeather").addEventListener("click", function(){
+  var cur = favorites[favEditSlot];
+  closeFavEditor();
+  if(cur){
+    selectCity(cur.id, true);
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+});
+$("favChangeCity").addEventListener("click", function(){
+  showFavChange();
+  $("favSearch").focus();
+});
 $("favRemove").addEventListener("click", function(){ removeFavorite(favEditSlot); });
 $("favCancel").addEventListener("click", closeFavEditor);
 $("favModal").addEventListener("click", function(ev){
@@ -1272,32 +1319,9 @@ $("favModal").addEventListener("click", function(ev){
 document.addEventListener("keydown", function(ev){
   if(ev.key === "Escape" && !$("favModal").hidden) closeFavEditor();
 });
-/* Press-and-hold a favorite to change it. A quick tap still just
-   shows that city's weather; the click after a hold is swallowed. */
-(function bindFavHold(){
-  var bar = $("favBar"), timer = null, suppressClick = false;
-  function clearTimer(){ if(timer){ clearTimeout(timer); timer = null; } }
-  bar.addEventListener("pointerdown", function(ev){
-    if(ev.pointerType === "mouse" && ev.button !== 0) return;
-    var btn = ev.target.closest ? ev.target.closest(".favbtn[data-city]") : null;
-    if(!btn) return;
-    clearTimer();
-    var slot = +btn.getAttribute("data-favslot");
-    timer = setTimeout(function(){
-      timer = null;
-      suppressClick = true;
-      setTimeout(function(){ suppressClick = false; }, 600);
-      openFavEditor(slot);
-    }, 550);
-  });
-  window.addEventListener("pointerup", clearTimer);
-  window.addEventListener("pointercancel", clearTimer);
-  bar.addEventListener("pointerleave", clearTimer);
-  bar.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
-  bar.addEventListener("click", function(ev){
-    if(suppressClick){ suppressClick = false; ev.stopPropagation(); ev.preventDefault(); }
-  }, true);
-})();
+/* One plain tap on a favorite city (bound in renderFavBar)
+   opens the panel instantly — no press-and-hold, no small
+   extra button. Then: "Show weather" or "Change city". */
 function bindCityButtons(container, closeAfter){
   var btns = container.querySelectorAll("[data-city]");
   for(var i = 0; i < btns.length; i++){
@@ -1485,7 +1509,7 @@ function renderSelected(fetchIt){
 }
 
 /* One day's detail: real hour-by-hour where the data has it (live fetch
-   covers all 8 days; saved fallback about 24 hours). No invented hours. */
+   covers all 8 days; saved fallback about 24 hours) — no invented hours. */
 function dayDetailHtml(data, d){
   var daily = data.daily, hourly = data.hourly;
   var dateStr = daily.time[d];
