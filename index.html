@@ -111,33 +111,43 @@
     padding:5px;border-radius:999px;backdrop-filter:blur(8px);flex-wrap:wrap}
   /* Equal-width city buttons: Oceanside and Istanbul take the same
      space, so the gap between them is the pill's exact center. */
-  .cities button{border:0;background:transparent;color:#dceeff;font-weight:700;font-size:15px;
-    padding:7px 14px;border-radius:999px;min-height:40px;min-width:132px;text-align:center;white-space:nowrap;
-    flex:1 1 0}
-  .addcity{border:1.5px dashed rgba(255,255,255,.55);background:rgba(8,24,48,.35);color:#fff;
-    font-weight:700;font-size:14.5px;padding:7px 15px;border-radius:999px;min-height:40px;
-    backdrop-filter:blur(8px);align-self:center}
+  /* Each favorite lives in its own equal-width slot, so the gap
+     between the two stays dead center even if one spot is empty.
+     A little orange pencil on each one opens the change panel;
+     press-and-hold on the city does the same. */
+  .favslot{position:relative;flex:1 1 0;min-width:152px;display:flex}
+  .cities .favbtn{border:0;background:transparent;color:#dceeff;font-weight:700;font-size:15px;
+    padding:7px 10px;border-radius:999px;min-height:40px;width:100%;text-align:center;white-space:nowrap;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+  .cities .favbtn .fname{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .cities .favbtn.empty{border:1.5px dashed rgba(255,255,255,.6);color:#fff}
+  .editfav{position:absolute;top:-8px;right:-5px;z-index:2;width:25px;height:25px;min-height:25px;
+    border-radius:50%;border:1.5px solid #fff;background:#ffb04d;color:#4a2700;
+    font-size:12.5px;font-weight:900;line-height:1;padding:0;
+    box-shadow:0 3px 9px rgba(0,18,40,.4)}
+  .editfav:active{transform:scale(.92)}
+  .addcity{border:2px dashed rgba(255,255,255,.65);background:rgba(8,24,48,.35);color:#fff;
+    font-weight:800;font-size:20px;padding:13px 34px;border-radius:999px;min-height:58px;
+    backdrop-filter:blur(8px);align-self:center;text-align:center;margin-inline:auto}
   .addcity:active{background:rgba(255,255,255,.25)}
   .cityhint{width:100%;text-align:center;font-size:13.5px;font-weight:600;color:#cfe8ff;margin-top:-4px;
     text-shadow:0 1px 8px rgba(0,20,50,.55)}
-  .cities button .ft{font-weight:800;color:#ffd9a8}
-  .cities button[aria-pressed="true"]{background:#fff;color:#123a63;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-  .cities button[aria-pressed="true"] .ft{color:#d96c00}
+  .cities .favbtn .ft{font-weight:800;color:#ffd9a8;flex:none}
+  .cities .favbtn[aria-pressed="true"]{background:#fff;color:#123a63;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .cities .favbtn[aria-pressed="true"] .ft{color:#d96c00}
+  /* °F/°C pill: comfortably sized all the time — just tap to switch.
+     (The press-and-hold zoom stays on the six fact boxes only.) */
   .unit{position:relative;display:flex;gap:2px;background:rgba(8,24,48,.35);border:1px solid rgba(255,255,255,.25);
-    padding:2px;border-radius:999px;flex:none;backdrop-filter:blur(8px);
-    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y;
-    transition:transform .22s ease,box-shadow .22s ease}
-  /* Press-and-hold zoom, like the fact boxes: hold the °F/°C pill
-     and it blows up big; let go and it shrinks back. */
-  .unit.zoomed{transform:scale(2.3);z-index:30;background:rgba(8,24,48,.72);
-    border-color:#fff;box-shadow:0 22px 46px rgba(0,18,40,.5)}
-  .unit button{border:0;background:transparent;color:#dceeff;font-weight:700;font-size:12px;
-    width:31px;padding:3px 0;border-radius:999px;min-height:26px;line-height:1}
+    padding:3px;border-radius:999px;flex:none;backdrop-filter:blur(8px)}
+  .unit button{border:0;background:transparent;color:#dceeff;font-weight:800;font-size:14.5px;
+    width:39px;padding:4px 0;border-radius:999px;min-height:33px;line-height:1}
   .unit button[aria-pressed="true"]{background:#ffb04d;color:#4a2700}
   @media(max-width:560px){
     .cities{gap:4px;padding:4px}
-    .cities button{font-size:13px;padding:6px 8px;min-height:38px;min-width:104px}
-    .unit button{width:26px;font-size:11px;min-height:24px}
+    .favslot{min-width:118px}
+    .cities .favbtn{font-size:13px;padding:6px 8px;min-height:38px}
+    .unit button{width:33px;font-size:13px;min-height:30px}
   }
 
   .place{margin-top:28px}
@@ -490,11 +500,13 @@
        center, °F/°C beside them, mirrored empty space on the left —
        fits the screen with "Add city" centered under the gap. */
     .barrow{gap:6px}
-    .addcity{padding:6px 9px;min-height:40px;font-size:12.5px}
+    .addcity{padding:12px 30px;min-height:56px;font-size:18.5px}
     .cityhint{display:none}
     .cities{padding:3px;gap:3px}
-    .cities button{min-width:0;padding:6px 6px;font-size:12px}
-    .unit button{width:24px;font-size:10.5px}
+    .favslot{min-width:108px}
+    .cities .favbtn{padding:6px 3px;font-size:12px;gap:3px;letter-spacing:-.01em}
+    .editfav{width:23px;height:23px;min-height:23px;top:-7px;right:-4px;font-size:11.5px}
+    .unit button{width:28px;font-size:12.5px;min-height:29px}
     .place{margin-top:11px}
     .place h1{font-size:25px}
     .place .when{font-size:13.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -532,10 +544,42 @@
      running off the edge. */
   @media(max-width:380px){
     .barrow{gap:5px}
-    .cities button{padding:6px 4px;font-size:11px}
-    .unit button{width:21px;font-size:10px}
-    .addcity{padding:6px 8px;font-size:12px}
+    .favslot{min-width:100px}
+    .cities .favbtn{padding:6px 4px;font-size:11px}
+    .unit button{width:24px;font-size:11.5px;min-height:27px}
+    .addcity{padding:11px 26px;min-height:52px;font-size:17px}
   }
+
+  /* ---------- CHANGE-A-FAVORITE PANEL ---------- */
+  .favmodal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+    padding:18px;background:rgba(8,24,48,.55);backdrop-filter:blur(4px)}
+  .favmodal[hidden]{display:none}
+  .favcard{width:100%;max-width:450px;max-height:min(88dvh,760px);overflow-y:auto;
+    background:linear-gradient(180deg,var(--p-mint),var(--card-solid));color:var(--ink);
+    border:1.5px solid var(--pb-mint);border-radius:26px;padding:22px 20px 20px;
+    box-shadow:0 30px 70px rgba(0,18,40,.5);text-align:center}
+  .favcard h2{margin:0;font-size:23px;font-weight:900;line-height:1.25}
+  .favcard .favsub{margin:8px auto 0;max-width:360px;font-size:15px;font-weight:600;
+    color:var(--muted);line-height:1.5}
+  .favcard input{width:100%;margin-top:16px;font:inherit;font-size:17px;font-weight:600;color:var(--ink);
+    background:var(--card-solid);border:2px solid var(--pb-mint);border-radius:16px;
+    padding:13px 16px;min-height:52px;text-align:center}
+  .favcard input:focus{outline:3px solid var(--accent);outline-offset:1px}
+  .favlist{display:grid;gap:9px;margin-top:14px}
+  .favlist button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    border:1.5px solid var(--pb-mint);background:var(--card-solid);color:var(--ink);
+    border-radius:16px;padding:12px 15px;font-size:16.5px;font-weight:800;line-height:1.35}
+  .favlist button:nth-child(4n+2){border-color:var(--pb-peach);background:var(--p-peach)}
+  .favlist button:nth-child(4n+3){border-color:var(--pb-lav);background:var(--p-lav)}
+  .favlist button:nth-child(4n){border-color:var(--pb-butter);background:var(--p-butter)}
+  .favlist button small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;margin-top:1px}
+  .favlist button .ftp{margin-left:auto;font-size:20px;font-weight:900;flex:none}
+  .favlist button[disabled]{opacity:.65;cursor:default}
+  .favlist .empty{margin:4px 2px}
+  .favremove{width:100%;margin-top:16px;border:1.5px solid var(--pb-rose);background:var(--p-rose);
+    color:var(--red);border-radius:16px;padding:13px 16px;font-size:16px;font-weight:800}
+  .favcancel{width:100%;margin-top:9px;border:1.5px solid var(--line);background:transparent;
+    color:var(--ink);border-radius:16px;padding:12px 16px;font-size:16px;font-weight:800}
 
   /* ---------- WIDGET ---------- */
   .widget{display:none}
@@ -567,7 +611,7 @@
     .temp-card{transition:none}
     .acc.open .acc-body,.day-detail.open{animation:none}
     .acc-chev{transition:none}
-    .chip,.unit{transition:none}
+    .chip{transition:none}
   }
 </style>
 </head>
@@ -581,6 +625,20 @@
   <div class="w-sub" id="wSub"></div>
   <div class="w-hours" id="wHours"></div>
 </section>
+
+<!-- Change-a-favorite panel: opened by the ✎ on a favorite, by
+     press-and-hold on it, or by tapping an empty favorite spot. -->
+<div class="favmodal" id="favModal" hidden>
+  <div class="favcard" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+    <h2 id="favModalTitle">Change favorite</h2>
+    <p class="favsub" id="favModalSub"></p>
+    <input id="favSearch" type="search" placeholder="Type a city… e.g. Paris, Ankara, Miami"
+      aria-label="Search for a city to put in this favorite spot" autocomplete="off">
+    <div class="favlist" id="favList" aria-live="polite"></div>
+    <button class="favremove" id="favRemove" type="button" hidden></button>
+    <button class="favcancel" id="favCancel" type="button">Cancel — keep it as it is</button>
+  </div>
+</div>
 
 <main class="app">
 
@@ -664,13 +722,13 @@
         <div class="favlabel">★ My two favorite cities</div>
         <div class="barrow">
           <div class="cities" id="favBar" role="group" aria-label="Favorite cities"></div>
-          <div class="unit" id="unitToggle" role="group" aria-label="Temperature unit. Tap to switch, press and hold to make it bigger." title="Tap to switch · press and hold to make it big">
+          <div class="unit" id="unitToggle" role="group" aria-label="Temperature unit. Tap °F or °C to switch." title="Tap to switch">
             <button id="btnF" aria-pressed="true">°F</button>
             <button id="btnC" aria-pressed="false">°C</button>
           </div>
         </div>
         <button class="addcity" id="addCityBtn" type="button">＋ Add city</button>
-        <div class="cityhint">Tap a city to see its weather · ＋ Add city to search for another</div>
+        <div class="cityhint">Tap a city for its weather · hold it, or tap its ✎, to change it</div>
       </div>
 
       <div class="place">
@@ -754,7 +812,7 @@
         <span class="acc-chev" aria-hidden="true">▾</span>
       </button></h2>
       <div class="acc-body" id="acc-city-body" hidden>
-    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top.</p>
+    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top. To change a favorite itself, hold it up top or tap its little ✎.</p>
     <div class="searchrow">
       <input id="citySearch" type="search" placeholder="Type a city… e.g. Paris, Ankara, Miami" aria-label="Search for a city" autocomplete="off">
     </div>
@@ -793,8 +851,13 @@ var SAVED = {"as_of":"2026-12-28T17:20:00-05:00","cities":{"oceanside":{"timezon
 var SAVED_LABEL = "Monday, Dec 28, 2026 at 5:15 PM ET";
 
 var added = [], selectedId = "oceanside", unit = "F";
+/* The two favorite spots up top. Oceanside + İstanbul to start;
+   either spot can be changed to another city, or emptied, and the
+   choice stays saved on this device. Spot 1 is the main city:
+   the app opens on it. */
+var favorites = FAVORITES.slice();
 var lastTempStr = "";
-var cache = {}; /* id -> {data, at} — prefilled from the baked saved numbers */
+var cache = {}; /* id -> {data, at} — prefilled from the baked saved */
 Object.keys(SAVED.cities).forEach(function(id){ cache[id] = { data:SAVED.cities[id], at:Date.now() }; });
 var STORE_KEY = "yasef-weather-v1";
 
@@ -805,25 +868,53 @@ function t(f){ return unit === "F" ? Math.round(f) : Math.round((f - 32) * 5 / 9
 function deg(f){ return t(f) + "°"; }
 
 function saveState(){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify({ added:added, selectedId:selectedId, unit:unit })); }catch(e){}
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(
+    { added:added, favorites:favorites, selectedId:selectedId, unit:unit })); }catch(e){}
+}
+function cleanCity(c){
+  if(!c || !c.id || !c.name || typeof c.lat !== "number" || typeof c.lon !== "number") return null;
+  return { id:c.id, name:String(c.name), region:c.region || "", country:c.country || "",
+           lat:c.lat, lon:c.lon,
+           sil:(c.sil === "oceanside" || c.sil === "istanbul") ? c.sil : "generic" };
 }
 function loadState(){
   try{
     var raw = localStorage.getItem(STORE_KEY);
     if(!raw) return;
     var s = JSON.parse(raw);
-    if(Array.isArray(s.added)) added = s.added.filter(function(c){ return c && c.id && typeof c.lat === "number" && typeof c.lon === "number"; });
+    if(Array.isArray(s.added)) added = s.added.map(cleanCity).filter(Boolean);
+    if(Array.isArray(s.favorites)){
+      favorites = [cleanCity(s.favorites[0]), cleanCity(s.favorites[1])];
+      /* the same city can't hold both spots */
+      if(favorites[0] && favorites[1] && favorites[0].id === favorites[1].id) favorites[1] = null;
+      /* a favorite isn't repeated in the saved list below */
+      var favIds = favorites.filter(Boolean).map(function(c){ return c.id; });
+      added = added.filter(function(c){ return favIds.indexOf(c.id) === -1; });
+    }
     if(s.selectedId) selectedId = s.selectedId;
     if(s.unit === "C" || s.unit === "F") unit = s.unit;
   }catch(e){}
 }
-function allCities(){ return FAVORITES.concat(added); }
+function allCities(){ return favorites.filter(Boolean).concat(added); }
+function isFavorite(id){
+  return favorites.some(function(c){ return c && c.id === id; });
+}
+function mainCity(){ return favorites[0] || favorites[1] || FAVORITES[0]; }
 function findCity(id){
-  var list = allCities();
+  var list = allCities().concat(SEARCHABLE);
   for(var i = 0; i < list.length; i++) if(list[i].id === id) return list[i];
-  return FAVORITES[0];
+  return mainCity();
 }
 function cityId(c){ return "c" + c.lat.toFixed(3) + "_" + c.lon.toFixed(3); }
+/* Every city this app knows: the two starting favorites + the
+   popular cities. Any of them can go in either favorite spot. */
+var SEARCHABLE = FAVORITES.map(function(c){
+    return { id:c.id, name:c.name, region:c.region, country:c.country,
+             lat:c.lat, lon:c.lon, sil:c.sil };
+  }).concat(QUICK.map(function(c){
+    return { id:cityId(c), name:c.name, region:c.region, country:c.country,
+             lat:c.lat, lon:c.lon, sil:"generic" };
+  }));
 
 /* ---------- WMO weather codes ---------- */
 function codeInfo(code, isDay){
@@ -946,7 +1037,7 @@ function liveUrl(c){
     hourly: "temperature_2m,weather_code,precipitation_probability,is_day",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset",
     temperature_unit: "fahrenheit", wind_speed_unit: "mph",
-    timezone: "auto", forecast_days: "8" /* hourly covers all 8 days, so future-day detail has real hours */
+    timezone: "auto", forecast_days: "8"
   });
   return "https://api.open-meteo.com/v1/forecast?" + p.toString();
 }
@@ -958,14 +1049,12 @@ function fetchLive(c){
     return r.json();
   }).then(function(data){
     if(!data || !data.current || !data.hourly || !data.daily) throw new Error("bad data");
-    data._live = true;
-    data._fetchedAt = Date.now();
+    data._live = true; data._fetchedAt = Date.now();
     cache[c.id] = { data:data, at:Date.now(), live:true };
     renderFavBar(); renderSaved();
     if(selectedId === c.id) renderWeather(c, data);
-    if(c.id === "oceanside") renderWidget(data);
+    if(c.id === mainCity().id) renderWidget(data);
   }).catch(function(){
-    /* Keep showing the saved numbers / last good numbers; only error if we have none. */
     if(selectedId === c.id && !cache[c.id]) showError(c);
     else if(selectedId === c.id && cache[c.id] && !cache[c.id].live){
       var u = $("updatedTxt");
@@ -977,6 +1066,34 @@ function fetchLive(c){
 function refreshAllLive(){
   var seen = {};
   allCities().forEach(function(c){ if(!seen[c.id]){ seen[c.id] = true; fetchLive(c); } });
+}
+function geocodeCities(q){
+  var url = "https://geocoding-api.open-meteo.com/v1/search?" + new URLSearchParams({
+    name:q, count:"8", language:"en", format:"json"
+  }).toString();
+  return fetch(url).then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function(j){
+    return (j.results || []).map(function(g){
+      var c = { name:g.name, region:g.admin1 || "", country:g.country || "",
+                lat:g.latitude, lon:g.longitude, sil:"generic" };
+      c.id = cityId(c);
+      /* match a starting favorite's id so it isn't duplicated */
+      FAVORITES.forEach(function(f){
+        if(Math.abs(f.lat-c.lat)<0.01 && Math.abs(f.lon-c.lon)<0.01){ c.id=f.id; c.sil=f.sil; }
+      });
+      return c;
+    });
+  });
+}
+function mergeCities(local, remote){
+  var seen={}, merged=[];
+  local.concat(remote).forEach(function(c){
+    var key=c.id+"|"+c.name.toLowerCase();
+    if(!seen[key]){seen[key]=true;merged.push(c);}
+  });
+  return merged.slice(0,10);
 }
 
 /* ---------- time helpers (API times are city-local ISO) ---------- */
@@ -1007,14 +1124,159 @@ var currentSky = { mode:"cloudy", night:false, cover:60 };
 
 function renderFavBar(){
   var bar = $("favBar");
-  bar.innerHTML = FAVORITES.map(function(c){
+  bar.innerHTML = favorites.map(function(c, slot){
+    if(!c){
+      return '<span class="favslot"><button class="favbtn empty" data-favslot="' + slot +
+        '" aria-label="Empty favorite spot. Tap to add a city here.">' +
+        '<span class="fname">＋ Add favorite</span></button></span>';
+    }
     var hit = cache[c.id];
-    var temp = hit ? ' <span class="ft">' + deg(hit.data.current.temperature_2m) + "</span>" : "";
-    return '<button data-city="' + c.id + '" aria-pressed="' + (selectedId === c.id) + '">★ ' +
-      esc(c.name) + temp + "</button>";
+    var temp = hit ? '<span class="ft">' + deg(hit.data.current.temperature_2m) + "</span>" : "";
+    return '<span class="favslot">' +
+      '<button class="favbtn" data-city="' + c.id + '" data-favslot="' + slot +
+      '" aria-pressed="' + (selectedId === c.id) +
+      '" aria-label="' + esc(c.name) + '. Tap for its weather. Press and hold to change this favorite.">' +
+      '<span class="fname">★ ' + esc(c.name) + "</span>" + temp + "</button>" +
+      '<button class="editfav" data-editfav="' + slot +
+      '" aria-label="Change the ' + esc(c.name) + ' favorite" title="Change this favorite">✎</button></span>';
   }).join("");
   bindCityButtons(bar);
+  var empties = bar.querySelectorAll(".favbtn.empty");
+  for(var i = 0; i < empties.length; i++){
+    empties[i].addEventListener("click", function(){
+      openFavEditor(+this.getAttribute("data-favslot"));
+    });
+  }
+  var pencils = bar.querySelectorAll("[data-editfav]");
+  for(var j = 0; j < pencils.length; j++){
+    pencils[j].addEventListener("click", function(){
+      openFavEditor(+this.getAttribute("data-editfav"));
+    });
+  }
 }
+
+/* ---------- change a favorite: replace it, remove it, refill it ---------- */
+var favEditSlot = 0;
+function openFavEditor(slot){
+  favEditSlot = slot;
+  var cur = favorites[slot];
+  $("favModalTitle").textContent = cur ? "Change ★ " + cur.name : "Add a favorite city";
+  $("favModalSub").textContent =
+    (slot === 0 ? "This is your main city — the app opens on it. " : "") +
+    (cur ? "Pick a city below and it takes " + cur.name + "'s spot at the top. " +
+           "Or remove " + cur.name + " and leave the spot empty for now."
+         : "Pick a city below and it goes in this spot at the top.") +
+    " Your choice stays saved on this device.";
+  var rm = $("favRemove");
+  rm.hidden = !cur;
+  if(cur) rm.textContent = "Remove " + cur.name + " from favorites";
+  $("favCancel").textContent = cur ? "Cancel — keep " + cur.name : "Cancel";
+  $("favSearch").value = "";
+  renderFavChoices("");
+  $("favModal").hidden = false;
+  setTimeout(function(){ try{ $("favSearch").focus({ preventScroll:true }); }catch(e){} }, 60);
+}
+function closeFavEditor(){ $("favModal").hidden = true; }
+var favSearchToken = 0, favSearchTimer = null;
+function renderFavChoices(q){
+  var other = favorites[1 - favEditSlot];
+  var local = SEARCHABLE.filter(function(c){
+    if(other && c.id === other.id) return false;
+    return !q || (c.name + " " + c.region + " " + c.country).toLowerCase().indexOf(q) !== -1;
+  });
+  renderFavList(local, q);
+  var token = ++favSearchToken;
+  clearTimeout(favSearchTimer);
+  if(!q || q.length < 2) return;
+  favSearchTimer = setTimeout(function(){
+    geocodeCities(q).then(function(remote){
+      if(token !== favSearchToken) return;
+      remote = remote.filter(function(c){ return !(other && c.id === other.id); });
+      renderFavList(mergeCities(local, remote), q);
+    }).catch(function(){});
+  }, 350);
+}
+function renderFavList(list, q){
+  var cur = favorites[favEditSlot];
+  if(!list.length){
+    $("favList").innerHTML = '<p class="empty">' + (q && q.length >= 2
+      ? "Searching for that city… if nothing appears, check the spelling."
+      : "Type a city name above.") + '</p>';
+    return;
+  }
+  $("favList").innerHTML = list.map(function(c, i){
+    var hit = cache[c.id];
+    var isCur = cur && cur.id === c.id;
+    return '<button data-favpick="' + i + '"' + (isCur ? " disabled" : "") + ">" +
+      "<span>" + (isCur ? "★ " : "") + esc(c.name) +
+      "<small>" + esc([c.region, c.country].filter(Boolean).join(", ")) +
+      (isCur ? " · in this spot now" : "") + "</small></span>" +
+      '<span class="ftp">' + (hit ? deg(hit.data.current.temperature_2m) : "") + "</span></button>";
+  }).join("");
+  var btns = $("favList").querySelectorAll("[data-favpick]");
+  for(var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){
+      var pick = list[+this.getAttribute("data-favpick")];
+      if(pick) setFavorite(favEditSlot, pick);
+    });
+  }
+}
+function setFavorite(slot, c){
+  favorites[slot] = cleanCity(c);
+  /* it lives up top now, so it leaves the saved list below */
+  added = added.filter(function(x){ return x.id !== c.id; });
+  closeFavEditor();
+  saveState();
+  selectCity(c.id, true); /* show the new favorite's weather right away */
+  renderWidgetForMain();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+function removeFavorite(slot){
+  var gone = favorites[slot];
+  favorites[slot] = null;
+  closeFavEditor();
+  if(gone && selectedId === gone.id) selectedId = mainCity().id;
+  saveState();
+  renderFavBar(); renderSaved(); renderSelected(false);
+  renderWidgetForMain();
+}
+$("favSearch").addEventListener("input", function(){
+  renderFavChoices(this.value.trim().toLowerCase());
+});
+$("favRemove").addEventListener("click", function(){ removeFavorite(favEditSlot); });
+$("favCancel").addEventListener("click", closeFavEditor);
+$("favModal").addEventListener("click", function(ev){
+  if(ev.target === this) closeFavEditor();
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape" && !$("favModal").hidden) closeFavEditor();
+});
+/* Press-and-hold a favorite to change it. A quick tap still just
+   shows that city's weather; the click after a hold is swallowed. */
+(function bindFavHold(){
+  var bar = $("favBar"), timer = null, suppressClick = false;
+  function clearTimer(){ if(timer){ clearTimeout(timer); timer = null; } }
+  bar.addEventListener("pointerdown", function(ev){
+    if(ev.pointerType === "mouse" && ev.button !== 0) return;
+    var btn = ev.target.closest ? ev.target.closest(".favbtn[data-city]") : null;
+    if(!btn) return;
+    clearTimer();
+    var slot = +btn.getAttribute("data-favslot");
+    timer = setTimeout(function(){
+      timer = null;
+      suppressClick = true;
+      setTimeout(function(){ suppressClick = false; }, 600);
+      openFavEditor(slot);
+    }, 550);
+  });
+  window.addEventListener("pointerup", clearTimer);
+  window.addEventListener("pointercancel", clearTimer);
+  bar.addEventListener("pointerleave", clearTimer);
+  bar.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
+  bar.addEventListener("click", function(ev){
+    if(suppressClick){ suppressClick = false; ev.stopPropagation(); ev.preventDefault(); }
+  }, true);
+})();
 function bindCityButtons(container, closeAfter){
   var btns = container.querySelectorAll("[data-city]");
   for(var i = 0; i < btns.length; i++){
@@ -1053,7 +1315,7 @@ function renderSaved(){
       ev.stopPropagation();
       var id = this.getAttribute("data-remove");
       added = added.filter(function(c){ return c.id !== id; });
-      if(selectedId === id) selectedId = "oceanside";
+      if(selectedId === id) selectedId = mainCity().id;
       saveState(); renderFavBar(); renderSaved(); renderSelected(false);
     });
   }
@@ -1275,7 +1537,7 @@ function dayDetailHtml(data, d){
         '<div class="rain">' + (rp == null ? "—" : rp + "% rain") + "</div></div>";
     });
     html += '<div class="day-hours">' + hoursHtml + "</div>" +
-       '<p class="day-note">Hour by hour' + (data._live ? "" : " from the saved numbers") + ", " +
+      '<p class="day-note">Hour by hour' + (data._live ? "" : " from the saved numbers") + ", " +
       fmtHour(parseLocal(hourly.time[idx[0]]).h) + "–" +
       fmtHour(parseLocal(hourly.time[idx[idx.length - 1]]).h) +
       ". Tap the day again to close it.</p>";
@@ -1430,7 +1692,7 @@ function renderWeather(c, data){
     "–" + deg(Math.max.apply(null, daily.temperature_2m_max.slice(0,7))) + " · tap a day";
 
   renderDetails(data, c);
-  if(c.id === "oceanside") renderWidget(data);
+  if(c.id === mainCity().id) renderWidget(data);
 }
 
 function renderDetails(data, c){
@@ -1483,6 +1745,11 @@ function renderDetails(data, c){
     moonCard;
 }
 
+function renderWidgetForMain(){
+  var c = mainCity(), hit = cache[c.id];
+  $("wCity").textContent = c.name + (c.region && c.region !== c.name ? ", " + c.region : "");
+  if(hit) renderWidget(hit.data);
+}
 function renderWidget(data){
   var cur = data.current, daily = data.daily;
   var info = codeInfo(cur.weather_code, !!cur.is_day);
@@ -1832,18 +2099,18 @@ function applySky(m, night, cover){
 }
 
 /* ---------- city search (popular cities + live Open-Meteo geocoding) ---------- */
-var SEARCHABLE = FAVORITES.concat(QUICK.map(function(c){
-  return { id:cityId(c), name:c.name, region:c.region, country:c.country, lat:c.lat, lon:c.lon, sil:"generic" };
-}));
 var searchToken = 0, searchTimer = null;
 function renderSearchResults(results){
   if(!results.length){
     $("searchResults").innerHTML = '<p class="empty">No city found with that name — check the spelling and try again.</p>';
     return;
   }
-  $("searchResults").innerHTML = results.map(function(r, i){
-    return '<button data-result="' + i + '">' + esc(r.name) +
-      "<small>" + esc([r.region, r.country].filter(Boolean).join(", ")) + "</small></button>";
+  $("searchResults").innerHTML = results.map(function(c, i){
+    var hit = cache[c.id];
+    return '<button data-result="' + i + '">' + esc(c.name) +
+      '<small>' + esc([c.region, c.country].filter(Boolean).join(", ")) + '</small>' +
+      (hit ? '<span class="ftp">' + deg(hit.data.current.temperature_2m) + '</span>' : '') +
+      '</button>';
   }).join("");
   var btns = $("searchResults").querySelectorAll("[data-result]");
   for(var i = 0; i < btns.length; i++){
@@ -1851,7 +2118,7 @@ function renderSearchResults(results){
       var r = results[+this.getAttribute("data-result")];
       $("citySearch").value = "";
       $("searchResults").innerHTML = "";
-      if(r.fav) { selectCity(r.id, true); closeAllAcc(); window.scrollTo({ top:0, behavior:"smooth" }); }
+      if(isFavorite(r.id)) { selectCity(r.id, true); closeAllAcc(); window.scrollTo({ top:0, behavior:"smooth" }); }
       else addCity(r);
     });
   }
@@ -1867,32 +2134,14 @@ $("citySearch").addEventListener("input", function(){
   });
   if(local.length) renderSearchResults(local);
   searchTimer = setTimeout(function(){
-    var url = "https://geocoding-api.open-meteo.com/v1/search?" + new URLSearchParams({
-      name:q, count:"8", language:"en", format:"json"
-    }).toString();
-    fetch(url).then(function(r){
-      if(!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    }).then(function(j){
-      if(token !== searchToken) return; /* a newer keystroke wins */
-      var seen = {}, merged = [];
-      local.concat((j.results || []).map(function(g){
-        var c = { name:g.name, region:g.admin1 || "", country:g.country || "",
-                  lat:g.latitude, lon:g.longitude, sil:"generic" };
-        c.id = cityId(c);
-        FAVORITES.forEach(function(f){ if(f.id === c.id) c.fav = true; });
-        return c;
-      })).forEach(function(c){
-        var key = c.id + "|" + c.name.toLowerCase();
-        if(!seen[key]){ seen[key] = true; merged.push(c); }
-      });
-      renderSearchResults(merged.slice(0, 10));
+    geocodeCities(q).then(function(remote){
+      if(token !== searchToken) return;
+      renderSearchResults(mergeCities(local, remote));
     }).catch(function(){
       if(token === searchToken && !local.length) renderSearchResults([]);
     });
   }, 350);
 });
-
 /* ---------- accordion: tap to open, opening one closes the previous ---------- */
 function setAcc(sec, open){
   sec.classList.toggle("open", open);
@@ -1979,58 +2228,21 @@ $("cityName").addEventListener("keydown", function(ev){
   });
   box.addEventListener("focusout", release);
 })();
-/* ---------- °F/°C pill: quick tap switches, press-and-hold zooms ----------
-   A quick tap on °F or °C switches the unit as before. Holding a
-   finger down instead blows the whole pill up big (like the fact
-   boxes); letting go shrinks it back WITHOUT switching. */
-(function bindUnitZoom(){
-  var pill = $("unitToggle"), timer = null, zoomed = false, suppressClick = false;
-  function release(){
-    if(timer){ clearTimeout(timer); timer = null; }
-    if(zoomed){
-      zoomed = false;
-      pill.classList.remove("zoomed");
-      /* The click that follows letting go must not switch units. */
-      suppressClick = true;
-      setTimeout(function(){ suppressClick = false; }, 450);
-    }
-  }
-  pill.addEventListener("pointerdown", function(ev){
-    if(ev.pointerType === "mouse" && ev.button !== 0) return;
-    if(timer) clearTimeout(timer);
-    timer = setTimeout(function(){
-      timer = null;
-      zoomed = true;
-      pill.classList.add("zoomed");
-    }, 280);
-  });
-  window.addEventListener("pointerup", release);
-  window.addEventListener("pointercancel", release);
-  pill.addEventListener("pointerleave", release);
-  /* No long-press menu or text selection while holding the pill. */
-  pill.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
-  $("btnF").addEventListener("click", function(){
-    if(suppressClick){ suppressClick = false; return; }
-    setUnit("F");
-  });
-  $("btnC").addEventListener("click", function(){
-    if(suppressClick){ suppressClick = false; return; }
-    setUnit("C");
-  });
-})();
+/* ---------- °F/°C pill: tap to switch (no hold-zoom here) ---------- */
+$("btnF").addEventListener("click", function(){ setUnit("F"); });
+$("btnC").addEventListener("click", function(){ setUnit("C"); });
 function setUnit(u){
   unit = u; saveState();
   $("btnF").setAttribute("aria-pressed", unit === "F");
   $("btnC").setAttribute("aria-pressed", unit === "C");
   renderFavBar(); renderSaved(); renderSelected(false);
-  var oc = cache.oceanside;
-  if(oc) renderWidget(oc.data);
+  renderWidgetForMain();
 }
 window.addEventListener("resize", resize);
 
 /* ---------- start ---------- */
 loadState();
-if(!allCities().some(function(c){ return c.id === selectedId; })) selectedId = "oceanside";
+selectedId = mainCity().id; /* open on the main favorite */
 $("btnF").setAttribute("aria-pressed", unit === "F");
 $("btnC").setAttribute("aria-pressed", unit === "C");
 renderLed();
@@ -2040,6 +2252,7 @@ renderSaved();
 renderDetails(null, findCity(selectedId));
 resize();
 renderSelected();
+renderWidgetForMain();
 refreshAllLive();
 setInterval(refreshAllLive, 15 * 60 * 1000);
 document.addEventListener("visibilitychange", function(){
@@ -2048,7 +2261,6 @@ document.addEventListener("visibilitychange", function(){
     if(!hit || !hit.live || Date.now() - hit.at > 10 * 60 * 1000) refreshAllLive();
   }
 });
-if(cache.oceanside) renderWidget(cache.oceanside.data);
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("sw.js").catch(function(){});
