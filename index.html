@@ -105,28 +105,29 @@
     align-items:center;gap:10px;width:100%}
   .barrow .cities{grid-column:2}
   .barrow .unit{grid-column:3;justify-self:start}
-  .favlabel{text-align:center;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#cfe8ff;text-shadow:0 1px 8px rgba(0,20,50,.55);margin:0;line-height:1.2}
+  .favlabel{text-align:center;font-size:14.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#cfe8ff;text-shadow:0 1px 8px rgba(0,20,50,.55);margin:0;line-height:1.2}
   @media(max-width:560px){.favlabel{font-size:11.5px;letter-spacing:.06em}}
-  .cities{display:flex;gap:6px;align-items:center;background:rgba(8,24,48,.45);border:1px solid rgba(255,255,255,.3);
-    padding:5px;border-radius:999px;backdrop-filter:blur(8px);flex-wrap:wrap}
+  .cities{display:flex;gap:8px;align-items:stretch;background:rgba(8,24,48,.45);border:1px solid rgba(255,255,255,.3);
+    padding:9px;border-radius:34px;backdrop-filter:blur(8px);flex-wrap:wrap}
   /* Equal-width city buttons: Oceanside and Istanbul take the same
      space, so the gap between them is the pill's exact center. */
   /* Each favorite lives in its own equal-width slot, so the gap
      between the two stays dead center even if one spot is empty.
-     A little orange pencil on each one opens the change panel;
-     press-and-hold on the city does the same. */
-  .favslot{position:relative;flex:1 1 0;min-width:152px;display:flex}
-  .cities .favbtn{border:0;background:transparent;color:#dceeff;font-weight:700;font-size:15px;
-    padding:7px 10px;border-radius:999px;min-height:40px;width:100%;text-align:center;white-space:nowrap;
+     Under each city sits its own big orange Change button — one
+     finger push opens the drop-down panel to replace that city.
+     No tiny pencil, no press-and-hold needed. */
+  .favslot{position:relative;flex:1 1 0;min-width:198px;display:flex;flex-direction:column;gap:6px}
+  .cities .favbtn{border:0;background:transparent;color:#dceeff;font-weight:800;font-size:19px;
+    padding:12px 14px;border-radius:22px;min-height:58px;width:100%;text-align:center;white-space:nowrap;
     display:flex;align-items:center;justify-content:center;gap:5px;
     -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}
   .cities .favbtn .fname{overflow:hidden;text-overflow:ellipsis;min-width:0}
   .cities .favbtn.empty{border:1.5px dashed rgba(255,255,255,.6);color:#fff}
-  .editfav{position:absolute;top:-8px;right:-5px;z-index:2;width:25px;height:25px;min-height:25px;
-    border-radius:50%;border:1.5px solid #fff;background:#ffb04d;color:#4a2700;
-    font-size:12.5px;font-weight:900;line-height:1;padding:0;
-    box-shadow:0 3px 9px rgba(0,18,40,.4)}
-  .editfav:active{transform:scale(.92)}
+  .changefav{width:100%;min-height:57px;border:2px solid #fff;border-radius:999px;
+    background:#ffb04d;color:#4a2700;font-size:19px;font-weight:900;line-height:1.15;
+    padding:11px 10px;text-align:center;box-shadow:0 5px 14px rgba(0,18,40,.38)}
+  .changefav:active{transform:scale(.97);background:#ffcf87}
+  .changefav:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .addcity{border:2px dashed rgba(255,255,255,.65);background:rgba(8,24,48,.35);color:#fff;
     font-weight:800;font-size:20px;padding:13px 34px;border-radius:999px;min-height:58px;
     backdrop-filter:blur(8px);align-self:center;text-align:center;margin-inline:auto}
@@ -442,12 +443,12 @@
   /* ---------- CITY PICKER (bottom) ---------- */
   .acc.citypicker{background:var(--panel-mint)}
   .searchrow{display:flex;gap:10px;flex-wrap:wrap}
-  .searchrow input{flex:1 1 240px;font:inherit;font-size:17px;font-weight:600;color:var(--ink);
-    background:var(--card-solid);border:2px solid var(--pb-mint);border-radius:16px;padding:13px 16px;min-height:52px}
+  .searchrow input{flex:1 1 240px;font:inherit;font-size:20px;font-weight:700;color:var(--ink);
+    background:var(--card-solid);border:3px solid #ffb04d;border-radius:18px;padding:15px 16px;min-height:64px}
   .searchrow input:focus{outline:3px solid var(--accent);outline-offset:1px}
   .results{display:grid;gap:9px;margin-top:14px}
   .results button{text-align:left;border:1.5px solid var(--pb-mint);background:var(--p-mint);color:var(--ink);
-    border-radius:16px;padding:13px 16px;font-size:16.5px;font-weight:700;line-height:1.4}
+    border-radius:16px;padding:15px 17px;min-height:60px;font-size:18.5px;font-weight:800;line-height:1.4}
   .results button:nth-child(4n+2){background:var(--p-peach);border-color:var(--pb-peach)}
   .results button:nth-child(4n+3){background:var(--p-lav);border-color:var(--pb-lav)}
   .results button:nth-child(4n){background:var(--p-butter);border-color:var(--pb-butter)}
@@ -494,19 +495,23 @@
     .sky{border-radius:24px}
     .silhouette{height:54px}
     .sky-inner{padding:19px 14px 56px}
-    .toprow{gap:9px}
-    .favlabel{margin:0;font-size:10.5px}
+    .toprow{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px}
+    .favlabel{flex:0 0 100%;margin:0;font-size:12px}
+    .barrow{display:contents}
+    .cities{order:2;flex:0 0 100%;width:100%}
+    .unit{order:3}
+    .addcity{order:4;margin-inline:0}
     /* Slightly tighter on phones so the balanced row — cities dead
        center, °F/°C beside them, mirrored empty space on the left —
        fits the screen with "Add city" centered under the gap. */
     .barrow{gap:6px}
     .addcity{padding:12px 30px;min-height:56px;font-size:18.5px}
     .cityhint{display:none}
-    .cities{padding:3px;gap:3px}
-    .favslot{min-width:108px}
-    .cities .favbtn{padding:6px 3px;font-size:12px;gap:3px;letter-spacing:-.01em}
-    .editfav{width:23px;height:23px;min-height:23px;top:-7px;right:-4px;font-size:11.5px}
-    .unit button{width:28px;font-size:12.5px;min-height:29px}
+    .cities{padding:7px;gap:8px;border-radius:30px}
+    .favslot{min-width:0}
+    .cities .favbtn{padding:11px 6px;font-size:17px;min-height:57px;gap:5px;letter-spacing:-.01em;border-radius:20px}
+    .changefav{min-height:55px;font-size:17.5px;padding:12px 6px}
+    .unit button{width:36px;font-size:14.5px;min-height:38px}
     .place{margin-top:11px}
     .place h1{font-size:25px}
     .place .when{font-size:13.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -543,43 +548,47 @@
      centered, balanced layout still fits without anything
      running off the edge. */
   @media(max-width:380px){
-    .barrow{gap:5px}
-    .favslot{min-width:100px}
-    .cities .favbtn{padding:6px 4px;font-size:11px}
-    .unit button{width:24px;font-size:11.5px;min-height:27px}
-    .addcity{padding:11px 26px;min-height:52px;font-size:17px}
+    .favslot{min-width:0}
+    .cities .favbtn{padding:10px 4px;font-size:15.5px;min-height:54px}
+    .changefav{min-height:52px;font-size:16.5px}
+    .unit button{width:32px;font-size:13.5px;min-height:36px}
+    .addcity{padding:11px 22px;min-height:54px;font-size:17.5px}
   }
 
   /* ---------- CHANGE-A-FAVORITE PANEL ---------- */
-  .favmodal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
-    padding:18px;background:rgba(8,24,48,.55);backdrop-filter:blur(4px)}
+  .favmodal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;
+    padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 18px;
+    background:rgba(8,24,48,.55);backdrop-filter:blur(4px)}
   .favmodal[hidden]{display:none}
-  .favcard{width:100%;max-width:450px;max-height:min(88dvh,760px);overflow-y:auto;
+  .favcard{width:100%;max-width:500px;max-height:min(88dvh,760px);overflow-y:auto;
     background:linear-gradient(180deg,var(--p-mint),var(--card-solid));color:var(--ink);
-    border:1.5px solid var(--pb-mint);border-radius:26px;padding:22px 20px 20px;
-    box-shadow:0 30px 70px rgba(0,18,40,.5);text-align:center}
-  .favcard h2{margin:0;font-size:23px;font-weight:900;line-height:1.25}
-  .favcard .favsub{margin:8px auto 0;max-width:360px;font-size:15px;font-weight:600;
+    border:1.5px solid var(--pb-mint);border-radius:26px;padding:24px 20px 20px;
+    box-shadow:0 30px 70px rgba(0,18,40,.5);text-align:center;
+    animation:favDrop .3s ease}
+  @keyframes favDrop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+  .favcard h2{margin:0;font-size:28px;font-weight:900;line-height:1.25}
+  .favcard .favsub{margin:9px auto 0;max-width:400px;font-size:17px;font-weight:600;
     color:var(--muted);line-height:1.5}
-  .favcard input{width:100%;margin-top:16px;font:inherit;font-size:17px;font-weight:600;color:var(--ink);
-    background:var(--card-solid);border:2px solid var(--pb-mint);border-radius:16px;
-    padding:13px 16px;min-height:52px;text-align:center}
+  .favtype-label{display:block;margin-top:18px;font-size:20px;font-weight:900;color:var(--ink)}
+  .favcard input{width:100%;margin-top:9px;font:inherit;font-size:22px;font-weight:700;color:var(--ink);
+    background:var(--card-solid);border:3px solid #ffb04d;border-radius:18px;
+    padding:16px;min-height:70px;text-align:center;box-shadow:0 6px 18px rgba(0,18,40,.18)}
   .favcard input:focus{outline:3px solid var(--accent);outline-offset:1px}
   .favlist{display:grid;gap:9px;margin-top:14px}
   .favlist button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
     border:1.5px solid var(--pb-mint);background:var(--card-solid);color:var(--ink);
-    border-radius:16px;padding:12px 15px;font-size:16.5px;font-weight:800;line-height:1.35}
+    border-radius:16px;padding:16px 18px;min-height:64px;font-size:19.5px;font-weight:800;line-height:1.35}
   .favlist button:nth-child(4n+2){border-color:var(--pb-peach);background:var(--p-peach)}
   .favlist button:nth-child(4n+3){border-color:var(--pb-lav);background:var(--p-lav)}
   .favlist button:nth-child(4n){border-color:var(--pb-butter);background:var(--p-butter)}
-  .favlist button small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;margin-top:1px}
-  .favlist button .ftp{margin-left:auto;font-size:20px;font-weight:900;flex:none}
+  .favlist button small{display:block;color:var(--muted);font-weight:600;font-size:15px;margin-top:1px}
+  .favlist button .ftp{margin-left:auto;font-size:23px;font-weight:900;flex:none}
   .favlist button[disabled]{opacity:.65;cursor:default}
   .favlist .empty{margin:4px 2px}
   .favremove{width:100%;margin-top:16px;border:1.5px solid var(--pb-rose);background:var(--p-rose);
-    color:var(--red);border-radius:16px;padding:13px 16px;font-size:16px;font-weight:800}
+    color:var(--red);border-radius:16px;padding:16px;min-height:60px;font-size:18px;font-weight:800}
   .favcancel{width:100%;margin-top:9px;border:1.5px solid var(--line);background:transparent;
-    color:var(--ink);border-radius:16px;padding:12px 16px;font-size:16px;font-weight:800}
+    color:var(--ink);border-radius:16px;padding:15px 16px;min-height:58px;font-size:18px;font-weight:800}
 
   /* ---------- WIDGET ---------- */
   .widget{display:none}
@@ -609,7 +618,7 @@
     .chip svg *, .detail .label svg *, .needle-sway, .sun-dot{animation:none !important}
     .temp-marker{transition:none}
     .temp-card{transition:none}
-    .acc.open .acc-body,.day-detail.open{animation:none}
+    .acc.open .acc-body,.day-detail.open,.favcard{animation:none}
     .acc-chev{transition:none}
     .chip{transition:none}
   }
@@ -626,14 +635,16 @@
   <div class="w-hours" id="wHours"></div>
 </section>
 
-<!-- Change-a-favorite panel: opened by the ✎ on a favorite, by
-     press-and-hold on it, or by tapping an empty favorite spot. -->
+<!-- Change-a-favorite drop-down panel: opened by the big Change
+     button under a favorite (or by tapping an empty spot). -->
 <div class="favmodal" id="favModal" hidden>
   <div class="favcard" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
     <h2 id="favModalTitle">Change favorite</h2>
     <p class="favsub" id="favModalSub"></p>
-    <input id="favSearch" type="search" placeholder="Type a city… e.g. Paris, Ankara, Miami"
-      aria-label="Search for a city to put in this favorite spot" autocomplete="off">
+    <label class="favtype-label" for="favSearch">⌨️ Type the city name here:</label>
+    <input id="favSearch" type="search" placeholder="Paris, Ankara, Miami…"
+      aria-label="Type a city name. Matching cities appear right away below; tap one to put it in this favorite spot."
+      autocomplete="off" autocapitalize="words" enterkeyhint="search">
     <div class="favlist" id="favList" aria-live="polite"></div>
     <button class="favremove" id="favRemove" type="button" hidden></button>
     <button class="favcancel" id="favCancel" type="button">Cancel — keep it as it is</button>
@@ -728,7 +739,7 @@
           </div>
         </div>
         <button class="addcity" id="addCityBtn" type="button">＋ Add city</button>
-        <div class="cityhint">Tap a city for its weather · hold it, or tap its ✎, to change it</div>
+        <div class="cityhint">Tap a city for its weather · tap its big Change button to replace it</div>
       </div>
 
       <div class="place">
@@ -812,7 +823,7 @@
         <span class="acc-chev" aria-hidden="true">▾</span>
       </button></h2>
       <div class="acc-body" id="acc-city-body" hidden>
-    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top. To change a favorite itself, hold it up top or tap its little ✎.</p>
+    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top. To change a favorite itself, tap the big orange Change button under it up top.</p>
     <div class="searchrow">
       <input id="citySearch" type="search" placeholder="Type a city… e.g. Paris, Ankara, Miami" aria-label="Search for a city" autocomplete="off">
     </div>
@@ -1128,17 +1139,19 @@ function renderFavBar(){
     if(!c){
       return '<span class="favslot"><button class="favbtn empty" data-favslot="' + slot +
         '" aria-label="Empty favorite spot. Tap to add a city here.">' +
-        '<span class="fname">＋ Add favorite</span></button></span>';
+        '<span class="fname">＋ Add favorite</span></button>' +
+        '<button class="changefav" data-editfav="' + slot + '" aria-haspopup="dialog"' +
+        ' aria-label="Add a city to this favorite spot">＋ Add ▾</button></span>';
     }
     var hit = cache[c.id];
     var temp = hit ? '<span class="ft">' + deg(hit.data.current.temperature_2m) + "</span>" : "";
     return '<span class="favslot">' +
       '<button class="favbtn" data-city="' + c.id + '" data-favslot="' + slot +
       '" aria-pressed="' + (selectedId === c.id) +
-      '" aria-label="' + esc(c.name) + '. Tap for its weather. Press and hold to change this favorite.">' +
+      '" aria-label="' + esc(c.name) + '. Tap for its weather. To replace it, tap the Change button below it.">' +
       '<span class="fname">★ ' + esc(c.name) + "</span>" + temp + "</button>" +
-      '<button class="editfav" data-editfav="' + slot +
-      '" aria-label="Change the ' + esc(c.name) + ' favorite" title="Change this favorite">✎</button></span>';
+      '<button class="changefav" data-editfav="' + slot + '" aria-haspopup="dialog"' +
+      ' aria-label="Change the ' + esc(c.name) + ' favorite" title="Change this favorite">✎ Change ▾</button></span>';
   }).join("");
   bindCityButtons(bar);
   var empties = bar.querySelectorAll(".favbtn.empty");
@@ -1147,9 +1160,9 @@ function renderFavBar(){
       openFavEditor(+this.getAttribute("data-favslot"));
     });
   }
-  var pencils = bar.querySelectorAll("[data-editfav]");
-  for(var j = 0; j < pencils.length; j++){
-    pencils[j].addEventListener("click", function(){
+  var changers = bar.querySelectorAll("[data-editfav]");
+  for(var j = 0; j < changers.length; j++){
+    changers[j].addEventListener("click", function(){
       openFavEditor(+this.getAttribute("data-editfav"));
     });
   }
@@ -1163,9 +1176,9 @@ function openFavEditor(slot){
   $("favModalTitle").textContent = cur ? "Change ★ " + cur.name : "Add a favorite city";
   $("favModalSub").textContent =
     (slot === 0 ? "This is your main city — the app opens on it. " : "") +
-    (cur ? "Pick a city below and it takes " + cur.name + "'s spot at the top. " +
-           "Or remove " + cur.name + " and leave the spot empty for now."
-         : "Pick a city below and it goes in this spot at the top.") +
+    (cur ? "Type a city name and matching cities appear right away — tap one and it takes " +
+           cur.name + "'s spot at the top. Or remove " + cur.name + " and leave the spot empty for now."
+         : "Type a city name and matching cities appear right away — tap one and it goes in this spot at the top.") +
     " Your choice stays saved on this device.";
   var rm = $("favRemove");
   rm.hidden = !cur;
@@ -1174,22 +1187,38 @@ function openFavEditor(slot){
   $("favSearch").value = "";
   renderFavChoices("");
   $("favModal").hidden = false;
-  setTimeout(function(){ try{ $("favSearch").focus({ preventScroll:true }); }catch(e){} }, 60);
 }
 function closeFavEditor(){ $("favModal").hidden = true; }
 var favSearchToken = 0, favSearchTimer = null;
-function renderFavChoices(q){
+/* Accent-insensitive matching, so "istanbul" finds İstanbul. */
+function normCity(s){
+  return String(s || "").toLowerCase().replace(/ı/g, "i")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function sortByPrefix(list, q){
+  if(!q) return list;
+  return list.slice().sort(function(a, b){
+    var as = normCity(a.name).indexOf(q) === 0 ? 0 : 1;
+    var bs = normCity(b.name).indexOf(q) === 0 ? 0 : 1;
+    return as - bs;
+  });
+}
+/* Typing shows matching cities right away: popular cities instantly,
+   then live Open-Meteo geocoding adds any other city in the world. */
+function renderFavChoices(raw){
+  var q = normCity(raw).trim();
   var other = favorites[1 - favEditSlot];
   var local = SEARCHABLE.filter(function(c){
     if(other && c.id === other.id) return false;
-    return !q || (c.name + " " + c.region + " " + c.country).toLowerCase().indexOf(q) !== -1;
+    return !q || normCity(c.name + " " + c.region + " " + c.country).indexOf(q) !== -1;
   });
+  local = sortByPrefix(local, q);
   renderFavList(local, q);
   var token = ++favSearchToken;
   clearTimeout(favSearchTimer);
   if(!q || q.length < 2) return;
   favSearchTimer = setTimeout(function(){
-    geocodeCities(q).then(function(remote){
+    geocodeCities(raw.trim()).then(function(remote){
       if(token !== favSearchToken) return;
       remote = remote.filter(function(c){ return !(other && c.id === other.id); });
       renderFavList(mergeCities(local, remote), q);
@@ -1240,8 +1269,9 @@ function removeFavorite(slot){
   renderFavBar(); renderSaved(); renderSelected(false);
   renderWidgetForMain();
 }
+/* Typing shows matching cities right away, letter by letter. */
 $("favSearch").addEventListener("input", function(){
-  renderFavChoices(this.value.trim().toLowerCase());
+  renderFavChoices(this.value);
 });
 $("favRemove").addEventListener("click", function(){ removeFavorite(favEditSlot); });
 $("favCancel").addEventListener("click", closeFavEditor);
@@ -2127,12 +2157,14 @@ $("citySearch").addEventListener("input", function(){
   var q = this.value.trim();
   var token = ++searchToken;
   clearTimeout(searchTimer);
-  if(q.length < 2){ $("searchResults").innerHTML = ""; return; }
-  var ql = q.toLowerCase();
+  if(q.length < 1){ $("searchResults").innerHTML = ""; return; }
+  var ql = normCity(q);
   var local = SEARCHABLE.filter(function(c){
-    return (c.name + " " + c.region + " " + c.country).toLowerCase().indexOf(ql) !== -1;
+    return normCity(c.name + " " + c.region + " " + c.country).indexOf(ql) !== -1;
   });
+  local = sortByPrefix(local, ql);
   if(local.length) renderSearchResults(local);
+  if(q.length < 2) return;
   searchTimer = setTimeout(function(){
     geocodeCities(q).then(function(remote){
       if(token !== searchToken) return;
