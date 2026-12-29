@@ -75,7 +75,7 @@
   .sky[data-mode="night"]{background:linear-gradient(180deg,#070f2c 0%,#12234f 48%,#243d70 78%,#40608f 100%)}
   .sky[data-mode="storm"]{background:linear-gradient(180deg,#232a4d 0%,#37406e 45%,#4d5a8a 75%,#7787b3 100%)}
   .sky[data-mode="cloudy"]{background:linear-gradient(180deg,#2c4a73 0%,#456a94 48%,#6d93b5 80%,#a8c4d8 100%)}
-  .sky[data-night="1"][data-mode="rain"]{background:linear-gradient(180deg,#0a1836 0%,#1a3358 48%,#2e4d73 78%,#4d6f8f 100%)}
+  .sky[data-night="1"][data-mode="rain"],.sky[data-night="1"][data-mode="drizzle"],.sky[data-night="1"][data-mode="drizzle-heavy"],.sky[data-night="1"][data-mode="rain-light"],.sky[data-night="1"][data-mode="rain-heavy"]{background:linear-gradient(180deg,#0a1836 0%,#1a3358 48%,#2e4d73 78%,#4d6f8f 100%)}
   .sky[data-night="1"][data-mode="cloudy"]{background:linear-gradient(180deg,#0b1a38 0%,#1e3560 50%,#35517a 80%,#55749a 100%)}
   .sky[data-night="1"][data-mode="snow"]{background:linear-gradient(180deg,#16294d 0%,#2c4770 50%,#4d6b94 80%,#7d9bbd 100%)}
   #skyCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
@@ -636,6 +636,21 @@
     .acc-chev{transition:none}
     .chip{transition:none}
   }
+
+  @media(max-width:560px){
+    .app{padding:8px 8px 14px}
+    .sky{min-height:0}
+    .sky-inner{padding:14px 10px 44px}
+    .toprow{gap:7px}
+    .place{margin-top:8px}
+    .now{margin-top:9px}
+    .chips{margin-top:9px}
+    .acc-hint{margin:9px 3px 6px}
+    .accordion{gap:7px}
+    .acc-btn{min-height:52px;padding:7px 12px}
+    .made{margin-top:12px}
+    .foot{margin-top:2px;line-height:1.35}
+  }
 </style>
 </head>
 <body>
@@ -751,7 +766,7 @@
 
     <div class="sky-inner">
       <div class="toprow">
-        <div class="favlabel">★ My two favorite cities</div>
+        <div class="favlabel">Tap a city — show weather or change it</div>
         <div class="barrow">
           <div class="cities" id="favBar" role="group" aria-label="Favorite cities"></div>
           <div class="unit" id="unitToggle" role="group" aria-label="Temperature unit. Tap °F or °C to switch." title="Tap to switch">
@@ -759,12 +774,10 @@
             <button id="btnC" aria-pressed="false">°C</button>
           </div>
         </div>
-        <button class="addcity" id="addCityBtn" type="button">＋ Add city</button>
-        <div class="cityhint">Tap a city — then choose: show its weather, or change it</div>
       </div>
 
       <div class="place">
-        <h1 id="cityName" tabindex="0" role="button" aria-label="Change city" title="Tap to pick another city">Oceanside, New York</h1>
+        <h1 id="cityName">Oceanside, New York</h1>
         <p class="when" id="cityWhen">One moment…</p>
       </div>
 
@@ -835,24 +848,6 @@
       </div>
     </section>
 
-    <!-- CITY PICKER -->
-    <section class="panel acc picker citypicker" data-acc="city" id="cityPicker" aria-label="Pick another city">
-      <h2 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc-city-body">
-        <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6a5fb0" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
-        <span class="acc-titles"><span class="acc-title">Add another city</span>
-        <span class="acc-sub" id="cityNote">Search, or tap a popular city</span></span>
-        <span class="acc-chev" aria-hidden="true">▾</span>
-      </button></h2>
-      <div class="acc-body" id="acc-city-body" hidden>
-    <p>Tap a popular city, or type its name to find it. Your cities stay saved on this phone, under your two favorites up top. To change a favorite itself, tap that city up top and choose “Change city”.</p>
-    <div class="searchrow">
-      <input id="citySearch" type="search" placeholder="Type a city… e.g. Paris, Ankara, Miami" aria-label="Search for a city" autocomplete="off">
-    </div>
-    <div class="results" id="searchResults" aria-live="polite"></div>
-    <div class="quick" id="quickPicks" aria-label="Popular cities"></div>
-    <div class="saved" id="savedCities"></div>
-      </div>
-    </section>
   </div>
 
   <!-- Footer, centered: Made by Yasef first, the Open-Meteo
@@ -956,10 +951,10 @@ function codeInfo(code, isDay){
   else if(code === 2){ label = "Partly cloudy"; kind = "partly"; mode = isDay ? "partly" : "night"; }
   else if(code === 3){ label = "Overcast"; kind = "cloudy"; mode = "cloudy"; }
   else if(code === 45 || code === 48){ label = "Foggy"; kind = "cloudy"; mode = "cloudy"; }
-  else if(code >= 51 && code <= 57){ label = "Drizzle"; kind = "rain"; mode = "rain"; }
-  else if(code >= 61 && code <= 67){ label = code >= 65 ? "Heavy rain" : "Rain"; kind = "rain"; mode = "rain"; }
+  else if(code >= 51 && code <= 57){ label = "Drizzle"; kind = "rain"; mode = code >= 55 ? "drizzle-heavy" : "drizzle"; }
+  else if(code >= 61 && code <= 67){ label = code >= 65 ? "Heavy rain" : code === 61 ? "Light rain" : "Rain"; kind = "rain"; mode = code >= 65 ? "rain-heavy" : code === 61 ? "rain-light" : "rain"; }
   else if(code >= 71 && code <= 77){ label = "Snow"; kind = "snow"; mode = "snow"; }
-  else if(code >= 80 && code <= 82){ label = "Rain showers"; kind = "rain"; mode = "rain"; }
+  else if(code >= 80 && code <= 82){ label = "Rain showers"; kind = "rain"; mode = code >= 82 ? "rain-heavy" : code === 80 ? "rain-light" : "rain"; }
   else if(code === 85 || code === 86){ label = "Snow showers"; kind = "snow"; mode = "snow"; }
   else if(code >= 95){ label = "Thunderstorm"; kind = "storm"; mode = "storm"; }
   else { label = "Cloudy"; kind = "cloudy"; mode = "cloudy"; }
@@ -1332,7 +1327,7 @@ function bindCityButtons(container, closeAfter){
   }
 }
 function renderSaved(){
-  var box = $("savedCities");
+  var box = $("savedCities"); if(!box || !$("cityNote")) return;
   $("cityNote").textContent = added.length
     ? added.length + (added.length === 1 ? " saved city" : " saved cities") + " · search for another"
     : "Search, or tap a popular city";
@@ -1366,6 +1361,7 @@ function renderSaved(){
   }
 }
 function renderQuick(){
+  if(!$("quickPicks")) return;
   $("quickPicks").innerHTML = QUICK.map(function(c, i){
     return '<button data-quick="' + i + '">' + esc(c.name) + "</button>";
   }).join("");
@@ -1982,9 +1978,10 @@ function resize(){
 if(window.ResizeObserver){
   new ResizeObserver(function(){ resize(); }).observe(canvas.parentElement);
 }
+function isRainMode(){ return mode === "drizzle" || mode === "drizzle-heavy" || mode === "rain-light" || mode === "rain" || mode === "rain-heavy" || mode === "storm"; }
 function cloudTone(){
   if(isNight || mode === "night" || mode === "storm") return "night";
-  if(mode === "rain" || mode === "cloudy" || mode === "snow") return "gray";
+  if(isRainMode() || mode === "cloudy" || mode === "snow") return "gray";
   return "day";
 }
 function seed(){
@@ -2005,13 +2002,16 @@ function seed(){
       sprite: Math.floor(rand() * 4)
     });
   }
-  var np = mode === "rain" ? 170 : mode === "storm" ? 230 : mode === "snow" ? 150 : 0;
+  var np = mode === "drizzle" ? 28 : mode === "drizzle-heavy" ? 55 : mode === "rain-light" ? 75 :
+           mode === "rain" ? 140 : mode === "rain-heavy" ? 200 : mode === "storm" ? 230 : mode === "snow" ? 150 : 0;
   for(i = 0; i < np; i++) particles.push(newParticle(true));
 }
 function newParticle(anywhere){
+  var drizzle = mode === "drizzle" || mode === "drizzle-heavy";
   return { x: Math.random()*(W+120)-60, y: anywhere ? Math.random()*H : -20,
-           v: mode === "snow" ? .7+Math.random()*1.3 : 13+Math.random()*11,
-           l: 11+Math.random()*15, r: 1.4+Math.random()*2.6, p: Math.random()*6.28 };
+           v: mode === "snow" ? .7+Math.random()*1.3 : drizzle ? 4+Math.random()*3 : mode === "rain-light" ? 9+Math.random()*6 : 13+Math.random()*11,
+           l: drizzle ? 4+Math.random()*5 : mode === "rain-light" ? 8+Math.random()*8 : 11+Math.random()*15,
+           r: 1.4+Math.random()*2.6, p: Math.random()*6.28 };
 }
 function drawMoon(cx, cy, r){
   var m = moonInfo(new Date());
@@ -2077,7 +2077,7 @@ function frame(){
 
   /* realistic drifting clouds, two depth layers */
   var sprites = cloudSprites[cloudTone()];
-  var windPush = (mode === "rain" || mode === "storm") ? 2.4 : 1;
+  var windPush = isRainMode() ? (mode === "drizzle" || mode === "drizzle-heavy" ? 1.4 : 2.4) : 1;
   var coverAlpha = 0.22 + (cloudCover / 100) * 0.5;
   for(i = 0; i < clouds.length; i++){
     var cl = clouds[i];
@@ -2096,13 +2096,15 @@ function frame(){
   ctx.fillStyle = haze;
   ctx.fillRect(0, H - 190, W, 190);
 
-  if(mode === "rain" || mode === "storm"){
-    ctx.strokeStyle = "rgba(190,230,255,.72)"; ctx.lineWidth = 1.7; ctx.lineCap = "round";
+  if(isRainMode()){
+    var drizzle = mode === "drizzle" || mode === "drizzle-heavy";
+    ctx.strokeStyle = drizzle ? "rgba(200,235,255,.42)" : mode === "rain-light" ? "rgba(190,230,255,.58)" : "rgba(190,230,255,.72)";
+    ctx.lineWidth = drizzle ? 1 : 1.7; ctx.lineCap = "round";
     ctx.beginPath();
     for(i = 0; i < particles.length; i++){
       var pt = particles[i];
-      ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x - 4.5, pt.y + pt.l);
-      pt.y += pt.v; pt.x -= 3.1;
+      ctx.moveTo(pt.x, pt.y); ctx.lineTo(pt.x - (drizzle ? 1.5 : 4.5), pt.y + pt.l);
+      pt.y += pt.v; pt.x -= drizzle ? 1 : 3.1;
       if(pt.y > H + 24) particles[i] = newParticle(false);
     }
     ctx.stroke();
@@ -2168,7 +2170,7 @@ function renderSearchResults(results){
     });
   }
 }
-$("citySearch").addEventListener("input", function(){
+if($("citySearch")) $("citySearch").addEventListener("input", function(){
   var q = this.value.trim();
   var token = ++searchToken;
   clearTimeout(searchTimer);
@@ -2219,12 +2221,11 @@ function openAcc(name){
 
 /* ---------- controls ---------- */
 function openCityPicker(){
+  if(!$("cityPicker")) return;
   openAcc("city");
   $("cityPicker").scrollIntoView({ behavior:"smooth", block:"start" });
   setTimeout(function(){ try{ $("citySearch").focus({ preventScroll:true }); }catch(e){} }, 500);
 }
-$("addCityBtn").addEventListener("click", openCityPicker);
-$("cityName").addEventListener("click", openCityPicker);
 $("cityName").addEventListener("keydown", function(ev){
   if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openCityPicker(); }
 });
