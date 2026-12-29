@@ -638,8 +638,8 @@
   }
 
   @media(max-width:560px){
-    .app{padding:8px 8px 14px}
-    .sky{min-height:0}
+    .app{padding:8px 8px 14px;min-height:calc(100dvh - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column}
+    .sky{min-height:0;flex:1 0 auto}
     .sky-inner{padding:14px 10px 44px}
     .toprow{gap:7px}
     .place{margin-top:8px}
