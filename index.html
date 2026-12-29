@@ -200,7 +200,7 @@
     filter:drop-shadow(0 0 3.5px rgba(63,224,138,.65))}
   .cond{padding-bottom:6px}
   .cond .what{font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.18;text-shadow:0 2px 14px rgba(0,20,50,.55)}
-  .cond .feels{font-size:18px;font-weight:600;color:#eaf5ff;margin-top:6px}
+  .cond .feels{font-size:20px;font-weight:700;color:#eaf5ff;margin-top:6px}
   .cond .hilo{font-size:18px;font-weight:700;margin-top:6px}
   .cond .hilo .hi{color:#ffd9a8}.cond .hilo .lo{color:#bfe6ff}
 
@@ -534,7 +534,7 @@
     .temp-ends{font-size:10px;margin-top:4px}
     .cond{padding-bottom:0;min-width:0}
     .cond .what{font-size:23px}
-    .cond .feels{font-size:14.5px;margin-top:4px;line-height:1.35}
+    .cond .feels{font-size:17px;font-weight:700;margin-top:4px;line-height:1.35}
     .cond .hilo{font-size:15.5px;margin-top:4px}
     .chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:17px}
     .chip{padding:7px 8px;min-height:52px;gap:6px;font-size:12.5px;border-radius:14px}
@@ -1673,7 +1673,7 @@ function renderWeather(c, data){
   setTemp(t(cur.temperature_2m));
   setTempUnit();
   $("condWhat").textContent = info.label;
-  $("condFeels").textContent = tr("feelsLike") + " " + deg(cur.apparent_temperature) + " — " +
+  $("condFeels").innerHTML = tr("feelsLike") + ' <span style="color:#ffd166;font-weight:900">' + deg(cur.apparent_temperature) + "</span> — " +
     feelsNote(cur.temperature_2m, cur.wind_speed_10m, cur.weather_code);
   $("condHiLo").innerHTML = '<span class="hi">H ' + deg(daily.temperature_2m_max[0]) +
     '</span> · <span class="lo">L ' + deg(daily.temperature_2m_min[0]) + "</span>";
