@@ -314,6 +314,8 @@
   .satbar{display:flex;align-items:center;gap:12px;margin-top:12px}
   .satplay{flex:none;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:900;background:#24507a;color:#fff;cursor:pointer}
   .sattime{font-weight:900;color:#24507a;font-size:16px}
+  .satwind{position:absolute;z-index:4;color:#0b3d91;font-weight:900;text-shadow:0 0 4px #fff,0 0 4px #fff;pointer-events:none;line-height:1}
+  .sathl{position:absolute;z-index:6;transform:translate(-50%,-50%);font-weight:900;font-size:30px;pointer-events:none;text-shadow:0 0 5px #fff,0 0 5px #fff}
   .satnote{margin:8px 2px 0;font-size:13px;font-weight:700;color:var(--muted);text-align:center}
   .acc[data-acc="city"] .acc-icon{background:var(--p-lav);border-color:var(--pb-lav)}
   .acc-titles{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
@@ -885,6 +887,7 @@
       </button></h2>
       <div class="acc-body" id="acc-satellite-body" hidden>
         <div class="satmap" id="satMap"><span class="satpin">📍</span></div>
+        <div class="satbar"><button class="satplay" id="satModeClouds" type="button">☁️ Clouds</button><button class="satplay" id="satZoomOut" type="button" style="background:#e8f1fb;color:#24507a">−</button><button class="satplay" id="satZoomIn" type="button" style="background:#e8f1fb;color:#24507a">＋</button><button class="satplay" id="satModeRain" type="button" style="background:#e8f1fb;color:#24507a">🌧️ Rain</button></div>
         <div class="satbar"><button class="satplay" id="satPlay" type="button">▶ Play</button><span class="sattime" id="satTime"></span></div>
         <p class="satnote" id="satNote"></p>
       </div>
@@ -2320,7 +2323,7 @@ function openAcc(name){
 }
 
 /* ---------- satellite clouds (real GOES/Meteosat/Himawari mosaic) ---------- */
-var satFrames = [], satIdx = 0, satTimer = null, satCityId = null;
+var satFrames = [], radarFrames = [], satMode = "clouds", satIdx = 0, satTimer = null, satCityId = null, satWind = null, satZoom = 5;
 function satTileXY(lat, lon, z){
   var n = Math.pow(2, z);
   var x = (lon + 180) / 360 * n;
@@ -2328,19 +2331,39 @@ function satTileXY(lat, lon, z){
   return { x:x, y:y };
 }
 function drawSatFrame(){
-  var map = $("satMap"); if(!map || !satFrames.length) return;
+  var map = $("satMap"); var frames = satMode === "rain" ? radarFrames : satFrames;
+  if(!map || !frames.length) return;
+  if(satIdx >= frames.length) satIdx = frames.length - 1;
   var c = findCity(selectedId); if(!c) return;
-  var z = 5, ctr = satTileXY(c.lat, c.lon, z);
+  var z = satZoom, ctr = satTileXY(c.lat, c.lon, z);
   var W = map.clientWidth || 340, H = map.clientHeight || 300;
   var html = '<span class="satpin">📍</span>';
-  var fr = satFrames[satIdx];
+  var fr = frames[satIdx];
   for(var dx = -1; dx <= 1; dx++) for(var dy = -1; dy <= 1; dy++){
     var tx = Math.floor(ctr.x) + dx, ty = Math.floor(ctr.y) + dy;
     var left = Math.round(W/2 + (tx - ctr.x) * 256), top = Math.round(H/2 + (ty - ctr.y) * 256);
     var pos = 'left:' + left + 'px;top:' + top + 'px;';
     html += '<img alt="" style="' + pos + '" src="https://basemaps.cartocdn.com/light_all/' + z + '/' + tx + '/' + ty + '.png">';
-    html += '<img alt="" style="' + pos + 'opacity:.68" src="https://api.librewxr.net' + fr.path + '/256/' + z + '/' + tx + '/' + ty + '/0/0_0.png">';
+    if(satMode === "rain") html += '<img alt="" style="' + pos + 'opacity:.85" src="https://api.librewxr.net' + fr.path + '/256/' + z + '/' + tx + '/' + ty + '/2/1_1.png">';
+    else html += '<img alt="" style="' + pos + 'opacity:.68" src="https://api.librewxr.net' + fr.path + '/256/' + z + '/' + tx + '/' + ty + '/0/0_0.png">';
     html += '<img alt="" style="' + pos + '" src="https://basemaps.cartocdn.com/light_only_labels/' + z + '/' + tx + '/' + ty + '.png">';
+  }
+  if(satWind && satWind.cityId === c.id){
+    var pts = satWind.pts, hi = pts[0], lo = pts[0];
+    pts.forEach(function(q){ if(q.pressure > hi.pressure) hi = q; if(q.pressure < lo.pressure) lo = q; });
+    pts.forEach(function(q){
+      var pxy = satTileXY(q.lat, q.lon, z);
+      var px = Math.round(W/2 + (pxy.x - ctr.x) * 256), py = Math.round(H/2 + (pxy.y - ctr.y) * 256);
+      if(px < 14 || px > W - 14 || py < 14 || py > H - 14) return;
+      var toward = (q.dir + 180) % 360, len = 20 + Math.min(22, q.speed);
+      html += '<span class="satwind" style="left:' + px + 'px;top:' + py + 'px;font-size:' + len + 'px;transform:translate(-50%,-50%) rotate(' + toward + 'deg)">↑</span>';
+    });
+    [[hi,"H","#0b5fa5"],[lo,"L","#c92a2a"]].forEach(function(a){
+      var pxy = satTileXY(a[0].lat, a[0].lon, z);
+      var px = Math.round(W/2 + (pxy.x - ctr.x) * 256), py = Math.round(H/2 + (pxy.y - ctr.y) * 256);
+      px = Math.max(24, Math.min(W - 24, px)); py = Math.max(24, Math.min(H - 24, py));
+      html += '<span class="sathl" style="left:' + px + 'px;top:' + py + 'px;color:' + a[2] + '">' + a[1] + '</span>';
+    });
   }
   map.innerHTML = html;
   var d = new Date(fr.time * 1000);
@@ -2353,25 +2376,72 @@ function loadSatellite(){
   if(satFrames.length && satCityId === c.id){ drawSatFrame(); return; }
   satCityId = c.id;
   $("satTime").textContent = tr("satLoading");
+  (function(){
+    var lats = [], lons = [], grid = [];
+    for(var a = -6; a <= 6; a += 3) for(var b = -8; b <= 8; b += 4){ grid.push({lat:c.lat + a, lon:c.lon + b}); lats.push((c.lat + a).toFixed(3)); lons.push((c.lon + b).toFixed(3)); }
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lats.join(",") + "&longitude=" + lons.join(",") + "&current=wind_speed_10m,wind_direction_10m,pressure_msl&wind_speed_unit=mph")
+      .then(function(r){ return r.json(); }).then(function(d){
+        var arr = Array.isArray(d) ? d : [d];
+        satWind = { cityId:c.id, pts:arr.map(function(q, i){ return { lat:grid[i].lat, lon:grid[i].lon, speed:q.current.wind_speed_10m, dir:q.current.wind_direction_10m, pressure:q.current.pressure_msl }; }) };
+        drawSatFrame();
+      }).catch(function(){});
+  })();
   fetch("https://api.librewxr.net/public/weather-maps.json").then(function(r){ return r.json(); }).then(function(d){
     satFrames = (d.satellite && d.satellite.infrared) || [];
+    radarFrames = (d.radar && d.radar.past) || [];
     satIdx = Math.max(0, satFrames.length - 1);
     if(satFrames.length) drawSatFrame(); else $("satTime").textContent = tr("satFail");
   }).catch(function(){ $("satTime").textContent = tr("satFail"); });
 }
 document.addEventListener("click", function(ev){
+  if(ev.target && (ev.target.id === "satZoomIn" || ev.target.id === "satZoomOut")){
+    satZoom = Math.max(4, Math.min(8, satZoom + (ev.target.id === "satZoomIn" ? 1 : -1)));
+    drawSatFrame(); return;
+  }
+  if(ev.target && (ev.target.id === "satModeClouds" || ev.target.id === "satModeRain")){
+    satMode = ev.target.id === "satModeRain" ? "rain" : "clouds";
+    stopSat();
+    var frames = satMode === "rain" ? radarFrames : satFrames;
+    satIdx = Math.max(0, frames.length - 1);
+    $("satModeClouds").style.background = satMode === "clouds" ? "#24507a" : "#e8f1fb";
+    $("satModeClouds").style.color = satMode === "clouds" ? "#fff" : "#24507a";
+    $("satModeRain").style.background = satMode === "rain" ? "#24507a" : "#e8f1fb";
+    $("satModeRain").style.color = satMode === "rain" ? "#fff" : "#24507a";
+    if(frames.length) drawSatFrame(); else loadSatellite();
+    return;
+  }
   if(ev.target && ev.target.id === "satPlay"){
     if(satTimer){ stopSat(); return; }
-    if(!satFrames.length){ loadSatellite(); return; }
+    var frames = satMode === "rain" ? radarFrames : satFrames;
+    if(!frames.length){ loadSatellite(); return; }
     ev.target.textContent = tr("satPause");
     satIdx = 0; drawSatFrame();
     satTimer = setInterval(function(){
       satIdx++;
-      if(satIdx >= satFrames.length){ satIdx = satFrames.length - 1; drawSatFrame(); stopSat(); return; }
+      if(satIdx >= frames.length){ satIdx = frames.length - 1; drawSatFrame(); stopSat(); return; }
       drawSatFrame();
     }, 750);
   }
 });
+(function bindSatPinch(){
+  var map = $("satMap"); if(!map) return;
+  var startDist = 0, startZoom = 5;
+  map.style.touchAction = "none";
+  map.addEventListener("touchstart", function(ev){
+    if(ev.touches.length === 2){
+      startDist = Math.hypot(ev.touches[0].clientX - ev.touches[1].clientX, ev.touches[0].clientY - ev.touches[1].clientY);
+      startZoom = satZoom;
+    }
+  }, {passive:true});
+  map.addEventListener("touchmove", function(ev){
+    if(ev.touches.length === 2 && startDist){
+      ev.preventDefault();
+      var d = Math.hypot(ev.touches[0].clientX - ev.touches[1].clientX, ev.touches[0].clientY - ev.touches[1].clientY);
+      var nz = Math.max(4, Math.min(8, startZoom + Math.round(Math.log2(d / startDist))));
+      if(nz !== satZoom){ satZoom = nz; drawSatFrame(); }
+    }
+  }, {passive:false});
+})();
 (function bindAccordion(){
   var secs = document.querySelectorAll(".acc");
   for(var i = 0; i < secs.length; i++){
