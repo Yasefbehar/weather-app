@@ -639,13 +639,16 @@
 
   @media(max-width:560px){
     body{padding-bottom:0}
-    .app{padding:8px 8px max(8px,env(safe-area-inset-bottom,0px));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+    .app{padding:max(8px,env(safe-area-inset-top,0px)) 8px max(8px,env(safe-area-inset-bottom,0px));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
     .sky{min-height:0;flex:1 0 auto}
-    .sky-inner{padding:14px 10px 44px}
-    .toprow{gap:7px}
-    .place{margin-top:8px}
-    .now{margin-top:9px}
-    .chips{margin-top:9px}
+    .sky-inner{padding:10px 10px 30px}
+    .toprow{gap:6px}
+    .toprow .langbar{gap:4px}
+    .toprow .langbar button{min-height:30px;padding:4px 9px;font-size:12px}
+    .place{margin-top:6px}
+    .now{margin-top:7px}
+    .chips{margin-top:7px;gap:7px}
+    .chip{min-height:56px;padding:8px 10px 8px 9px}
     .acc-hint{margin:9px 3px 6px}
     .accordion{gap:7px}
     .acc-btn{min-height:52px;padding:7px 12px}
