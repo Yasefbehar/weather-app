@@ -2343,10 +2343,9 @@ function drawSatFrame(){
     var tx = Math.floor(ctr.x) + dx, ty = Math.floor(ctr.y) + dy;
     var left = Math.round(W/2 + (tx - ctr.x) * 256), top = Math.round(H/2 + (ty - ctr.y) * 256);
     var pos = 'left:' + left + 'px;top:' + top + 'px;';
-    html += '<img alt="" style="' + pos + '" src="https://basemaps.cartocdn.com/light_all/' + z + '/' + tx + '/' + ty + '.png">';
+    html += '<img alt="" style="' + pos + '" src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/' + z + '/' + ty + '/' + tx">';
     if(satMode === "rain") html += '<img alt="" style="' + pos + 'opacity:.85" src="https://api.librewxr.net' + fr.path + '/256/' + z + '/' + tx + '/' + ty + '/2/1_1.png">';
     else html += '<img alt="" style="' + pos + 'opacity:.68" src="https://api.librewxr.net' + fr.path + '/256/' + z + '/' + tx + '/' + ty + '/0/0_0.png">';
-    html += '<img alt="" style="' + pos + '" src="https://basemaps.cartocdn.com/light_only_labels/' + z + '/' + tx + '/' + ty + '.png">';
   }
   if(satWind && satWind.cityId === c.id){
     var pts = satWind.pts, hi = pts[0], lo = pts[0];
@@ -2368,7 +2367,7 @@ function drawSatFrame(){
   map.innerHTML = html;
   var d = new Date(fr.time * 1000);
   $("satTime").textContent = c.name + " · " + d.toLocaleTimeString(LOCALES[lang] || "en-US", {hour:"numeric", minute:"2-digit"});
-  $("satNote").textContent = "🛰️ NOAA GOES · Meteosat · Himawari — © OpenStreetMap © CARTO";
+  $("satNote").textContent = "🛰️ NOAA GOES · Meteosat · Himawari — Esri, HERE, Garmin, © OpenStreetMap contributors";
 }
 function stopSat(){ if(satTimer){ clearInterval(satTimer); satTimer = null; } var b = $("satPlay"); if(b) b.textContent = tr("satPlay"); }
 function loadSatellite(){
