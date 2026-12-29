@@ -743,6 +743,11 @@
   .langbar button[aria-pressed="true"]{background:#fff;color:#12365e}
   [dir="rtl"] .barrow,[dir="rtl"] .temp-card{direction:ltr}
   [dir="rtl"] .favlist button,[dir="rtl"] .day{text-align:right}
+
+  /* Tap temperature / today high-low: pops big 4 seconds, then back */
+  #tempCard,#condHiLo{cursor:pointer;transition:transform .35s ease;position:relative}
+  #tempCard.popped{transform:scale(1.4);z-index:6}
+  #condHiLo.popped{transform:scale(1.55);z-index:6}
 </style>
 </head>
 <body>
@@ -2823,6 +2828,24 @@ if("serviceWorker" in navigator){
   });
 }
 if(!reduced) requestAnimationFrame(frame); else frame();
+
+/* Tap-to-pop: temperature and today high/low zoom big for 4 seconds */
+(function(){
+  ["tempCard","condHiLo"].forEach(function(id){
+    var el = $(id); if(!el) return;
+    var timer = null;
+    el.addEventListener("click", function(){
+      if(el.classList.contains("popped")){
+        el.classList.remove("popped");
+        if(timer){ clearTimeout(timer); timer = null; }
+        return;
+      }
+      el.classList.add("popped");
+      if(timer) clearTimeout(timer);
+      timer = setTimeout(function(){ el.classList.remove("popped"); timer = null; }, 4000);
+    });
+  });
+})();
 </script>
 </body>
 </html>
