@@ -538,7 +538,7 @@
     .cond .hilo{font-size:15.5px;margin-top:4px}
     .chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:17px}
     .chip{padding:7px 8px;min-height:52px;gap:6px;font-size:12.5px;border-radius:14px}
-    .chip svg{width:22px;height:22px;padding:2.5px}
+    .chip svg{width:28px;height:28px;padding:3px}
     .chip-label{font-size:9.5px;letter-spacing:.05em}
     .alert{margin-top:11px;padding:11px 13px;font-size:14.5px}
     .updated{display:none}
@@ -2310,9 +2310,11 @@ $("cityName").addEventListener("keydown", function(ev){
     return null;
   }
   box.addEventListener("click", function(ev){
-    if(!chipOf(ev)) return;
-    openAcc("details");
-    var sec = document.querySelector('.acc[data-acc="details"]');
+    var chip = chipOf(ev);
+    if(!chip) return;
+    var target = chip.classList.contains("chip-rain") ? "hours" : "details";
+    openAcc(target);
+    var sec = document.querySelector('.acc[data-acc="' + target + '"]');
     if(sec) setTimeout(function(){ sec.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
   });
   box.addEventListener("keydown", function(ev){
