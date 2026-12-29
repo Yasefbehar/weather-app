@@ -1109,7 +1109,17 @@ function dayCloudCover(hourly, dateStr){
   }
   return n ? sum / n : null;
 }
-function codeInfo(code, isDay, cover){
+function curPrecip(cur){ return cur ? { p:(cur.precipitation||0), s:(cur.snowfall||0) } : null; }
+function hourPrecip(hourly, i){ return hourly && hourly.precipitation ? { p:(hourly.precipitation[i]||0), s:(hourly.snowfall ? hourly.snowfall[i]||0 : 0) } : null; }
+function codeInfo(code, isDay, cover, precip){
+  /* Rain check: if actual precipitation is falling, say rain/snow even
+     when the model code only says cloudy/overcast (codes 0-3). */
+  if(code >= 0 && code <= 3 && precip && precip.p > 0){
+    if(precip.s > 0) return { label:tr("snow"), kind:"snow", mode:"snow" };
+    if(precip.p < 1) return { label:tr("lightRain"), kind:"rain", mode:"rain-light" };
+    if(precip.p < 4) return { label:tr("rain"), kind:"rain", mode:"rain" };
+    return { label:tr("heavyRain"), kind:"rain", mode:"rain-heavy" };
+  }
   /* Precise cloud wording from actual cloud_cover % (codes 0-3 only;
      rain/snow/fog/storm keep their own words). Overcast = sky almost
      fully covered, never for sunny-with-clouds. */
@@ -1262,8 +1272,8 @@ var liveInFlight = {};
 function liveUrl(c){
   var p = new URLSearchParams({
     latitude: c.lat, longitude: c.lon,
-    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
-    hourly: "temperature_2m,weather_code,precipitation_probability,is_day,cloud_cover",
+    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+    hourly: "temperature_2m,weather_code,precipitation_probability,precipitation,rain,showers,snowfall,is_day,cloud_cover",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset",
     temperature_unit: "fahrenheit", wind_speed_unit: "mph",
     timezone: "auto", forecast_days: "8"
@@ -1560,7 +1570,7 @@ function renderSaved(){
   box.innerHTML = added.map(function(c){
     var hit = cache[c.id];
     var cur = hit ? hit.data.current : null;
-    var info = cur ? codeInfo(cur.weather_code, cur.is_day, cur.cloud_cover) : null;
+    var info = cur ? codeInfo(cur.weather_code, cur.is_day, cur.cloud_cover, curPrecip(cur)) : null;
     return '<div class="savedwrap">' +
       '<button class="savedcard" data-city="' + c.id + '" aria-pressed="' + (selectedId === c.id) + '">' +
       (info ? icon(info.kind) : icon("cloudy")) +
@@ -1799,7 +1809,7 @@ function dayDetailHtml(data, d){
     var hoursHtml = "";
     idx.forEach(function(i2){
       var hp = parseLocal(hourly.time[i2]);
-      var hi2 = codeInfo(hourly.weather_code[i2], hourly.is_day ? !!hourly.is_day[i2] : true, hourly.cloud_cover ? hourly.cloud_cover[i2] : null);
+      var hi2 = codeInfo(hourly.weather_code[i2], hourly.is_day ? !!hourly.is_day[i2] : true, hourly.cloud_cover ? hourly.cloud_cover[i2] : null, hourPrecip(hourly, i2));
       var rp = hourly.precipitation_probability ? hourly.precipitation_probability[i2] : null;
       hoursHtml += '<div class="day-hour"><div class="t">' + fmtHour(hp.h) + "</div>" +
         icon(hi2.kind) + '<div class="temp">' + deg(hourly.temperature_2m[i2]) + "</div>" +
@@ -1819,7 +1829,7 @@ function dayDetailHtml(data, d){
 function renderWeather(c, data){
   var cur = data.current, daily = data.daily, hourly = data.hourly;
   var isDay = !!cur.is_day;
-  var info = codeInfo(cur.weather_code, isDay, cur.cloud_cover);
+  var info = codeInfo(cur.weather_code, isDay, cur.cloud_cover, curPrecip(cur));
   var p = parseLocal(cur.time);
   var tzName = (data.timezone || "").replace(/_/g, " ");
 
@@ -1899,7 +1909,7 @@ function renderWeather(c, data){
   var hoursHtml = "";
   for(var h = startIdx; h < Math.min(startIdx + 12, hourly.time.length); h++){
     var hp = parseLocal(hourly.time[h]);
-    var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourly.cloud_cover ? hourly.cloud_cover[h] : null);
+    var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourly.cloud_cover ? hourly.cloud_cover[h] : null, hourPrecip(hourly, h));
     var rp = hourly.precipitation_probability ? hourly.precipitation_probability[h] : null;
     hoursHtml += '<div class="hour' + (h === startIdx ? " now-hour" : "") + '"><div class="t">' +
       (h === startIdx ? tr("now") : fmtHour(hp.h)) + "</div>" + icon(hi2.kind) +
@@ -2020,7 +2030,7 @@ function renderWidgetForMain(){
 }
 function renderWidget(data){
   var cur = data.current, daily = data.daily;
-  var info = codeInfo(cur.weather_code, !!cur.is_day, cur.cloud_cover);
+  var info = codeInfo(cur.weather_code, !!cur.is_day, cur.cloud_cover, curPrecip(cur));
   $("wTemp").textContent = deg(cur.temperature_2m);
   $("wCond").textContent = info.label;
   $("wSub").textContent = tr("feels") + " " + deg(cur.apparent_temperature) + " · H " +
@@ -2033,7 +2043,7 @@ function renderWidget(data){
   var html = "";
   for(var h = startIdx; h < Math.min(startIdx + 5, hourly.time.length); h++){
     var hp = parseLocal(hourly.time[h]);
-    var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourly.cloud_cover ? hourly.cloud_cover[h] : null);
+    var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourly.cloud_cover ? hourly.cloud_cover[h] : null, hourPrecip(hourly, h));
     html += '<div class="w-hour"><div>' + (h === startIdx ? tr("now") : fmtHour(hp.h)) + "</div>" +
       icon(hi2.kind) + "<div>" + deg(hourly.temperature_2m[h]) + "</div></div>";
   }
