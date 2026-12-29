@@ -652,15 +652,22 @@
     .made{margin-top:12px}
     .foot{margin-top:2px;line-height:1.35}
   }
+
+  .langbar{display:flex;justify-content:center;gap:6px;direction:ltr;flex-wrap:wrap}
+  .langbar button{min-height:34px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+    background:rgba(8,24,48,.42);color:#fff;font-size:13px;font-weight:800;line-height:1}
+  .langbar button[aria-pressed="true"]{background:#fff;color:#12365e}
+  [dir="rtl"] .barrow,[dir="rtl"] .temp-card{direction:ltr}
+  [dir="rtl"] .favlist button,[dir="rtl"] .day{text-align:right}
 </style>
 </head>
 <body>
 
 <!-- Widget view (home screen) -->
-<section class="widget" aria-label="Weather widget">
+<section class="widget" data-i18n-aria="weatherWidget" aria-label="Weather widget">
   <div class="w-city" id="wCity">Oceanside, NY</div>
   <div class="w-temp" id="wTemp">…</div>
-  <div class="w-cond" id="wCond">One moment…</div>
+  <div class="w-cond" id="wCond" data-i18n="moment">One moment…</div>
   <div class="w-sub" id="wSub"></div>
   <div class="w-hours" id="wHours"></div>
 </section>
@@ -670,21 +677,21 @@
      city by typing a new name. -->
 <div class="favmodal" id="favModal" hidden>
   <div class="favcard" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
-    <h2 id="favModalTitle">Favorite city</h2>
+    <h2 id="favModalTitle" data-i18n="favoriteCity">Favorite city</h2>
     <p class="favsub" id="favModalSub"></p>
     <div class="favchoice" id="favChoice">
       <button class="favbig favbig-weather" id="favShowWeather" type="button"></button>
       <button class="favbig favbig-change" id="favChangeCity" type="button"></button>
     </div>
     <div class="favchange" id="favChange" hidden>
-      <label class="favtype-label" for="favSearch">⌨️ Type the city name here:</label>
+      <label class="favtype-label" for="favSearch" data-i18n="typeCity">⌨️ Type the city name here:</label>
       <input id="favSearch" type="search" placeholder="Paris, Ankara, Miami…"
-        aria-label="Type a city name. Matching cities appear right away below; tap one to put it in this favorite spot."
+        data-i18n-aria="typeCityAria" aria-label="Type a city name. Matching cities appear right away below; tap one to put it in this favorite spot."
         autocomplete="off" autocapitalize="words" enterkeyhint="search">
       <div class="favlist" id="favList" aria-live="polite"></div>
       <button class="favremove" id="favRemove" type="button" hidden></button>
     </div>
-    <button class="favcancel" id="favCancel" type="button">Cancel — keep it as it is</button>
+    <button class="favcancel" id="favCancel" type="button" data-i18n="cancelKeepIt">Cancel — keep it as it is</button>
   </div>
 </div>
 
@@ -767,10 +774,16 @@
 
     <div class="sky-inner">
       <div class="toprow">
-        <div class="favlabel">Tap a city — show weather or change it</div>
+        <div class="langbar" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="tr" aria-pressed="false">Türkçe</button>
+          <button type="button" data-lang="he" aria-pressed="false">עברית</button>
+          <button type="button" data-lang="es" aria-pressed="false">Español</button>
+        </div>
+        <div class="favlabel" data-i18n="tapCity">Tap a city — show weather or change it</div>
         <div class="barrow">
-          <div class="cities" id="favBar" role="group" aria-label="Favorite cities"></div>
-          <div class="unit" id="unitToggle" role="group" aria-label="Temperature unit. Tap °F or °C to switch." title="Tap to switch">
+          <div class="cities" id="favBar" role="group" data-i18n-aria="favCities" aria-label="Favorite cities"></div>
+          <div class="unit" id="unitToggle" role="group" data-i18n-aria="tempUnit" data-i18n-title="tapSwitch" aria-label="Temperature unit. Tap °F or °C to switch." title="Tap to switch">
             <button id="btnF" aria-pressed="true">°F</button>
             <button id="btnC" aria-pressed="false">°C</button>
           </div>
@@ -779,7 +792,7 @@
 
       <div class="place">
         <h1 id="cityName">Oceanside, New York</h1>
-        <p class="when" id="cityWhen">One moment…</p>
+        <p class="when" id="cityWhen" data-i18n="moment">One moment…</p>
       </div>
 
       <div class="now">
@@ -787,15 +800,15 @@
           <div class="temp-head">
             <div class="temp-label" aria-hidden="true">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0Z" fill="#274736" stroke="#ffffff" stroke-width="1.8"/><circle cx="12" cy="17.5" r="2.6" fill="#ffffff"/><rect x="11" y="9" width="2" height="8.5" rx="1" fill="#ffffff"/></svg>
-              OUTSIDE TEMP
+              <span data-i18n="outsideTemp">OUTSIDE TEMP</span>
             </div>
           </div>
           <div class="temp-row" id="tempRow" role="img" aria-label="Temperature loading"><span class="led-display" id="ledDisplay" aria-hidden="true"></span></div>
           <div class="temp-scale" aria-hidden="true"><span class="temp-marker" id="tempMarker"></span></div>
-          <div class="temp-ends" aria-hidden="true"><span>chilly</span><span>warm</span></div>
+          <div class="temp-ends" aria-hidden="true"><span data-i18n="chilly">chilly</span><span data-i18n="warm">warm</span></div>
         </div>
         <div class="cond">
-          <div class="what" id="condWhat">One moment…</div>
+          <div class="what" id="condWhat" data-i18n="moment">One moment…</div>
           <div class="feels" id="condFeels"></div>
           <div class="hilo" id="condHiLo"></div>
         </div>
@@ -810,42 +823,42 @@
     </div>
   </section>
 
-  <p class="acc-hint">Hold a box above to zoom it — let go, it goes back.</p>
+  <p class="acc-hint" data-i18n="holdZoom">Hold a box above to zoom it — let go, it goes back.</p>
   <div class="accordion" id="accordion">
 
-    <section class="panel acc" data-acc="hours" aria-label="Hourly forecast">
+    <section class="panel acc" data-acc="hours" data-i18n-aria="hourlyForecast" aria-label="Hourly forecast">
       <h2 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc-hours-body">
         <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#c2620a" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-        <span class="acc-titles"><span class="acc-title">Next hours</span>
-        <span class="acc-sub" id="hourlyNote">Hour by hour, tap to open</span></span>
+        <span class="acc-titles"><span class="acc-title" data-i18n="nextHours">Next hours</span>
+        <span class="acc-sub" id="hourlyNote" data-i18n="hourByHour">Hour by hour, tap to open</span></span>
         <span class="acc-chev" aria-hidden="true">▾</span>
       </button></h2>
       <div class="acc-body" id="acc-hours-body" hidden>
-        <div class="hours" id="hours"><p class="empty">Loading…</p></div>
+        <div class="hours" id="hours"><p class="empty" data-i18n="loading">Loading…</p></div>
       </div>
     </section>
 
-    <section class="panel acc" data-acc="week" aria-label="Week ahead forecast">
+    <section class="panel acc" data-acc="week" data-i18n-aria="weekForecast" aria-label="Week ahead forecast">
       <h2 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc-week-body">
         <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c5a" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-        <span class="acc-titles"><span class="acc-title">The week ahead</span>
-        <span class="acc-sub" id="weekNote">Seven days, tap to open</span></span>
+        <span class="acc-titles"><span class="acc-title" data-i18n="weekAhead">The week ahead</span>
+        <span class="acc-sub" id="weekNote" data-i18n="sevenDays">Seven days, tap to open</span></span>
         <span class="acc-chev" aria-hidden="true">▾</span>
       </button></h2>
       <div class="acc-body" id="acc-week-body" hidden>
-        <div id="days"><p class="empty">Loading…</p></div>
+        <div id="days"><p class="empty" data-i18n="loading">Loading…</p></div>
       </div>
     </section>
 
-    <section class="panel acc" data-acc="details" aria-label="Details">
+    <section class="panel acc" data-acc="details" data-i18n-aria="details" aria-label="Details">
       <h2 class="acc-head"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc-details-body">
         <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M2 12h14a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>
-        <span class="acc-titles"><span class="acc-title">Right now, in detail</span>
-        <span class="acc-sub" id="detailsNote">Wind · humidity · sun · moon</span></span>
+        <span class="acc-titles"><span class="acc-title" data-i18n="rightNow">Right now, in detail</span>
+        <span class="acc-sub" id="detailsNote" data-i18n="detailsSub">Wind · humidity · sun · moon</span></span>
         <span class="acc-chev" aria-hidden="true">▾</span>
       </button></h2>
       <div class="acc-body" id="acc-details-body" hidden>
-        <div class="details" id="details"><p class="empty">Loading…</p></div>
+        <div class="details" id="details"><p class="empty" data-i18n="loading">Loading…</p></div>
       </div>
     </section>
 
@@ -853,8 +866,8 @@
 
   <!-- Footer, centered: Made by Yasef first, the Open-Meteo
        update line directly under it, both dead center. -->
-  <p class="made">Made by Yasef ❤️</p>
-  <p class="foot" id="footLive">Live from Open-Meteo</p>
+  <p class="made" data-i18n="madeBy">Made by Yasef ❤️</p>
+  <p class="foot" id="footLive" data-i18n="liveOpen">Live from Open-Meteo</p>
 </main>
 
 <script>
@@ -878,6 +891,35 @@ var QUICK = [
 var SAVED = {"as_of":"2026-12-28T17:20:00-05:00","cities":{"oceanside":{"timezone":"America/New_York","current":{"time":"2026-12-28T17:15","interval":900,"temperature_2m":47.4,"relative_humidity_2m":92,"apparent_temperature":39.8,"is_day":0,"weather_code":61,"cloud_cover":100,"wind_speed_10m":15.0,"wind_direction_10m":32,"wind_gusts_10m":37.8},"hourly":{"time":["2026-12-28T17:00","2026-12-28T18:00","2026-12-28T19:00","2026-12-28T20:00","2026-12-28T21:00","2026-12-28T22:00","2026-12-28T23:00","2026-12-29T00:00","2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00"],"temperature_2m":[47.3,45.8,45.2,44.7,44.4,44.2,44.1,43.6,42.0,41.0,40.0,39.8,40.3,40.3,40.0,39.7,40.2,41.7,43.6,44.3,44.4,44.1,42.9,41.7],"weather_code":[53,55,53,53,3,3,3,3,3,51,51,3,3,2,3,3,3,1,0,1,2,3,3,3],"precipitation_probability":[45,55,56,52,35,17,12,13,28,47,37,5,3,2,2,2,2,2,2,2,1,2,2,2],"is_day":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1]},"daily":{"time":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"],"weather_code":[63,51,71,3,3,53,2,3],"temperature_2m_max":[47.6,44.4,42.9,45.3,44.9,44.0,38.5,40.5],"temperature_2m_min":[42.6,35.7,34.9,34.0,37.1,34.5,31.8,32.1],"precipitation_probability_max":[100,47,78,0,14,23,10,3],"sunrise":["2026-12-28T07:17","2026-12-29T07:17","2026-12-30T07:18","2026-12-31T07:18","2027-01-01T07:18","2027-01-02T07:18","2027-01-03T07:18","2027-01-04T07:18"],"sunset":["2026-12-28T16:34","2026-12-29T16:35","2026-12-30T16:36","2026-12-31T16:37","2027-01-01T16:37","2027-01-02T16:38","2027-01-03T16:39","2027-01-04T16:40"]}},"istanbul":{"timezone":"Europe/Istanbul","current":{"time":"2026-12-29T01:15","interval":900,"temperature_2m":41.3,"relative_humidity_2m":87,"apparent_temperature":38.1,"is_day":0,"weather_code":3,"cloud_cover":100,"wind_speed_10m":1.0,"wind_direction_10m":243,"wind_gusts_10m":1.8},"hourly":{"time":["2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00","2026-12-29T17:00","2026-12-29T18:00","2026-12-29T19:00","2026-12-29T20:00","2026-12-29T21:00","2026-12-29T22:00","2026-12-29T23:00","2026-12-30T00:00"],"temperature_2m":[41.3,41.6,41.9,41.9,41.9,43.6,44.4,44.5,44.7,45.2,46.5,48.2,49.5,49.8,50.2,50.4,49.8,47.4,46.8,46.2,46.0,45.8,45.4,45.0],"weather_code":[3,3,3,3,3,61,61,61,3,2,3,1,3,3,2,2,2,2,2,2,2,2,2,2],"precipitation_probability":[0,0,0,0,5,55,98,78,20,0,0,5,13,5,5,3,3,0,0,0,0,0,0,0],"is_day":[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0]},"daily":{"time":["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05"],"weather_code":[61,3,3,3,3,2,2,51],"temperature_2m_max":[50.4,50.6,51.8,56.0,60.0,59.7,60.5,57.0],"temperature_2m_min":[41.3,42.5,41.9,44.2,53.9,51.9,49.3,49.7],"precipitation_probability_max":[98,0,0,1,13,8,16,24],"sunrise":["2026-12-29T08:28","2026-12-30T08:28","2026-12-31T08:28","2027-01-01T08:29","2027-01-02T08:29","2027-01-03T08:29","2027-01-04T08:29","2027-01-05T08:29"],"sunset":["2026-12-29T17:43","2026-12-30T17:44","2026-12-31T17:45","2027-01-01T17:46","2027-01-02T17:47","2027-01-03T17:47","2027-01-04T17:48","2027-01-05T17:49"]}},"c40.713_-74.006":{"timezone":"America/New_York","current":{"time":"2026-12-28T17:15","interval":900,"temperature_2m":43.8,"relative_humidity_2m":91,"apparent_temperature":34.3,"is_day":0,"weather_code":61,"cloud_cover":100,"wind_speed_10m":17.5,"wind_direction_10m":20,"wind_gusts_10m":37.6},"hourly":{"time":["2026-12-28T17:00","2026-12-28T18:00","2026-12-28T19:00","2026-12-28T20:00","2026-12-28T21:00","2026-12-28T22:00","2026-12-28T23:00","2026-12-29T00:00","2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00"],"temperature_2m":[44.0,43.6,42.9,42.9,42.3,41.8,41.8,41.6,41.2,41.1,40.2,39.6,40.5,40.2,38.7,38.7,39.4,41.3,42.9,43.8,43.8,43.4,42.6,41.6],"weather_code":[61,53,3,61,53,3,3,3,3,51,53,3,3,3,3,3,2,2,0,0,1,3,3,3],"precipitation_probability":[60,63,68,64,42,35,20,25,44,51,27,2,2,2,2,2,2,2,2,2,2,2,2,2],"is_day":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1]},"daily":{"time":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"],"weather_code":[63,53,71,3,3,51,1,3],"temperature_2m_max":[44.7,43.9,42.1,46.6,44.0,43.0,39.7,40.4],"temperature_2m_min":[41.6,35.5,34.1,33.8,36.5,33.1,30.9,31.5],"precipitation_probability_max":[100,51,73,0,15,24,9,3],"sunrise":["2026-12-28T07:19","2026-12-29T07:19","2026-12-30T07:19","2026-12-31T07:19","2027-01-01T07:19","2027-01-02T07:19","2027-01-03T07:20","2027-01-04T07:20"],"sunset":["2026-12-28T16:36","2026-12-29T16:36","2026-12-30T16:37","2026-12-31T16:38","2027-01-01T16:39","2027-01-02T16:39","2027-01-03T16:40","2027-01-04T16:41"]}},"c25.762_-80.192":{"timezone":"America/New_York","current":{"time":"2026-12-28T17:15","interval":900,"temperature_2m":64.0,"relative_humidity_2m":67,"apparent_temperature":63.2,"is_day":1,"weather_code":0,"cloud_cover":0,"wind_speed_10m":4.0,"wind_direction_10m":37,"wind_gusts_10m":6.3},"hourly":{"time":["2026-12-28T17:00","2026-12-28T18:00","2026-12-28T19:00","2026-12-28T20:00","2026-12-28T21:00","2026-12-28T22:00","2026-12-28T23:00","2026-12-29T00:00","2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00"],"temperature_2m":[64.9,61.6,59.0,57.2,55.6,54.3,53.3,52.6,52.0,51.3,50.9,50.4,50.2,49.9,50.0,51.1,52.5,54.4,56.1,60.0,62.2,63.5,64.1,63.3],"weather_code":[0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,1,3,3,0,0,0,0,0],"precipitation_probability":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1],"is_day":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1]},"daily":{"time":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"],"weather_code":[3,3,51,51,3,51,51,51],"temperature_2m_max":[67.8,64.1,71.2,70.4,72.3,72.0,72.0,74.4],"temperature_2m_min":[52.6,49.5,44.1,68.9,67.9,67.8,67.9,70.3],"precipitation_probability_max":[0,1,16,16,3,2,5,12],"sunrise":["2026-12-28T07:06","2026-12-29T07:06","2026-12-30T07:06","2026-12-31T07:07","2027-01-01T07:07","2027-01-02T07:07","2027-01-03T07:07","2027-01-04T07:08"],"sunset":["2026-12-28T17:38","2026-12-29T17:39","2026-12-30T17:39","2026-12-31T17:40","2027-01-01T17:41","2027-01-02T17:41","2027-01-03T17:42","2027-01-04T17:43"]}},"c34.052_-118.244":{"timezone":"America/Los_Angeles","current":{"time":"2026-12-28T14:15","interval":900,"temperature_2m":70.4,"relative_humidity_2m":24,"apparent_temperature":64.1,"is_day":1,"weather_code":3,"cloud_cover":100,"wind_speed_10m":5.8,"wind_direction_10m":203,"wind_gusts_10m":10.3},"hourly":{"time":["2026-12-28T14:00","2026-12-28T15:00","2026-12-28T16:00","2026-12-28T17:00","2026-12-28T18:00","2026-12-28T19:00","2026-12-28T20:00","2026-12-28T21:00","2026-12-28T22:00","2026-12-28T23:00","2026-12-29T00:00","2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00"],"temperature_2m":[70.6,69.5,66.3,61.4,58.4,57.4,58.3,57.0,57.0,56.6,56.0,53.4,52.2,52.0,52.2,50.6,49.4,49.6,51.1,54.1,55.9,57.4,58.1,59.0],"weather_code":[3,3,3,3,3,3,51,3,3,3,3,55,55,53,3,0,0,1,2,1,3,3,3,3],"precipitation_probability":[0,0,0,0,9,25,29,28,27,31,47,56,37,7,10,13,11,8,2,2,2,2,2,3],"is_day":[1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1]},"daily":{"time":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"],"weather_code":[51,55,61,80,95,82,2,3],"temperature_2m_max":[71.1,59.8,57.9,64.8,63.2,60.6,63.5,61.9],"temperature_2m_min":[50.3,49.3,50.8,57.9,56.5,54.5,52.9,54.8],"precipitation_probability_max":[31,56,100,99,100,73,41,41],"sunrise":["2026-12-28T06:57","2026-12-29T06:57","2026-12-30T06:58","2026-12-31T06:58","2027-01-01T06:58","2027-01-02T06:58","2027-01-03T06:58","2027-01-04T06:58"],"sunset":["2026-12-28T16:51","2026-12-29T16:52","2026-12-30T16:53","2026-12-31T16:53","2027-01-01T16:54","2027-01-02T16:55","2027-01-03T16:56","2027-01-04T16:56"]}},"c51.507_-0.128":{"timezone":"Europe/London","current":{"time":"2026-12-28T22:15","interval":900,"temperature_2m":46.7,"relative_humidity_2m":72,"apparent_temperature":41.2,"is_day":0,"weather_code":3,"cloud_cover":80,"wind_speed_10m":6.7,"wind_direction_10m":253,"wind_gusts_10m":14.5},"hourly":{"time":["2026-12-28T22:00","2026-12-28T23:00","2026-12-29T00:00","2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00","2026-12-29T17:00","2026-12-29T18:00","2026-12-29T19:00","2026-12-29T20:00","2026-12-29T21:00"],"temperature_2m":[46.9,46.1,45.4,44.9,44.5,44.2,44.5,44.3,44.1,43.7,43.9,44.0,44.8,46.7,49.2,50.8,51.6,51.4,51.3,51.8,51.4,51.0,50.6,50.7],"weather_code":[3,0,0,0,0,0,1,2,2,0,0,0,2,0,3,2,3,3,3,3,3,3,2,3],"precipitation_probability":[0,0,0,0,0,0,1,2,2,2,1,0,0,0,0,6,14,20,22,22,20,14,6,2],"is_day":[0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0]},"daily":{"time":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"],"weather_code":[3,51,63,3,61,3,3,51],"temperature_2m_max":[53.4,51.8,50.4,44.8,46.3,41.8,40.5,42.9],"temperature_2m_min":[45.4,43.7,41.0,39.4,38.4,35.9,34.3,29.6],"precipitation_probability_max":[2,22,71,12,55,20,23,43],"sunrise":["2026-12-28T08:06","2026-12-29T08:06","2026-12-30T08:06","2026-12-31T08:06","2027-01-01T08:06","2027-01-02T08:05","2027-01-03T08:05","2027-01-04T08:05"],"sunset":["2026-12-28T15:58","2026-12-29T15:58","2026-12-30T15:59","2026-12-31T16:00","2027-01-01T16:01","2027-01-02T16:02","2027-01-03T16:04","2027-01-04T16:05"]}},"c48.853_2.349":{"timezone":"Europe/Paris","current":{"time":"2026-12-28T23:15","interval":900,"temperature_2m":49.4,"relative_humidity_2m":80,"apparent_temperature":45.1,"is_day":0,"weather_code":3,"cloud_cover":69,"wind_speed_10m":6.4,"wind_direction_10m":282,"wind_gusts_10m":13.4},"hourly":{"time":["2026-12-28T23:00","2026-12-29T00:00","2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00","2026-12-29T17:00","2026-12-29T18:00","2026-12-29T19:00","2026-12-29T20:00","2026-12-29T21:00","2026-12-29T22:00"],"temperature_2m":[49.6,48.8,48.2,47.4,47.1,47.2,47.1,46.8,46.5,46.6,46.4,46.4,47.6,49.0,49.7,50.4,50.8,50.8,50.1,49.9,49.8,49.8,49.8,49.7],"weather_code":[2,3,3,3,3,3,61,3,3,3,2,2,3,3,3,3,3,3,61,61,3,3,3,3],"precipitation_probability":[5,0,0,0,0,3,3,10,0,0,3,0,3,3,0,0,0,18,10,10,3,0,3,5],"is_day":[0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0]},"daily":{"time":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04"],"weather_code":[61,61,61,80,61,80,61,61],"temperature_2m_max":[53.9,50.9,50.8,46.8,51.1,50.3,48.4,42.5],"temperature_2m_min":[48.8,46.3,46.8,41.9,40.1,35.2,38.0,36.1],"precipitation_probability_max":[23,18,98,48,97,65,54,28],"sunrise":["2026-12-28T08:43","2026-12-29T08:43","2026-12-30T08:43","2026-12-31T08:43","2027-01-01T08:43","2027-01-02T08:43","2027-01-03T08:43","2027-01-04T08:43"],"sunset":["2026-12-28T17:00","2026-12-29T17:01","2026-12-30T17:02","2026-12-31T17:03","2027-01-01T17:04","2027-01-02T17:05","2027-01-03T17:06","2027-01-04T17:07"]}},"c31.768_35.214":{"timezone":"Asia/Jerusalem","current":{"time":"2026-12-29T00:15","interval":900,"temperature_2m":48.5,"relative_humidity_2m":93,"apparent_temperature":41.4,"is_day":0,"weather_code":3,"cloud_cover":95,"wind_speed_10m":14.8,"wind_direction_10m":264,"wind_gusts_10m":27.7},"hourly":{"time":["2026-12-29T00:00","2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00","2026-12-29T17:00","2026-12-29T18:00","2026-12-29T19:00","2026-12-29T20:00","2026-12-29T21:00","2026-12-29T22:00","2026-12-29T23:00"],"temperature_2m":[48.5,48.4,48.5,48.5,48.3,47.9,47.7,47.4,47.6,48.4,49.3,49.2,49.2,49.3,49.5,49.4,48.8,48.3,48.3,48.1,47.9,48.0,48.2,48.0],"weather_code":[3,3,3,3,61,61,61,61,61,3,3,3,61,61,61,61,61,3,3,3,3,3,3,3],"precipitation_probability":[0,0,0,5,18,23,25,35,25,25,28,28,30,55,45,48,33,23,8,3,3,3,10,33],"is_day":[0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0]},"daily":{"time":["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05"],"weather_code":[61,80,2,1,3,3,3,0],"temperature_2m_max":[49.5,53.9,54.3,54.2,56.2,56.9,58.0,60.6],"temperature_2m_min":[47.4,46.6,42.4,40.8,43.7,46.4,46.0,44.8],"precipitation_probability_max":[55,58,0,0,0,0,10,10],"sunrise":["2026-12-29T06:38","2026-12-30T06:38","2026-12-31T06:38","2027-01-01T06:38","2027-01-02T06:39","2027-01-03T06:39","2027-01-04T06:39","2027-01-05T06:39"],"sunset":["2026-12-29T16:43","2026-12-30T16:44","2026-12-31T16:45","2027-01-01T16:45","2027-01-02T16:46","2027-01-03T16:47","2027-01-04T16:48","2027-01-05T16:49"]}},"c39.933_32.860":{"timezone":"Europe/Istanbul","current":{"time":"2026-12-29T01:15","interval":900,"temperature_2m":40.5,"relative_humidity_2m":96,"apparent_temperature":36.8,"is_day":0,"weather_code":51,"cloud_cover":99,"wind_speed_10m":2.6,"wind_direction_10m":250,"wind_gusts_10m":6.9},"hourly":{"time":["2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00","2026-12-29T17:00","2026-12-29T18:00","2026-12-29T19:00","2026-12-29T20:00","2026-12-29T21:00","2026-12-29T22:00","2026-12-29T23:00","2026-12-30T00:00"],"temperature_2m":[40.5,40.5,40.3,39.9,39.4,38.9,38.7,38.3,38.2,38.7,39.1,39.6,39.7,40.6,41.4,41.2,40.1,38.3,36.6,36.7,36.6,36.2,35.1,33.9],"weather_code":[3,51,51,3,3,3,3,3,61,61,3,3,3,3,3,3,3,80,61,61,3,3,1,2],"precipitation_probability":[35,30,35,18,13,3,10,20,28,43,15,18,10,8,10,18,33,70,85,48,0,0,0,0],"is_day":[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0]},"daily":{"time":["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05"],"weather_code":[80,3,1,2,3,1,1,3],"temperature_2m_max":[41.5,39.1,39.9,42.5,44.9,48.1,48.9,50.1],"temperature_2m_min":[33.9,31.3,27.1,27.3,27.4,29.1,29.3,31.6],"precipitation_probability_max":[85,3,0,0,0,2,3,19],"sunrise":["2026-12-29T08:09","2026-12-30T08:09","2026-12-31T08:09","2027-01-01T08:10","2027-01-02T08:10","2027-01-03T08:10","2027-01-04T08:10","2027-01-05T08:10"],"sunset":["2026-12-29T17:31","2026-12-30T17:32","2026-12-31T17:32","2027-01-01T17:33","2027-01-02T17:34","2027-01-03T17:35","2027-01-04T17:36","2027-01-05T17:37"]}},"c36.884_30.706":{"timezone":"Europe/Istanbul","current":{"time":"2026-12-29T01:15","interval":900,"temperature_2m":50.4,"relative_humidity_2m":73,"apparent_temperature":46.8,"is_day":0,"weather_code":2,"cloud_cover":91,"wind_speed_10m":3.8,"wind_direction_10m":357,"wind_gusts_10m":6.0},"hourly":{"time":["2026-12-29T01:00","2026-12-29T02:00","2026-12-29T03:00","2026-12-29T04:00","2026-12-29T05:00","2026-12-29T06:00","2026-12-29T07:00","2026-12-29T08:00","2026-12-29T09:00","2026-12-29T10:00","2026-12-29T11:00","2026-12-29T12:00","2026-12-29T13:00","2026-12-29T14:00","2026-12-29T15:00","2026-12-29T16:00","2026-12-29T17:00","2026-12-29T18:00","2026-12-29T19:00","2026-12-29T20:00","2026-12-29T21:00","2026-12-29T22:00","2026-12-29T23:00","2026-12-30T00:00"],"temperature_2m":[50.5,50.2,49.8,49.5,49.3,48.7,48.5,48.9,50.8,55.5,58.8,60.9,61.8,62.4,62.7,62.4,61.3,58.7,56.6,55.4,54.8,54.1,53.6,53.0],"weather_code":[3,2,3,2,2,3,3,3,2,1,1,1,0,1,1,1,1,0,0,0,0,0,0,0],"precipitation_probability":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"is_day":[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0]},"daily":{"time":["2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05"],"weather_code":[3,0,1,2,3,3,3,95],"temperature_2m_max":[62.7,62.5,62.3,61.6,60.2,60.1,62.4,57.3],"temperature_2m_min":[48.5,51.1,43.4,43.5,51.1,54.2,53.1,50.8],"precipitation_probability_max":[0,0,0,0,2,16,36,80],"sunrise":["2026-12-29T08:09","2026-12-30T08:09","2026-12-31T08:09","2027-01-01T08:09","2027-01-02T08:10","2027-01-03T08:10","2027-01-04T08:10","2027-01-05T08:10"],"sunset":["2026-12-29T17:48","2026-12-30T17:49","2026-12-31T17:50","2027-01-01T17:51","2027-01-02T17:51","2027-01-03T17:52","2027-01-04T17:53","2027-01-05T17:54"]}}}};
 var SAVED_LABEL = "Monday, Dec 28, 2026 at 5:15 PM ET";
 
+
+var lang = "en";
+var LOCALES = { en:"en-US", tr:"tr-TR", he:"he-IL", es:"es-ES" };
+var I18N = {
+en:{title:"Weather App",weatherWidget:"Weather widget",moment:"One moment…",favoriteCity:"Favorite city",typeCity:"⌨️ Type the city name here:",typeCityAria:"Type a city name. Matching cities appear right away below; tap one to put it in this favorite spot.",cancelKeepIt:"Cancel — keep it as it is",tapCity:"Tap a city — show weather or change it",favCities:"Favorite cities",tempUnit:"Temperature unit. Tap °F or °C to switch.",tapSwitch:"Tap to switch",outsideTemp:"OUTSIDE TEMP",chilly:"chilly",warm:"warm",holdZoom:"Hold a box above to zoom it — let go, it goes back.",hourlyForecast:"Hourly forecast",nextHours:"Next hours",hourByHour:"Hour by hour, tap to open",weekForecast:"Week ahead forecast",weekAhead:"The week ahead",sevenDays:"Seven days, tap to open",details:"Details",rightNow:"Right now, in detail",detailsSub:"Wind · humidity · sun · moon",loading:"Loading…",madeBy:"Made by Yasef ❤️",liveOpen:"Live from Open-Meteo",addFavorite:"＋ Add favorite",emptyFavAria:"Empty favorite spot. Tap to add a city here.",favAria:"{name}. Tap to choose: show its weather, or change the city.",tapName:"Tap {name}",removeFav:"Remove {name} from favorites",cancelKeep:"Cancel — keep {name}",cancel:"Cancel",whatDo:"What do you want to do?",showWeather:"☀️ Show weather",seeWeather:"See {name} weather now",changeCity:"⌨️ Change city",typeDifferent:"Type a different city name",changeFav:"Change ★ {name}",addFavCity:"Add a favorite city",mainCityNote:"This is your main city — the app opens on it. ",changeNote:"Type a city name and matching cities appear right away — tap one and it takes {name}'s spot at the top. Or remove {name} and leave the spot empty for now.",addNote:"Type a city name and matching cities appear right away — tap one and it goes in this spot at the top.",savedDevice:" Your choice stays saved on this device.",searchingCity:"Searching for that city… if nothing appears, check the spelling.",typeAbove:"Type a city name above.",inSpot:" · in this spot now",liveFailSaved:"Live update didn't come through — showing saved numbers from {date}",updating:"Live from Open-Meteo · updating…",savedDate:"Monday, Dec 28, 2026 at 5:15 PM ET",sunnyClear:"Sunny & clear",clearNight:"Clear night",mostlyClear:"Mostly clear",partly:"Partly cloudy",overcast:"Overcast",foggy:"Foggy",drizzle:"Drizzle",heavyRain:"Heavy rain",lightRain:"Light rain",rain:"Rain",snow:"Snow",rainShowers:"Rain showers",snowShowers:"Snow showers",thunderstorm:"Thunderstorm",cloudy:"Cloudy",feelStorm:"stay inside if you can",feelFreezing:"freezing — heavy coat, hat, gloves",feelWind:"bundle up, that wind bites",feelCoat:"a warm coat day",feelJacket:"a jacket will do",feelComfort:"comfortable out there",feelWarm:"warm — enjoy it",feelHot:"hot — drink water, find shade",moonNew:"New moon",moonWaxCres:"Waxing crescent",moonFirst:"First quarter",moonWaxGib:"Waxing gibbous",moonFull:"Full moon",moonWanGib:"Waning gibbous",moonLast:"Last quarter",moonWanCres:"Waning crescent",tempLoading:"Temperature loading",degreesF:"degrees Fahrenheit",degreesC:"degrees Celsius",couldntLoad:"Couldn't load the weather",noWeather:"No weather yet for this city",checkConnection:"Check your connection and try again in a moment.",liveDidnt:"The live weather didn't come through. Check your connection, then tap the city again.",noForecast:"No forecast loaded for that city yet.",high:"High",low:"Low",rainChance:"Rain chance",sun:"Sun",morning:"Morning",afternoon:"Afternoon",evening:"Evening",night:"Night",avg:"avg",rainUpTo:"rain up to {n}%",sunrise:"Sunrise",sunset:"Sunset",lowWord:"low",highWord:"High",rainChanceDay:"rain chance {n}% for the day",hourSaved:" from the saved numbers",tapDayClose:"Tap the day again to close it.",hourUnavailable:"Hour-by-hour for this day is not available yet, so this is the daily forecast — no made-up hours. ",local:"local",feelsLike:"Feels like",wind:"Wind",humidity:"Humidity",rainToday:"Rain today",moon:"Moon",gusts:"gusts",lit:"lit",pressHoldBigger:"Press and hold to make it bigger.",pressHoldBig:"Press and hold to make it big",strongWind:"Strong wind right now — gusts to {n} mph. Hold onto your hat!",thunderOver:"Thunderstorm over {name} right now — best to wait it out inside.",liveUpdated:"Live from Open-Meteo · updated {time}",savedNumbers:"Saved numbers from {date} · live update on its way…",now:"Now",next12:"next 12 hours in {name}",today:"Today",rainWord:"rain",tapDetail:"tap for detail",dayDetailAria:"{day} detail, tap to open",highs:"highs",tapDay:"tap a day",moonTonight:"Moon tonight",fullMoonIn:"Full moon in about {n} {unit}",newMoonIn:"New moon in about {n} {unit}",dayUnit:"day",daysUnit:"days",daysOld:"days old",noNumbers:"No numbers yet for this city.",fromDir:"from the {dir}",cloudCover:"Cloud cover now:",airSoaked:"The air is soaked — rain is close",airDamp:"A bit damp in the air",airComfort:"Comfortable air",feels:"Feels",searchNoCity:"No city found with that name — check the spelling and try again.",savedCity:"saved city",savedCities:"saved cities",searchAnother:"search for another",searchPopular:"Search, or tap a popular city",noOtherCities:"No other cities yet — search above or tap a popular city, and it will live here.",removeName:"Remove {name}",loadingWord:"loading…"},
+tr:{title:"Hava Durumu",weatherWidget:"Hava durumu",moment:"Bir dakika…",favoriteCity:"Favori şehir",typeCity:"⌨️ Şehir adını buraya yazın:",typeCityAria:"Bir şehir adı yazın. Eşleşen şehirler hemen aşağıda görünür; bu favori yere koymak için birine dokunun.",cancelKeepIt:"Vazgeç — olduğu gibi kalsın",tapCity:"Bir şehre dokunun — havayı gösterin veya değiştirin",favCities:"Favori şehirler",tempUnit:"Sıcaklık birimi. Değiştirmek için °F veya °C'ye dokunun.",tapSwitch:"Değiştirmek için dokunun",outsideTemp:"DIŞ SICAKLIK",chilly:"serin",warm:"sıcak",holdZoom:"Büyütmek için yukarıdaki bir kutuyu basılı tutun — bırakınca eski haline döner.",hourlyForecast:"Saatlik tahmin",nextHours:"Önümüzdeki saatler",hourByHour:"Saat saat, açmak için dokunun",weekForecast:"Haftalık tahmin",weekAhead:"Önümüzdeki hafta",sevenDays:"Yedi gün, açmak için dokunun",details:"Ayrıntılar",rightNow:"Şu anda, ayrıntılı",detailsSub:"Rüzgâr · nem · güneş · ay",loading:"Yükleniyor…",madeBy:"Yasef yaptı ❤️",liveOpen:"Open-Meteo'dan canlı",addFavorite:"＋ Favori ekle",emptyFavAria:"Boş favori yeri. Buraya şehir eklemek için dokunun.",favAria:"{name}. Seçmek için dokunun: havasını gösterin veya şehri değiştirin.",tapName:"{name} şehrine dokunun",removeFav:"{name} şehrini favorilerden kaldır",cancelKeep:"Vazgeç — {name} kalsın",cancel:"Vazgeç",whatDo:"Ne yapmak istersiniz?",showWeather:"☀️ Havayı göster",seeWeather:"{name} havasını şimdi gör",changeCity:"⌨️ Şehri değiştir",typeDifferent:"Başka bir şehir adı yazın",changeFav:"★ {name} şehrini değiştir",addFavCity:"Favori şehir ekle",mainCityNote:"Bu ana şehriniz — uygulama bununla açılır. ",changeNote:"Bir şehir adı yazın, eşleşen şehirler hemen görünsün — birine dokunun, üstte {name} şehrinin yerini alsın. Ya da {name} şehrini kaldırıp yeri şimdilik boş bırakın.",addNote:"Bir şehir adı yazın, eşleşen şehirler hemen görünsün — birine dokunun, üstte bu yere girsin.",savedDevice:" Seçiminiz bu cihazda saklı kalır.",searchingCity:"O şehir aranıyor… bir şey görünmezse yazımı kontrol edin.",typeAbove:"Yukarıya bir şehir adı yazın.",inSpot:" · şu anda bu yerde",liveFailSaved:"Canlı güncelleme gelmedi — {date} tarihli kayıtlı sayılar gösteriliyor",updating:"Open-Meteo'dan canlı · güncelleniyor…",savedDate:"28 Aralık 2026 Pazartesi, 17.15 ET",sunnyClear:"Güneşli ve açık",clearNight:"Açık gece",mostlyClear:"Çoğunlukla açık",partly:"Parçalı bulutlu",overcast:"Kapalı",foggy:"Sisli",drizzle:"Çisenti",heavyRain:"Şiddetli yağmur",lightRain:"Hafif yağmur",rain:"Yağmur",snow:"Kar",rainShowers:"Sağanak yağmur",snowShowers:"Kar sağanağı",thunderstorm:"Gök gürültülü fırtına",cloudy:"Bulutlu",feelStorm:"mümkünse içeride kalın",feelFreezing:"dondurucu — kalın palto, şapka, eldiven",feelWind:"sıkı giyinin, rüzgâr ısırıyor",feelCoat:"sıcak palto günü",feelJacket:"bir ceket yeter",feelComfort:"dışarısı rahat",feelWarm:"sıcak — tadını çıkarın",feelHot:"çok sıcak — su için, gölge bulun",moonNew:"Yeni ay",moonWaxCres:"Hilal (büyüyen)",moonFirst:"İlk dördün",moonWaxGib:"Şişkin ay (büyüyen)",moonFull:"Dolunay",moonWanGib:"Şişkin ay (küçülen)",moonLast:"Son dördün",moonWanCres:"Hilal (küçülen)",tempLoading:"Sıcaklık yükleniyor",degreesF:"derece Fahrenheit",degreesC:"derece Celsius",couldntLoad:"Hava durumu yüklenemedi",noWeather:"Bu şehir için henüz hava durumu yok",checkConnection:"Bağlantınızı kontrol edip birazdan tekrar deneyin.",liveDidnt:"Canlı hava durumu gelmedi. Bağlantınızı kontrol edip şehre tekrar dokunun.",noForecast:"O şehir için henüz tahmin yüklenmedi.",high:"En yüksek",low:"En düşük",rainChance:"Yağmur ihtimali",sun:"Güneş",morning:"Sabah",afternoon:"Öğleden sonra",evening:"Akşam",night:"Gece",avg:"ort.",rainUpTo:"yağmur en çok %{n}",sunrise:"Gün doğumu",sunset:"Gün batımı",lowWord:"en düşük",highWord:"En yüksek",rainChanceDay:"gün için yağmur ihtimali %{n}",hourSaved:" kayıtlı sayılardan",tapDayClose:"Kapatmak için güne tekrar dokunun.",hourUnavailable:"Bu gün için saatlik tahmin henüz yok, bu yüzden günlük tahmin gösteriliyor — uydurma saat yok. ",local:"yerel",feelsLike:"Hissedilen",wind:"Rüzgâr",humidity:"Nem",rainToday:"Bugün yağmur",moon:"Ay",gusts:"hamleler",lit:"aydınlık",pressHoldBigger:"Büyütmek için basılı tutun.",pressHoldBig:"Büyütmek için basılı tutun",strongWind:"Şu anda güçlü rüzgâr — hamleler {n} mph. Şapkanıza sahip çıkın!",thunderOver:"Şu anda {name} üzerinde gök gürültülü fırtına var — içeride beklemek en iyisi.",liveUpdated:"Open-Meteo'dan canlı · güncellendi {time}",savedNumbers:"{date} tarihli kayıtlı sayılar · canlı güncelleme yolda…",now:"Şimdi",next12:"{name} şehrinde önümüzdeki 12 saat",today:"Bugün",rainWord:"yağmur",tapDetail:"ayrıntı için dokunun",dayDetailAria:"{day} ayrıntısı, açmak için dokunun",highs:"en yüksekler",tapDay:"bir güne dokunun",moonTonight:"Bu gece ay",fullMoonIn:"Dolunaya yaklaşık {n} {unit}",newMoonIn:"Yeni aya yaklaşık {n} {unit}",dayUnit:"gün",daysUnit:"gün",daysOld:"günlük",noNumbers:"Bu şehir için henüz sayı yok.",fromDir:"{dir} yönünden",cloudCover:"Şu anda bulut örtüsü:",airSoaked:"Hava sırılsıklam — yağmur yakın",airDamp:"Havada biraz nem var",airComfort:"Rahat hava",feels:"Hissedilen",searchNoCity:"Bu isimde şehir bulunamadı — yazımı kontrol edip tekrar deneyin.",savedCity:"kayıtlı şehir",savedCities:"kayıtlı şehir",searchAnother:"başka bir şehir arayın",searchPopular:"Arayın veya popüler bir şehre dokunun",noOtherCities:"Henüz başka şehir yok — yukarıda arayın veya popüler bir şehre dokunun, burada yaşasın.",removeName:"{name} şehrini kaldır",loadingWord:"yükleniyor…"},
+he:{title:"מזג אוויר",weatherWidget:"מזג אוויר",moment:"רגע אחד…",favoriteCity:"עיר מועדפת",typeCity:"⌨️ כתבו כאן את שם העיר:",typeCityAria:"כתבו שם עיר. ערים מתאימות יופיעו מיד למטה; הקישו על אחת כדי לשים אותה במקום המועדף הזה.",cancelKeepIt:"ביטול — להשאיר כמו שהוא",tapCity:"הקישו על עיר — להציג מזג אוויר או לשנות אותה",favCities:"ערים מועדפות",tempUnit:"יחידת טמפרטורה. הקישו °F או °C כדי להחליף.",tapSwitch:"הקישו כדי להחליף",outsideTemp:"טמפרטורה בחוץ",chilly:"קריר",warm:"חמים",holdZoom:"החזיקו תיבה למעלה כדי להגדיל אותה — שחררו והיא חוזרת.",hourlyForecast:"תחזית שעתית",nextHours:"השעות הבאות",hourByHour:"שעה אחר שעה, הקישו לפתיחה",weekForecast:"תחזית לשבוע",weekAhead:"השבוע הקרוב",sevenDays:"שבעה ימים, הקישו לפתיחה",details:"פרטים",rightNow:"עכשיו, בפירוט",detailsSub:"רוח · לחות · שמש · ירח",loading:"טוען…",madeBy:"נוצר על ידי Yasef ❤️",liveOpen:"חי מ־Open-Meteo",addFavorite:"＋ הוספת מועדפת",emptyFavAria:"מקום מועדף ריק. הקישו כדי להוסיף כאן עיר.",favAria:"{name}. הקישו לבחירה: להציג את מזג האוויר שלה או לשנות עיר.",tapName:"הקישו על {name}",removeFav:"להסיר את {name} מהמועדפות",cancelKeep:"ביטול — להשאיר את {name}",cancel:"ביטול",whatDo:"מה תרצו לעשות?",showWeather:"☀️ להציג מזג אוויר",seeWeather:"לראות עכשיו את מזג האוויר ב{name}",changeCity:"⌨️ לשנות עיר",typeDifferent:"כתבו שם עיר אחר",changeFav:"לשנות את ★ {name}",addFavCity:"הוספת עיר מועדפת",mainCityNote:"זו העיר הראשית שלכם — האפליקציה נפתחת עליה. ",changeNote:"כתבו שם עיר וערים מתאימות יופיעו מיד — הקישו על אחת והיא תתפוס למעלה את המקום של {name}. או הסירו את {name} והשאירו את המקום ריק בינתיים.",addNote:"כתבו שם עיר וערים מתאימות יופיעו מיד — הקישו על אחת והיא תיכנס למקום הזה למעלה.",savedDevice:" הבחירה שלכם נשמרת במכשיר הזה.",searchingCity:"מחפש את העיר… אם לא מופיע כלום, בדקו את האיות.",typeAbove:"כתבו למעלה שם עיר.",inSpot:" · כרגע במקום הזה",liveFailSaved:"העדכון החי לא הגיע — מוצגים מספרים שמורים מ{date}",updating:"חי מ־Open-Meteo · מעדכן…",savedDate:"יום שני, 28 בדצמבר 2026, 17:15 ET",sunnyClear:"שמשי ובהיר",clearNight:"לילה בהיר",mostlyClear:"בהיר ברובו",partly:"מעונן חלקית",overcast:"מעונן לגמרי",foggy:"ערפילי",drizzle:"טפטוף",heavyRain:"גשם כבד",lightRain:"גשם קל",rain:"גשם",snow:"שלג",rainShowers:"ממטרי גשם",snowShowers:"ממטרי שלג",thunderstorm:"סופת רעמים",cloudy:"מעונן",feelStorm:"הישארו בפנים אם אפשר",feelFreezing:"קפוא — מעיל כבד, כובע, כפפות",feelWind:"התלבשו חם, הרוח נושכת",feelCoat:"יום למעיל חם",feelJacket:"ז׳קט יספיק",feelComfort:"נעים בחוץ",feelWarm:"חמים — תיהנו",feelHot:"חם — שתו מים, מצאו צל",moonNew:"ירח חדש",moonWaxCres:"סהר מתמלא",moonFirst:"רבע ראשון",moonWaxGib:"ירח גיבן מתמלא",moonFull:"ירח מלא",moonWanGib:"ירח גיבן מתמעט",moonLast:"רבע אחרון",moonWanCres:"סהר מתמעט",tempLoading:"הטמפרטורה נטענת",degreesF:"מעלות פרנהייט",degreesC:"מעלות צלזיוס",couldntLoad:"לא ניתן לטעון את מזג האוויר",noWeather:"עדיין אין מזג אוויר לעיר הזו",checkConnection:"בדקו את החיבור ונסו שוב בעוד רגע.",liveDidnt:"מזג האוויר החי לא הגיע. בדקו את החיבור ואז הקישו שוב על העיר.",noForecast:"עדיין לא נטענה תחזית לעיר הזו.",high:"מקסימום",low:"מינימום",rainChance:"סיכוי לגשם",sun:"שמש",morning:"בוקר",afternoon:"אחר הצהריים",evening:"ערב",night:"לילה",avg:"ממוצע",rainUpTo:"גשם עד {n}%",sunrise:"זריחה",sunset:"שקיעה",lowWord:"מינימום",highWord:"מקסימום",rainChanceDay:"סיכוי לגשם {n}% ליום",hourSaved:" מהמספרים השמורים",tapDayClose:"הקישו שוב על היום כדי לסגור.",hourUnavailable:"תחזית שעתית ליום הזה עדיין לא זמינה, אז זו התחזית היומית — בלי שעות מומצאות. ",local:"מקומי",feelsLike:"מרגיש כמו",wind:"רוח",humidity:"לחות",rainToday:"גשם היום",moon:"ירח",gusts:"משבים",lit:"מואר",pressHoldBigger:"החזיקו כדי להגדיל.",pressHoldBig:"החזיקו כדי להגדיל",strongWind:"רוח חזקה עכשיו — משבים עד {n} mph. החזיקו את הכובע!",thunderOver:"סופת רעמים מעל {name} עכשיו — עדיף לחכות בפנים.",liveUpdated:"חי מ־Open-Meteo · עודכן {time}",savedNumbers:"מספרים שמורים מ{date} · עדכון חי בדרך…",now:"עכשיו",next12:"12 השעות הבאות ב{name}",today:"היום",rainWord:"גשם",tapDetail:"הקישו לפרטים",dayDetailAria:"פרטי {day}, הקישו לפתיחה",highs:"מקסימומים",tapDay:"הקישו על יום",moonTonight:"הירח הלילה",fullMoonIn:"ירח מלא בעוד כ־{n} {unit}",newMoonIn:"ירח חדש בעוד כ־{n} {unit}",dayUnit:"יום",daysUnit:"ימים",daysOld:"ימים",noNumbers:"עדיין אין מספרים לעיר הזו.",fromDir:"מכיוון {dir}",cloudCover:"כיסוי עננים עכשיו:",airSoaked:"האוויר רווי — הגשם קרוב",airDamp:"קצת לח באוויר",airComfort:"אוויר נעים",feels:"מרגיש",searchNoCity:"לא נמצאה עיר בשם הזה — בדקו את האיות ונסו שוב.",savedCity:"עיר שמורה",savedCities:"ערים שמורות",searchAnother:"לחפש אחרת",searchPopular:"חפשו או הקישו על עיר פופולרית",noOtherCities:"עדיין אין ערים אחרות — חפשו למעלה או הקישו על עיר פופולרית, והיא תגור כאן.",removeName:"להסיר את {name}",loadingWord:"טוען…"},
+es:{title:"El tiempo",weatherWidget:"El tiempo",moment:"Un momento…",favoriteCity:"Ciudad favorita",typeCity:"⌨️ Escribe aquí el nombre de la ciudad:",typeCityAria:"Escribe el nombre de una ciudad. Las ciudades coincidentes aparecen enseguida abajo; toca una para ponerla en este lugar favorito.",cancelKeepIt:"Cancelar — dejarlo como está",tapCity:"Toca una ciudad — muestra el tiempo o cámbiala",favCities:"Ciudades favoritas",tempUnit:"Unidad de temperatura. Toca °F o °C para cambiar.",tapSwitch:"Toca para cambiar",outsideTemp:"TEMP. EXTERIOR",chilly:"fresco",warm:"cálido",holdZoom:"Mantén presionada una caja de arriba para ampliarla — suéltala y vuelve.",hourlyForecast:"Pronóstico por horas",nextHours:"Próximas horas",hourByHour:"Hora por hora, toca para abrir",weekForecast:"Pronóstico de la semana",weekAhead:"La semana que viene",sevenDays:"Siete días, toca para abrir",details:"Detalles",rightNow:"Ahora mismo, en detalle",detailsSub:"Viento · humedad · sol · luna",loading:"Cargando…",madeBy:"Hecho por Yasef ❤️",liveOpen:"En vivo desde Open-Meteo",addFavorite:"＋ Añadir favorita",emptyFavAria:"Lugar favorito vacío. Toca para añadir una ciudad aquí.",favAria:"{name}. Toca para elegir: mostrar su tiempo o cambiar la ciudad.",tapName:"Toca {name}",removeFav:"Quitar {name} de favoritas",cancelKeep:"Cancelar — dejar {name}",cancel:"Cancelar",whatDo:"¿Qué quieres hacer?",showWeather:"☀️ Mostrar el tiempo",seeWeather:"Ver ahora el tiempo de {name}",changeCity:"⌨️ Cambiar ciudad",typeDifferent:"Escribe otro nombre de ciudad",changeFav:"Cambiar ★ {name}",addFavCity:"Añadir una ciudad favorita",mainCityNote:"Esta es tu ciudad principal — la aplicación se abre en ella. ",changeNote:"Escribe el nombre de una ciudad y las ciudades coincidentes aparecen enseguida — toca una y ocupará arriba el lugar de {name}. O quita {name} y deja el lugar vacío por ahora.",addNote:"Escribe el nombre de una ciudad y las ciudades coincidentes aparecen enseguida — toca una y entrará en este lugar de arriba.",savedDevice:" Tu elección queda guardada en este dispositivo.",searchingCity:"Buscando esa ciudad… si no aparece nada, revisa la ortografía.",typeAbove:"Escribe arriba el nombre de una ciudad.",inSpot:" · en este lugar ahora",liveFailSaved:"La actualización en vivo no llegó — mostrando números guardados de {date}",updating:"En vivo desde Open-Meteo · actualizando…",savedDate:"lunes, 28 de diciembre de 2026, 5:15 p. m. ET",sunnyClear:"Soleado y despejado",clearNight:"Noche despejada",mostlyClear:"Mayormente despejado",partly:"Parcialmente nublado",overcast:"Cubierto",foggy:"Con niebla",drizzle:"Llovizna",heavyRain:"Lluvia fuerte",lightRain:"Lluvia ligera",rain:"Lluvia",snow:"Nieve",rainShowers:"Chubascos",snowShowers:"Chubascos de nieve",thunderstorm:"Tormenta eléctrica",cloudy:"Nublado",feelStorm:"quédate dentro si puedes",feelFreezing:"helando — abrigo grueso, gorro, guantes",feelWind:"abrígate, ese viento muerde",feelCoat:"día de abrigo cálido",feelJacket:"una chaqueta basta",feelComfort:"agradable afuera",feelWarm:"cálido — disfrútalo",feelHot:"calor — bebe agua, busca sombra",moonNew:"Luna nueva",moonWaxCres:"Creciente",moonFirst:"Cuarto creciente",moonWaxGib:"Gibosa creciente",moonFull:"Luna llena",moonWanGib:"Gibosa menguante",moonLast:"Cuarto menguante",moonWanCres:"Menguante",tempLoading:"Cargando temperatura",degreesF:"grados Fahrenheit",degreesC:"grados Celsius",couldntLoad:"No se pudo cargar el tiempo",noWeather:"Aún no hay tiempo para esta ciudad",checkConnection:"Revisa tu conexión e inténtalo de nuevo en un momento.",liveDidnt:"El tiempo en vivo no llegó. Revisa tu conexión y toca la ciudad otra vez.",noForecast:"Aún no se cargó el pronóstico para esa ciudad.",high:"Máxima",low:"Mínima",rainChance:"Prob. de lluvia",sun:"Sol",morning:"Mañana",afternoon:"Tarde",evening:"Noche",night:"Madrugada",avg:"prom.",rainUpTo:"lluvia hasta {n}%",sunrise:"Amanecer",sunset:"Atardecer",lowWord:"mínima",highWord:"Máxima",rainChanceDay:"prob. de lluvia {n}% para el día",hourSaved:" de los números guardados",tapDayClose:"Toca el día otra vez para cerrarlo.",hourUnavailable:"El pronóstico por horas de este día aún no está disponible, así que este es el pronóstico diario — sin horas inventadas. ",local:"local",feelsLike:"Sensación de",wind:"Viento",humidity:"Humedad",rainToday:"Lluvia hoy",moon:"Luna",gusts:"ráfagas",lit:"iluminada",pressHoldBigger:"Mantén presionado para agrandarlo.",pressHoldBig:"Mantén presionado para agrandarlo",strongWind:"Viento fuerte ahora — ráfagas de {n} mph. ¡Agárrate el sombrero!",thunderOver:"Tormenta eléctrica sobre {name} ahora — mejor esperar adentro.",liveUpdated:"En vivo desde Open-Meteo · actualizado {time}",savedNumbers:"Números guardados de {date} · actualización en vivo en camino…",now:"Ahora",next12:"próximas 12 horas en {name}",today:"Hoy",rainWord:"lluvia",tapDetail:"toca para detalle",dayDetailAria:"Detalle de {day}, toca para abrir",highs:"máximas",tapDay:"toca un día",moonTonight:"La luna esta noche",fullMoonIn:"Luna llena en unos {n} {unit}",newMoonIn:"Luna nueva en unos {n} {unit}",dayUnit:"día",daysUnit:"días",daysOld:"días",noNumbers:"Aún no hay números para esta ciudad.",fromDir:"desde el {dir}",cloudCover:"Nubosidad ahora:",airSoaked:"El aire está empapado — la lluvia está cerca",airDamp:"Un poco húmedo el aire",airComfort:"Aire agradable",feels:"Sensación",searchNoCity:"No se encontró una ciudad con ese nombre — revisa la ortografía e inténtalo de nuevo.",savedCity:"ciudad guardada",savedCities:"ciudades guardadas",searchAnother:"buscar otra",searchPopular:"Busca o toca una ciudad popular",noOtherCities:"Aún no hay otras ciudades — busca arriba o toca una ciudad popular y vivirá aquí.",removeName:"Quitar {name}",loadingWord:"cargando…"}
+};
+function tr(key, vars){
+  var txt = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  if(vars) Object.keys(vars).forEach(function(k){ txt = txt.replace("{" + k + "}", vars[k]); });
+  return txt;
+}
+function applyStaticLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.title = tr("title");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = tr(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", tr(el.getAttribute("data-i18n-aria"))); });
+  document.querySelectorAll("[data-i18n-title]").forEach(function(el){ el.setAttribute("title", tr(el.getAttribute("data-i18n-title"))); });
+  document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang); });
+}
+function setLang(l){
+  if(!I18N[l]) return;
+  lang = l; saveState(); applyStaticLang(); closeFavEditor();
+  renderFavBar(); renderSaved(); renderSelected(false); renderWidgetForMain();
+}
+
 var added = [], selectedId = "oceanside", unit = "F";
 /* The two favorite spots up top. Oceanside + İstanbul to start;
    either spot can be changed to another city, or emptied, and the
@@ -897,7 +939,7 @@ function deg(f){ return t(f) + "°"; }
 
 function saveState(){
   try{ localStorage.setItem(STORE_KEY, JSON.stringify(
-    { added:added, favorites:favorites, selectedId:selectedId, unit:unit })); }catch(e){}
+    { added:added, favorites:favorites, selectedId:selectedId, unit:unit, lang:lang })); }catch(e){}
 }
 function cleanCity(c){
   if(!c || !c.id || !c.name || typeof c.lat !== "number" || typeof c.lon !== "number") return null;
@@ -921,6 +963,7 @@ function loadState(){
     }
     if(s.selectedId) selectedId = s.selectedId;
     if(s.unit === "C" || s.unit === "F") unit = s.unit;
+    if(I18N[s.lang]) lang = s.lang;
   }catch(e){}
 }
 function allCities(){ return favorites.filter(Boolean).concat(added); }
@@ -947,31 +990,36 @@ var SEARCHABLE = FAVORITES.map(function(c){
 /* ---------- WMO weather codes ---------- */
 function codeInfo(code, isDay){
   var label, kind, mode;
-  if(code === 0){ label = isDay ? "Sunny & clear" : "Clear night"; kind = isDay ? "sunny" : "night"; mode = isDay ? "sunny" : "night"; }
-  else if(code === 1){ label = "Mostly clear"; kind = isDay ? "sunny" : "night"; mode = isDay ? "partly" : "night"; }
-  else if(code === 2){ label = "Partly cloudy"; kind = "partly"; mode = isDay ? "partly" : "night"; }
-  else if(code === 3){ label = "Overcast"; kind = "cloudy"; mode = "cloudy"; }
-  else if(code === 45 || code === 48){ label = "Foggy"; kind = "cloudy"; mode = "cloudy"; }
-  else if(code >= 51 && code <= 57){ label = "Drizzle"; kind = "rain"; mode = code >= 55 ? "drizzle-heavy" : "drizzle"; }
-  else if(code >= 61 && code <= 67){ label = code >= 65 ? "Heavy rain" : code === 61 ? "Light rain" : "Rain"; kind = "rain"; mode = code >= 65 ? "rain-heavy" : code === 61 ? "rain-light" : "rain"; }
-  else if(code >= 71 && code <= 77){ label = "Snow"; kind = "snow"; mode = "snow"; }
-  else if(code >= 80 && code <= 82){ label = "Rain showers"; kind = "rain"; mode = code >= 82 ? "rain-heavy" : code === 80 ? "rain-light" : "rain"; }
-  else if(code === 85 || code === 86){ label = "Snow showers"; kind = "snow"; mode = "snow"; }
-  else if(code >= 95){ label = "Thunderstorm"; kind = "storm"; mode = "storm"; }
-  else { label = "Cloudy"; kind = "cloudy"; mode = "cloudy"; }
+  if(code === 0){ label = isDay ? tr("sunnyClear") : tr("clearNight"); kind = isDay ? "sunny" : "night"; mode = isDay ? "sunny" : "night"; }
+  else if(code === 1){ label = tr("mostlyClear"); kind = isDay ? "sunny" : "night"; mode = isDay ? "partly" : "night"; }
+  else if(code === 2){ label = tr("partly"); kind = "partly"; mode = isDay ? "partly" : "night"; }
+  else if(code === 3){ label = tr("overcast"); kind = "cloudy"; mode = "cloudy"; }
+  else if(code === 45 || code === 48){ label = tr("foggy"); kind = "cloudy"; mode = "cloudy"; }
+  else if(code >= 51 && code <= 57){ label = tr("drizzle"); kind = "rain"; mode = code >= 55 ? "drizzle-heavy" : "drizzle"; }
+  else if(code >= 61 && code <= 67){ label = code >= 65 ? tr("heavyRain") : code === 61 ? tr("lightRain") : tr("rain"); kind = "rain"; mode = code >= 65 ? "rain-heavy" : code === 61 ? "rain-light" : "rain"; }
+  else if(code >= 71 && code <= 77){ label = tr("snow"); kind = "snow"; mode = "snow"; }
+  else if(code >= 80 && code <= 82){ label = tr("rainShowers"); kind = "rain"; mode = code >= 82 ? "rain-heavy" : code === 80 ? "rain-light" : "rain"; }
+  else if(code === 85 || code === 86){ label = tr("snowShowers"); kind = "snow"; mode = "snow"; }
+  else if(code >= 95){ label = tr("thunderstorm"); kind = "storm"; mode = "storm"; }
+  else { label = tr("cloudy"); kind = "cloudy"; mode = "cloudy"; }
   return { label:label, kind:kind, mode:mode };
 }
 function feelsNote(tempF, windMph, code){
-  if(code >= 95) return "stay inside if you can";
-  if(tempF <= 32) return "freezing — heavy coat, hat, gloves";
-  if(tempF <= 45) return windMph >= 15 ? "bundle up, that wind bites" : "a warm coat day";
-  if(tempF <= 58) return "a jacket will do";
-  if(tempF <= 72) return "comfortable out there";
-  if(tempF <= 85) return "warm — enjoy it";
-  return "hot — drink water, find shade";
+  if(code >= 95) return tr("feelStorm");
+  if(tempF <= 32) return tr("feelFreezing");
+  if(tempF <= 45) return windMph >= 15 ? tr("feelWind") : tr("feelCoat");
+  if(tempF <= 58) return tr("feelJacket");
+  if(tempF <= 72) return tr("feelComfort");
+  if(tempF <= 85) return tr("feelWarm");
+  return tr("feelHot");
 }
-var DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
-function dirName(degv){ return DIRS[Math.round(((degv % 360) / 22.5)) % 16]; }
+var DIRS = {
+  en:["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"],
+  tr:["K","KKD","KD","DKD","D","DGD","GD","GGD","G","GGB","GB","BGB","B","BBK","KB","KKB"],
+  he:["צ׳","צצמ","צמ","מצמ","מ׳","מדמ","דמ","דדמ","ד׳","דדמע","דמע","מעדמע","מע׳","מעצמע","צמע","צצמע"],
+  es:["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"]
+};
+function dirName(degv){ return DIRS[lang][Math.round(((degv % 360) / 22.5)) % 16]; }
 
 /* ---------- the real moon ---------- */
 function moonInfo(date){
@@ -981,14 +1029,14 @@ function moonInfo(date){
   var phase = age / synodic; /* 0 new, .5 full */
   var illum = (1 - Math.cos(2 * Math.PI * phase)) / 2;
   var name;
-  if(phase < 0.033 || phase > 0.967) name = "New moon";
-  else if(phase < 0.217) name = "Waxing crescent";
-  else if(phase < 0.283) name = "First quarter";
-  else if(phase < 0.467) name = "Waxing gibbous";
-  else if(phase < 0.533) name = "Full moon";
-  else if(phase < 0.717) name = "Waning gibbous";
-  else if(phase < 0.783) name = "Last quarter";
-  else name = "Waning crescent";
+  if(phase < 0.033 || phase > 0.967) name = tr("moonNew");
+  else if(phase < 0.217) name = tr("moonWaxCres");
+  else if(phase < 0.283) name = tr("moonFirst");
+  else if(phase < 0.467) name = tr("moonWaxGib");
+  else if(phase < 0.533) name = tr("moonFull");
+  else if(phase < 0.717) name = tr("moonWanGib");
+  else if(phase < 0.783) name = tr("moonLast");
+  else name = tr("moonWanCres");
   var toFull = ((0.5 - phase + 1) % 1) * synodic;
   var toNew = ((1 - phase) % 1) * synodic;
   return { age:age, phase:phase, illum:illum, name:name, toFull:toFull, toNew:toNew };
@@ -1086,8 +1134,8 @@ function fetchLive(c){
     if(selectedId === c.id && !cache[c.id]) showError(c);
     else if(selectedId === c.id && cache[c.id] && !cache[c.id].live){
       var u = $("updatedTxt");
-      if(u) u.textContent = "Live update didn't come through — showing saved numbers from " + SAVED_LABEL;
-      var fl = $("footLive"); if(fl) fl.textContent = "Live from Open-Meteo · updating…";
+      if(u) u.textContent = tr("liveFailSaved",{date:tr("savedDate")});
+      var fl = $("footLive"); if(fl) fl.textContent = tr("updating");
     }
   }).then(function(){ delete liveInFlight[c.id]; });
 }
@@ -1097,7 +1145,7 @@ function refreshAllLive(){
 }
 function geocodeCities(q){
   var url = "https://geocoding-api.open-meteo.com/v1/search?" + new URLSearchParams({
-    name:q, count:"8", language:"en", format:"json"
+    name:q, count:"8", language:lang, format:"json"
   }).toString();
   return fetch(url).then(function(r){
     if(!r.ok) throw new Error("HTTP " + r.status);
@@ -1125,26 +1173,39 @@ function mergeCities(local, remote){
 }
 
 /* ---------- time helpers (API times are city-local ISO) ---------- */
-var DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DOWS = {
+  en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  tr:["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"],
+  he:["יום ראשון","יום שני","יום שלישי","יום רביעי","יום חמישי","יום שישי","שבת"],
+  es:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"]
+};
+var MONS = {
+  en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  tr:["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"],
+  he:["ינו׳","פבר׳","מרץ","אפר׳","מאי","יוני","יולי","אוג׳","ספט׳","אוק׳","נוב׳","דצמ׳"],
+  es:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]
+};
 function parseLocal(iso){
   var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || "");
   if(!m) return null;
   return { y:+m[1], mo:+m[2], d:+m[3], h:+m[4], mi:+m[5] };
 }
 function fmtHour(h){
+  if(lang !== "en") return h + ":00";
   var ap = h >= 12 ? "PM" : "AM";
   var hh = h % 12; if(hh === 0) hh = 12;
   return hh + " " + ap;
 }
 function fmtTime(p){
+  var mm = (p.mi < 10 ? "0" : "") + p.mi;
+  if(lang !== "en") return p.h + ":" + mm;
   var ap = p.h >= 12 ? "PM" : "AM";
   var hh = p.h % 12; if(hh === 0) hh = 12;
-  return hh + ":" + (p.mi < 10 ? "0" : "") + p.mi + " " + ap;
+  return hh + ":" + mm + " " + ap;
 }
 function fmtDay(p){
-  var dow = DOW[new Date(p.y, p.mo - 1, p.d).getDay()];
-  return dow + ", " + MON[p.mo - 1] + " " + p.d;
+  var dow = DOWS[lang][new Date(p.y, p.mo - 1, p.d).getDay()];
+  return dow + ", " + MONS[lang][p.mo - 1] + " " + p.d;
 }
 
 /* ---------- render ---------- */
@@ -1155,8 +1216,8 @@ function renderFavBar(){
   bar.innerHTML = favorites.map(function(c, slot){
     if(!c){
       return '<span class="favslot"><button class="favbtn empty" data-favslot="' + slot +
-        '" aria-haspopup="dialog" aria-label="Empty favorite spot. Tap to add a city here.">' +
-        '<span class="fname">＋ Add favorite</span></button></span>';
+        '" aria-haspopup="dialog" aria-label="' + esc(tr("emptyFavAria")) + '">' +
+        '<span class="fname">' + esc(tr("addFavorite")) + '</span></button></span>';
     }
     var hit = cache[c.id];
     var temp = hit ? '<span class="ft">' + deg(hit.data.current.temperature_2m) + "</span>" : "";
@@ -1165,8 +1226,8 @@ function renderFavBar(){
     return '<span class="favslot' + (selectedId === c.id ? " selected" : "") + '">' +
       '<button class="favbtn" data-favslot="' + slot +
       '" aria-haspopup="dialog"' +
-      ' aria-label="' + esc(c.name) + '. Tap to choose: show its weather, or change the city."' +
-      ' title="Tap ' + esc(c.name) + '">' +
+      ' aria-label="' + esc(tr("favAria",{name:c.name})) + '"' +
+      ' title="' + esc(tr("tapName",{name:c.name})) + '">' +
       '<span class="fname">' + esc(c.name) + "</span>" + temp +
       '</button></span>';
   }).join("");
@@ -1187,15 +1248,15 @@ function openFavEditor(slot){
   renderFavChoices("");
   var rm = $("favRemove");
   rm.hidden = !cur;
-  if(cur) rm.textContent = "Remove " + cur.name + " from favorites";
-  $("favCancel").textContent = cur ? "Cancel — keep " + cur.name : "Cancel";
+  if(cur) rm.textContent = tr("removeFav",{name:cur.name});
+  $("favCancel").textContent = cur ? tr("cancelKeep",{name:cur.name}) : tr("cancel");
   if(cur){
     /* First the two big choices. Typing stays hidden until
        "Change city" is tapped. */
     $("favModalTitle").textContent = "★ " + cur.name;
-    $("favModalSub").textContent = "What do you want to do?";
-    $("favShowWeather").innerHTML = "☀️ Show weather<small>See " + esc(cur.name) + " weather now</small>";
-    $("favChangeCity").innerHTML = "⌨️ Change city<small>Type a different city name</small>";
+    $("favModalSub").textContent = tr("whatDo");
+    $("favShowWeather").innerHTML = esc(tr("showWeather")) + "<small>" + esc(tr("seeWeather",{name:cur.name})) + "</small>";
+    $("favChangeCity").innerHTML = esc(tr("changeCity")) + "<small>" + esc(tr("typeDifferent")) + "</small>";
     $("favChoice").hidden = false;
     $("favChange").hidden = true;
   }else{
@@ -1205,13 +1266,10 @@ function openFavEditor(slot){
 }
 function showFavChange(){
   var cur = favorites[favEditSlot];
-  $("favModalTitle").textContent = cur ? "Change ★ " + cur.name : "Add a favorite city";
+  $("favModalTitle").textContent = cur ? tr("changeFav",{name:cur.name}) : tr("addFavCity");
   $("favModalSub").textContent =
-    (favEditSlot === 0 ? "This is your main city — the app opens on it. " : "") +
-    (cur ? "Type a city name and matching cities appear right away — tap one and it takes " +
-           cur.name + "'s spot at the top. Or remove " + cur.name + " and leave the spot empty for now."
-         : "Type a city name and matching cities appear right away — tap one and it goes in this spot at the top.") +
-    " Your choice stays saved on this device.";
+    (favEditSlot === 0 ? tr("mainCityNote") : "") +
+    (cur ? tr("changeNote",{name:cur.name}) : tr("addNote")) + tr("savedDevice");
   $("favChoice").hidden = true;
   $("favChange").hidden = false;
 }
@@ -1251,8 +1309,7 @@ function renderFavList(list, q){
   var cur = favorites[favEditSlot];
   if(!list.length){
     $("favList").innerHTML = '<p class="empty">' + (q && q.length >= 2
-      ? "Searching for that city… if nothing appears, check the spelling."
-      : "Type a city name above.") + '</p>';
+      ? tr("searchingCity") : tr("typeAbove")) + '</p>';
     return;
   }
   $("favList").innerHTML = list.map(function(c, i){
@@ -1261,7 +1318,7 @@ function renderFavList(list, q){
     return '<button data-favpick="' + i + '"' + (isCur ? " disabled" : "") + ">" +
       "<span>" + (isCur ? "★ " : "") + esc(c.name) +
       "<small>" + esc([c.region, c.country].filter(Boolean).join(", ")) +
-      (isCur ? " · in this spot now" : "") + "</small></span>" +
+      (isCur ? tr("inSpot") : "") + "</small></span>" +
       '<span class="ftp">' + (hit ? deg(hit.data.current.temperature_2m) : "") + "</span></button>";
   }).join("");
   var btns = $("favList").querySelectorAll("[data-favpick]");
@@ -1330,10 +1387,10 @@ function bindCityButtons(container, closeAfter){
 function renderSaved(){
   var box = $("savedCities"); if(!box || !$("cityNote")) return;
   $("cityNote").textContent = added.length
-    ? added.length + (added.length === 1 ? " saved city" : " saved cities") + " · search for another"
-    : "Search, or tap a popular city";
+    ? added.length + " " + tr(added.length === 1 ? "savedCity" : "savedCities") + " · " + tr("searchAnother")
+    : tr("searchPopular");
   if(!added.length){
-    box.innerHTML = '<p class="empty" style="margin:4px 2px 0">No other cities yet — search above or tap a popular city, and it will live here.</p>';
+    box.innerHTML = '<p class="empty" style="margin:4px 2px 0">' + esc(tr("noOtherCities")) + '</p>';
     return;
   }
   box.innerHTML = added.map(function(c){
@@ -1345,9 +1402,9 @@ function renderSaved(){
       (info ? icon(info.kind) : icon("cloudy")) +
       '<span><span class="nm">' + esc(c.name) + '</span>' +
       '<span class="rg" style="display:block">' + esc([c.region, c.country].filter(Boolean).join(", ")) +
-      (info ? " · " + esc(info.label) : " · loading…") + "</span></span>" +
+      (info ? " · " + esc(info.label) : " · " + tr("loadingWord")) + "</span></span>" +
       '<span class="tp">' + (cur ? deg(cur.temperature_2m) : "…") + "</span></button>" +
-      '<button class="remove" data-remove="' + c.id + '" aria-label="Remove ' + esc(c.name) + '">×</button></div>';
+      '<button class="remove" data-remove="' + c.id + '" aria-label="' + esc(tr("removeName",{name:c.name})) + '">×</button></div>';
   }).join("");
   bindCityButtons(box, true);
   var rms = box.querySelectorAll("[data-remove]");
@@ -1445,8 +1502,7 @@ function setTemp(value){
   var s = (value == null || value === "…") ? "" : String(value);
   lastTempStr = s;
   $("tempRow").setAttribute("aria-label",
-    s === "" ? "Temperature loading"
-             : s + " degrees " + (unit === "F" ? "Fahrenheit" : "Celsius"));
+    s === "" ? tr("tempLoading") : s + " " + tr(unit === "F" ? "degreesF" : "degreesC"));
   renderLed();
   /* marker on the chilly-to-warm scale (worked out in °F either way) */
   var f = s === "" ? null : (unit === "F" ? Number(s) : Number(s) * 9 / 5 + 32);
@@ -1459,10 +1515,10 @@ function setTempUnit(){
 
 function showLoading(c){
   $("cityName").textContent = c.name + (c.region && c.region !== c.name ? ", " + c.region : "");
-  $("cityWhen").textContent = "One moment…";
+  $("cityWhen").textContent = tr("moment");
   setTemp("…");
   setTempUnit();
-  $("condWhat").textContent = "One moment…";
+  $("condWhat").textContent = tr("moment");
   $("condFeels").textContent = "";
   $("condHiLo").innerHTML = "";
   $("chips").innerHTML = "";
@@ -1473,20 +1529,20 @@ function showLoading(c){
 }
 function showError(c){
   $("cityName").textContent = c.name + (c.region && c.region !== c.name ? ", " + c.region : "");
-  $("cityWhen").textContent = "Couldn't load the weather";
+  $("cityWhen").textContent = tr("couldntLoad");
   setTemp("");
   setTempUnit();
-  $("condWhat").textContent = "No weather yet for this city";
-  $("condFeels").textContent = "Check your connection and try again in a moment.";
+  $("condWhat").textContent = tr("noWeather");
+  $("condFeels").textContent = tr("checkConnection");
   $("condHiLo").innerHTML = "";
   $("chips").innerHTML = "";
   $("alertBox").hidden = true;
   $("updatedRow").hidden = true;
   var lm = $("loadMsg");
   lm.hidden = false;
-  lm.innerHTML = "The live weather didn't come through. Check your connection, then tap the city again.";
-  $("hours").innerHTML = '<p class="empty">No forecast loaded for that city yet.</p>';
-  $("days").innerHTML = '<p class="empty">No forecast loaded for that city yet.</p>';
+  lm.innerHTML = esc(tr("liveDidnt"));
+  $("hours").innerHTML = '<p class="empty">' + esc(tr("noForecast")) + '</p>';
+  $("days").innerHTML = '<p class="empty">' + esc(tr("noForecast")) + '</p>';
   renderDetails(null, c);
   setSilhouette(c);
 }
@@ -1523,17 +1579,17 @@ function dayDetailHtml(data, d){
     return '<span class="day-fact"><span class="fl">' + label +
       '</span><span class="fv">' + value + "</span></span>";
   }
-  var html = "<h3>" + DOW[new Date(dp.y, dp.mo - 1, dp.d).getDay()] + ", " +
-    MON[dp.mo - 1] + " " + dp.d + " — " + esc(di.label) + "</h3>" +
+  var html = "<h3>" + DOWS[lang][new Date(dp.y, dp.mo - 1, dp.d).getDay()] + ", " +
+    MONS[lang][dp.mo - 1] + " " + dp.d + " — " + esc(di.label) + "</h3>" +
     '<div class="day-facts">' +
-    fact("High", deg(dhi)) + fact("Low", deg(dlo)) +
-    fact("Rain chance", pp != null ? pp + "%" : "—") +
-    fact("Sun", (sr ? "↑ " + fmtTime(sr) : "—") + "<br>" + (ss ? "↓ " + fmtTime(ss) : "")) +
+    fact(tr("high"), deg(dhi)) + fact(tr("low"), deg(dlo)) +
+    fact(tr("rainChance"), pp != null ? pp + "%" : "—") +
+    fact(tr("sun"), (sr ? "↑ " + fmtTime(sr) : "—") + "<br>" + (ss ? "↓ " + fmtTime(ss) : "")) +
     "</div>";
 
   var periodsHtml = "";
   if(idx.length){
-    var defs = [["Morning", 5, 11], ["Afternoon", 12, 17], ["Evening", 18, 23], ["Night", 0, 4]];
+    var defs = [[tr("morning"), 5, 11], [tr("afternoon"), 12, 17], [tr("evening"), 18, 23], [tr("night"), 0, 4]];
     var parts = [];
     defs.forEach(function(def){
       var sel = idx.filter(function(i2){
@@ -1550,21 +1606,21 @@ function dayDetailHtml(data, d){
         counts[code] = (counts[code] || 0) + 1;
         if(counts[code] > bestN){ bestN = counts[code]; bestCode = code; }
       });
-      var label = codeInfo(bestCode, def[0] !== "Night" && def[0] !== "Evening").label;
+      var label = codeInfo(bestCode, def[1] >= 5 && def[1] <= 12).label;
       parts.push({ first: parseLocal(hourly.time[sel[0]]).h,
         html: '<div class="period"><b>' + def[0] + "</b>" +
-          deg(sum / sel.length) + " avg · " + esc(label) +
-          (rainMax != null ? " · rain up to " + rainMax + "%" : "") + "</div>" });
+          deg(sum / sel.length) + " " + tr("avg") + " · " + esc(label) +
+          (rainMax != null ? " · " + tr("rainUpTo",{n:rainMax}) : "") + "</div>" });
     });
     parts.sort(function(a, b){ return a.first - b.first; });
     periodsHtml = parts.map(function(p2){ return p2.html; }).join("");
   } else {
     periodsHtml =
-      '<div class="period"><b>Morning</b>Sunrise ' + (sr ? fmtTime(sr) : "—") +
-        " · low " + deg(dlo) + "</div>" +
-      '<div class="period"><b>Afternoon</b>High ' + deg(dhi) + " · " + esc(di.label) + "</div>" +
-      '<div class="period"><b>Evening</b>Sunset ' + (ss ? fmtTime(ss) : "—") +
-        (pp != null ? " · rain chance " + pp + "% for the day" : "") + "</div>";
+      '<div class="period"><b>' + tr("morning") + '</b>' + tr("sunrise") + ' ' + (sr ? fmtTime(sr) : "—") +
+        " · " + tr("lowWord") + " " + deg(dlo) + "</div>" +
+      '<div class="period"><b>' + tr("afternoon") + '</b>' + tr("highWord") + ' ' + deg(dhi) + " · " + esc(di.label) + "</div>" +
+      '<div class="period"><b>' + tr("evening") + '</b>' + tr("sunset") + ' ' + (ss ? fmtTime(ss) : "—") +
+        (pp != null ? " · " + tr("rainChanceDay",{n:pp}) : "") + "</div>";
   }
   html += '<div class="periods">' + periodsHtml + "</div>";
 
@@ -1576,17 +1632,15 @@ function dayDetailHtml(data, d){
       var rp = hourly.precipitation_probability ? hourly.precipitation_probability[i2] : null;
       hoursHtml += '<div class="day-hour"><div class="t">' + fmtHour(hp.h) + "</div>" +
         icon(hi2.kind) + '<div class="temp">' + deg(hourly.temperature_2m[i2]) + "</div>" +
-        '<div class="rain">' + (rp == null ? "—" : rp + "% rain") + "</div></div>";
+        '<div class="rain">' + (rp == null ? "—" : rp + "% " + tr("rainWord")) + "</div></div>";
     });
     html += '<div class="day-hours">' + hoursHtml + "</div>" +
-      '<p class="day-note">Hour by hour' + (data._live ? "" : " from the saved numbers") + ", " +
+      '<p class="day-note">' + tr("hourByHour").split(",")[0] + (data._live ? "" : tr("hourSaved")) + ", " +
       fmtHour(parseLocal(hourly.time[idx[0]]).h) + "–" +
       fmtHour(parseLocal(hourly.time[idx[idx.length - 1]]).h) +
-      ". Tap the day again to close it.</p>";
+      ". " + tr("tapDayClose") + "</p>";
   } else {
-    html += '<p class="day-note">Hour-by-hour for this day is not available yet, ' +
-      "so this is the daily forecast — no made-up hours. " +
-      "Tap the day again to close it.</p>";
+    html += '<p class="day-note">' + tr("hourUnavailable") + tr("tapDayClose") + "</p>";
   }
   return html;
 }
@@ -1599,12 +1653,12 @@ function renderWeather(c, data){
   var tzName = (data.timezone || "").replace(/_/g, " ");
 
   $("cityName").textContent = c.name + (c.region && c.region !== c.name ? ", " + c.region : "");
-  $("cityWhen").textContent = (p ? fmtDay(p) + " · " + fmtTime(p) + " local" : "") +
+  $("cityWhen").textContent = (p ? fmtDay(p) + " · " + fmtTime(p) + " " + tr("local") : "") +
     (c.country ? " · " + c.country : "");
   setTemp(t(cur.temperature_2m));
   setTempUnit();
   $("condWhat").textContent = info.label;
-  $("condFeels").textContent = "Feels like " + deg(cur.apparent_temperature) + " — " +
+  $("condFeels").textContent = tr("feelsLike") + " " + deg(cur.apparent_temperature) + " — " +
     feelsNote(cur.temperature_2m, cur.wind_speed_10m, cur.weather_code);
   $("condHiLo").innerHTML = '<span class="hi">H ' + deg(daily.temperature_2m_max[0]) +
     '</span> · <span class="lo">L ' + deg(daily.temperature_2m_min[0]) + "</span>";
@@ -1616,45 +1670,42 @@ function renderWeather(c, data){
   var m = moonInfo(new Date());
   function chip(cls, iconSvg, label, value){
     return '<span class="chip ' + cls + '" tabindex="0" role="button" aria-label="' +
-      esc(label + ": " + value + ". Press and hold to make it bigger.") +
-      '" title="Press and hold to make it big">' + iconSvg +
+      esc(label + ": " + value + ". " + tr("pressHoldBigger")) +
+      '" title="' + esc(tr("pressHoldBig")) + '">' + iconSvg +
       '<span class="chip-text"><span class="chip-label">' + label + "</span><b>" +
       value + "</b></span></span>";
   }
   $("chips").innerHTML =
-    chip("chip-wind", chipIcon.wind, "Wind",
+    chip("chip-wind", chipIcon.wind, tr("wind"),
       dirName(cur.wind_direction_10m) + " " + Math.round(cur.wind_speed_10m) +
-      " mph · gusts " + Math.round(cur.wind_gusts_10m)) +
-    chip("chip-humidity", chipIcon.drop, "Humidity",
+      " mph · " + tr("gusts") + " " + Math.round(cur.wind_gusts_10m)) +
+    chip("chip-humidity", chipIcon.drop, tr("humidity"),
       Math.round(cur.relative_humidity_2m) + "%") +
-    chip("chip-rain", chipIcon.rain, "Rain today",
+    chip("chip-rain", chipIcon.rain, tr("rainToday"),
       rainChance != null ? rainChance + "%" : "—") +
-    chip("chip-sunrise", chipIcon.sun, "Sunrise",
+    chip("chip-sunrise", chipIcon.sun, tr("sunrise"),
       sunrise ? fmtTime(sunrise) : "—") +
-    chip("chip-sunset", chipIcon.moon, "Sunset",
+    chip("chip-sunset", chipIcon.moon, tr("sunset"),
       sunset ? fmtTime(sunset) : "—") +
-    chip("chip-moon", chipIcon.moon, "Moon",
-      m.name + " · " + Math.round(m.illum * 100) + "% lit");
+    chip("chip-moon", chipIcon.moon, tr("moon"),
+      m.name + " · " + Math.round(m.illum * 100) + "% " + tr("lit"));
 
   var ab = $("alertBox");
   if(cur.wind_gusts_10m >= 40){
     ab.hidden = false;
-    ab.innerHTML = chipIcon.warn + "<span>Strong wind right now — gusts to " +
-      Math.round(cur.wind_gusts_10m) + " mph. Hold onto your hat, Yasef!</span>";
+    ab.innerHTML = chipIcon.warn + "<span>" + esc(tr("strongWind",{n:Math.round(cur.wind_gusts_10m)})) + "</span>";
   } else if(cur.weather_code >= 95){
     ab.hidden = false;
-    ab.innerHTML = chipIcon.warn + "<span>Thunderstorm over " + esc(c.name) + " right now — best to wait it out inside.</span>";
+    ab.innerHTML = chipIcon.warn + "<span>" + esc(tr("thunderOver",{name:c.name})) + "</span>";
   } else { ab.hidden = true; ab.innerHTML = ""; }
 
   $("updatedRow").hidden = false;
   $("updatedTxt").textContent = data._live
-    ? "Live from Open-Meteo · updated " +
-      new Date(data._fetchedAt || Date.now()).toLocaleTimeString([], { hour:"numeric", minute:"2-digit" })
-    : "Saved numbers from " + SAVED_LABEL + " · live update on its way…";
+    ? tr("liveUpdated",{time:new Date(data._fetchedAt || Date.now()).toLocaleTimeString(LOCALES[lang], { hour:"numeric", minute:"2-digit" })})
+    : tr("savedNumbers",{date:tr("savedDate")});
   $("footLive").textContent = data._live
-    ? "Live from Open-Meteo · updated " +
-      new Date(data._fetchedAt || Date.now()).toLocaleTimeString([], { hour:"numeric", minute:"2-digit" })
-    : "Live from Open-Meteo · updating…";
+    ? tr("liveUpdated",{time:new Date(data._fetchedAt || Date.now()).toLocaleTimeString(LOCALES[lang], { hour:"numeric", minute:"2-digit" })})
+    : tr("updating");
   setSilhouette(c);
 
   /* The sky follows the actual condition by itself. */
@@ -1676,14 +1727,14 @@ function renderWeather(c, data){
     var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true);
     var rp = hourly.precipitation_probability ? hourly.precipitation_probability[h] : null;
     hoursHtml += '<div class="hour' + (h === startIdx ? " now-hour" : "") + '"><div class="t">' +
-      (h === startIdx ? "Now" : fmtHour(hp.h)) + "</div>" + icon(hi2.kind) +
+      (h === startIdx ? tr("now") : fmtHour(hp.h)) + "</div>" + icon(hi2.kind) +
       '<div class="temp">' + deg(hourly.temperature_2m[h]) + "</div>" +
       '<div class="rain">' + chipIcon.drop + (rp == null ? "—" : rp + "%") + "</div></div>";
   }
   $("hours").innerHTML = hoursHtml;
-  $("hourlyNote").textContent = "Now " + deg(cur.temperature_2m) + " · next 12 hours in " + c.name;
-  $("detailsNote").textContent = "Wind " + dirName(cur.wind_direction_10m) + " " +
-    Math.round(cur.wind_speed_10m) + " mph · humidity " +
+  $("hourlyNote").textContent = tr("now") + " " + deg(cur.temperature_2m) + " · " + tr("next12",{name:c.name});
+  $("detailsNote").textContent = tr("wind") + " " + dirName(cur.wind_direction_10m) + " " +
+    Math.round(cur.wind_speed_10m) + " mph · " + tr("humidity").toLowerCase() + " " +
     Math.round(cur.relative_humidity_2m) + "%";
 
   /* 7-day: tap a day to open its detail, opening another closes the previous */
@@ -1697,18 +1748,18 @@ function renderWeather(c, data){
     var left = ((dlo - lo) / Math.max(1, hi - lo) * 100).toFixed(1);
     var width = Math.max(8, (dhi - dlo) / Math.max(1, hi - lo) * 100).toFixed(1);
     var pp = daily.precipitation_probability_max ? daily.precipitation_probability_max[d] : null;
-    var dayName = d === 0 ? "Today" : DOW[new Date(dp.y, dp.mo - 1, dp.d).getDay()];
+    var dayName = d === 0 ? tr("today") : DOWS[lang][new Date(dp.y, dp.mo - 1, dp.d).getDay()];
     daysHtml += '<button type="button" class="day" data-day="' + d +
       '" aria-expanded="false" aria-controls="day-detail-' + d +
-      '" aria-label="' + dayName + " detail, tap to open" + '"><span class="dname">' +
-      (d === 0 ? "Today" : dayName.slice(0, 3)) +
-      "<small>" + MON[dp.mo - 1] + " " + dp.d + "</small></span>" + icon(di.kind) +
+      '" aria-label="' + esc(tr("dayDetailAria",{day:dayName})) + '"><span class="dname">' +
+      (d === 0 ? tr("today") : dayName.slice(0, 3)) +
+      "<small>" + MONS[lang][dp.mo - 1] + " " + dp.d + "</small></span>" + icon(di.kind) +
       '<span class="range"><span class="lo">' + deg(dlo) + '</span>' +
       '<span class="bar"><i style="left:' + left + "%;width:" + width + '%"></i></span>' +
       '<span class="hi">' + deg(dhi) + "</span></span>" +
       '<span class="day-chev" aria-hidden="true">▾</span>' +
-      '<span class="precip">' + esc(di.label) + (pp ? " · rain " + pp + "%" : "") +
-      " · tap for detail</span></button>" +
+      '<span class="precip">' + esc(di.label) + (pp ? " · " + tr("rainWord") + " " + pp + "%" : "") +
+      " · " + tr("tapDetail") + "</span></button>" +
       '<div class="day-detail" id="day-detail-' + d + '" hidden>' +
       dayDetailHtml(data, d) + "</div>";
   }
@@ -1730,8 +1781,8 @@ function renderWeather(c, data){
       }
     });
   }
-  $("weekNote").textContent = c.name + " · highs " + deg(Math.min.apply(null, daily.temperature_2m_max.slice(0,7))) +
-    "–" + deg(Math.max.apply(null, daily.temperature_2m_max.slice(0,7))) + " · tap a day";
+  $("weekNote").textContent = c.name + " · " + tr("highs") + " " + deg(Math.min.apply(null, daily.temperature_2m_max.slice(0,7))) +
+    "–" + deg(Math.max.apply(null, daily.temperature_2m_max.slice(0,7))) + " · " + tr("tapDay");
 
   renderDetails(data, c);
   if(c.id === mainCity().id) renderWidget(data);
@@ -1740,49 +1791,49 @@ function renderWeather(c, data){
 function renderDetails(data, c){
   var m = moonInfo(new Date());
   var moonNext = m.toFull < m.toNew
-    ? "Full moon in about " + Math.max(1, Math.round(m.toFull)) + (Math.round(m.toFull) === 1 ? " day" : " days")
-    : "New moon in about " + Math.max(1, Math.round(m.toNew)) + (Math.round(m.toNew) === 1 ? " day" : " days");
+    ? tr("fullMoonIn",{n:Math.max(1, Math.round(m.toFull)),unit:tr(Math.round(m.toFull) === 1 ? "dayUnit" : "daysUnit")})
+    : tr("newMoonIn",{n:Math.max(1, Math.round(m.toNew)),unit:tr(Math.round(m.toNew) === 1 ? "dayUnit" : "daysUnit")});
   var moonCard =
-    '<div class="detail"><div class="label">' + chipIcon.moon + "Moon tonight</div>" +
+    '<div class="detail"><div class="label">' + chipIcon.moon + tr("moonTonight") + "</div>" +
     '<div class="moonrow">' + moonSvg(58) +
     '<div><div class="value" style="font-size:21px">' + m.name + "</div>" +
-    '<div class="sub">' + Math.round(m.illum * 100) + "% lit · " + Math.round(m.age) +
-    " days old<br>" + moonNext + "</div></div></div></div>";
+    '<div class="sub">' + Math.round(m.illum * 100) + "% " + tr("lit") + " · " + Math.round(m.age) +
+    " " + tr("daysOld") + "<br>" + moonNext + "</div></div></div></div>";
 
   if(!data){
     $("details").innerHTML = moonCard +
-      '<div class="detail"><div class="label">' + chipIcon.wind + 'Wind</div>' +
-      '<div class="sub" style="margin-top:10px">No numbers yet for this city.</div></div>';
+      '<div class="detail"><div class="label">' + chipIcon.wind + tr("wind") + '</div>' +
+      '<div class="sub" style="margin-top:10px>" + tr("noNumbers") + "</div></div>';
     return;
   }
   var cur = data.current, daily = data.daily;
   var sunrise = parseLocal(daily.sunrise[0]), sunset = parseLocal(daily.sunset[0]);
   var hum = Math.round(cur.relative_humidity_2m);
   $("details").innerHTML =
-    '<div class="detail"><div class="label">' + chipIcon.wind + "Wind</div>" +
-      '<div class="value">' + Math.round(cur.wind_speed_10m) + ' mph</div><div class="sub" style="margin-bottom:12px">from the ' +
-      dirName(cur.wind_direction_10m) + " · gusts " + Math.round(cur.wind_gusts_10m) + " mph</div>" +
+    '<div class="detail"><div class="label">' + chipIcon.wind + tr("wind") + "</div>" +
+      '<div class="value">' + Math.round(cur.wind_speed_10m) + ' mph</div><div class="sub" style="margin-bottom:12px">' +
+      tr("fromDir",{dir:dirName(cur.wind_direction_10m)}) + " · " + tr("gusts") + " " + Math.round(cur.wind_gusts_10m) + " mph</div>" +
       '<svg class="compass" viewBox="0 0 64 64" aria-hidden="true">' +
       '<circle cx="32" cy="32" r="28" fill="none" stroke="var(--line)" stroke-width="2"/>' +
       '<text x="32" y="13" text-anchor="middle" font-size="11" font-weight="800" fill="var(--muted)">N</text>' +
       '<g class="needle-sway"><g transform="rotate(' + (cur.wind_direction_10m + 180) + ' 32 32)"><path d="M32 12 L38 36 L32 31 L26 36 Z" fill="#ff8a3d"/></g></g>' +
       '<circle cx="32" cy="32" r="3.5" fill="var(--ink)"/></svg></div>' +
 
-    '<div class="detail"><div class="label">' + chipIcon.drop + "Humidity</div>" +
+    '<div class="detail"><div class="label">' + chipIcon.drop + tr("humidity") + "</div>" +
       '<div class="value">' + hum + '%</div><div class="sub" style="margin-bottom:14px">' +
-      (hum >= 85 ? "The air is soaked — rain is close" : hum >= 65 ? "A bit damp in the air" : "Comfortable air") + "</div>" +
+      (hum >= 85 ? tr("airSoaked") : hum >= 65 ? tr("airDamp") : tr("airComfort")) + "</div>" +
       '<div class="bar" style="height:14px"><i style="left:0;width:' + hum +
       '%;background:linear-gradient(90deg,#63d6b8,#0e9b8a)"></i></div>' +
-      '<div class="sub">Cloud cover now: <b>' +
+      '<div class="sub">' + tr("cloudCover") + ' <b>' +
       (cur.cloud_cover != null ? Math.round(cur.cloud_cover) + "%" : "—") + "</b></div></div>" +
 
-    '<div class="detail"><div class="label">' + chipIcon.sun + "Sun</div>" +
+    '<div class="detail"><div class="label">' + chipIcon.sun + tr("sun") + "</div>" +
       '<svg class="sunarc" viewBox="0 0 160 74" aria-hidden="true">' +
       '<path d="M12 66 A68 58 0 0 1 148 66" fill="none" stroke="#ffb703" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>' +
       '<line x1="4" y1="66" x2="156" y2="66" stroke="var(--line)" stroke-width="2.5"/>' +
       '<circle class="sun-dot" cx="' + (cur.is_day ? 80 : 148) + '" cy="' + (cur.is_day ? 12 : 66) + '" r="7" fill="#ff8a3d"/></svg>' +
-      '<div class="sub" style="margin-top:10px">↑ Sunrise ' + (sunrise ? fmtTime(sunrise) : "—") +
-      "<br>↓ Sunset " + (sunset ? fmtTime(sunset) : "—") + "</div></div>" +
+      '<div class="sub" style="margin-top:10px">↑ ' + tr("sunrise") + ' ' + (sunrise ? fmtTime(sunrise) : "—") +
+      "<br>↓ " + tr("sunset") + " " + (sunset ? fmtTime(sunset) : "—") + "</div></div>" +
 
     moonCard;
 }
@@ -1797,9 +1848,9 @@ function renderWidget(data){
   var info = codeInfo(cur.weather_code, !!cur.is_day);
   $("wTemp").textContent = deg(cur.temperature_2m);
   $("wCond").textContent = info.label;
-  $("wSub").textContent = "Feels " + deg(cur.apparent_temperature) + " · H " +
+  $("wSub").textContent = tr("feels") + " " + deg(cur.apparent_temperature) + " · H " +
     deg(daily.temperature_2m_max[0]) + " L " + deg(daily.temperature_2m_min[0]) +
-    " · Wind " + dirName(cur.wind_direction_10m) + " " + Math.round(cur.wind_speed_10m) + " mph";
+    " · " + tr("wind") + " " + dirName(cur.wind_direction_10m) + " " + Math.round(cur.wind_speed_10m) + " mph";
   var hourly = data.hourly, startIdx = 0, key = cur.time.slice(0, 13);
   for(var i = 0; i < hourly.time.length; i++){
     if(hourly.time[i].slice(0, 13) >= key){ startIdx = i; break; }
@@ -1808,7 +1859,7 @@ function renderWidget(data){
   for(var h = startIdx; h < Math.min(startIdx + 5, hourly.time.length); h++){
     var hp = parseLocal(hourly.time[h]);
     var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true);
-    html += '<div class="w-hour"><div>' + (h === startIdx ? "Now" : fmtHour(hp.h)) + "</div>" +
+    html += '<div class="w-hour"><div>' + (h === startIdx ? tr("now") : fmtHour(hp.h)) + "</div>" +
       icon(hi2.kind) + "<div>" + deg(hourly.temperature_2m[h]) + "</div></div>";
   }
   $("wHours").innerHTML = html;
@@ -2150,7 +2201,7 @@ function applySky(m, night, cover){
 var searchToken = 0, searchTimer = null;
 function renderSearchResults(results){
   if(!results.length){
-    $("searchResults").innerHTML = '<p class="empty">No city found with that name — check the spelling and try again.</p>';
+    $("searchResults").innerHTML = '<p class="empty">' + esc(tr("searchNoCity")) + '</p>';
     return;
   }
   $("searchResults").innerHTML = results.map(function(c, i){
@@ -2278,6 +2329,9 @@ $("cityName").addEventListener("keydown", function(ev){
   box.addEventListener("focusout", release);
 })();
 /* ---------- °F/°C pill: tap to switch (no hold-zoom here) ---------- */
+document.querySelectorAll("[data-lang]").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
 $("btnF").addEventListener("click", function(){ setUnit("F"); });
 $("btnC").addEventListener("click", function(){ setUnit("C"); });
 function setUnit(u){
@@ -2291,6 +2345,7 @@ window.addEventListener("resize", resize);
 
 /* ---------- start ---------- */
 loadState();
+applyStaticLang();
 selectedId = mainCity().id; /* open on the main favorite */
 $("btnF").setAttribute("aria-pressed", unit === "F");
 $("btnC").setAttribute("aria-pressed", unit === "C");
