@@ -1280,6 +1280,42 @@ function liveUrl(c){
   });
   return "https://api.open-meteo.com/v1/forecast?" + p.toString();
 }
+/* Second rain check: MET Norway (free, no key). If it sees rain/snow
+   falling now, wording says rain/snow even if Open-Meteo precip is 0. */
+var metInFlight = {};
+function fetchMetCheck(c, data){
+  if(!c || !data || !data.current || metInFlight[c.id]) return;
+  metInFlight[c.id] = true;
+  var url = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" +
+    Number(c.lat).toFixed(4) + "&lon=" + Number(c.lon).toFixed(4);
+  fetch(url).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(function(j){
+    var ts = j && j.properties && j.properties.timeseries;
+    if(!ts || !ts.length) return;
+    var now = Date.now(), best = ts[0];
+    for(var i=0;i<ts.length;i++){
+      var t = Date.parse(ts[i].time);
+      if(t <= now) best = ts[i]; else break;
+    }
+    var n1 = best.data && best.data.next_1_hours;
+    if(!n1 || !n1.summary) return;
+    var sym = String(n1.summary.symbol_code || "");
+    var amt = n1.details && n1.details.precipitation_amount;
+    if(!(amt > 0)) return;
+    var changed = false;
+    if(/snow/.test(sym)){
+      if(!(data.current.snowfall > 0)){ data.current.snowfall = amt; changed = true; }
+      if(!(data.current.precipitation > 0)){ data.current.precipitation = amt; changed = true; }
+    } else if(/rain|sleet/.test(sym)){
+      if(!(data.current.precipitation > 0)){ data.current.precipitation = amt; changed = true; }
+    }
+    if(changed){
+      renderFavBar(); renderSaved();
+      if(selectedId === c.id) renderWeather(c, data);
+      if(c.id === mainCity().id) renderWidget(data);
+    }
+  }).catch(function(){}).then(function(){ delete metInFlight[c.id]; });
+}
 function fetchLive(c){
   if(!c || typeof c.lat !== "number" || liveInFlight[c.id]) return;
   liveInFlight[c.id] = true;
@@ -1293,6 +1329,7 @@ function fetchLive(c){
     renderFavBar(); renderSaved();
     if(selectedId === c.id) renderWeather(c, data);
     if(c.id === mainCity().id) renderWidget(data);
+    fetchMetCheck(c, data);
   }).catch(function(){
     if(selectedId === c.id && !cache[c.id]) showError(c);
     else if(selectedId === c.id && cache[c.id] && !cache[c.id].live){
