@@ -392,8 +392,8 @@
   @media(min-width:560px){.hours{grid-template-columns:repeat(6,1fr)}}
   .hour{position:relative;overflow:hidden;text-align:center;border-radius:18px;padding:11px 3px 9px;color:#fff;background:linear-gradient(180deg,rgba(10,70,135,.94),rgba(35,115,170,.88));border:1.5px solid rgba(255,255,255,.55)}
   .hour>*{position:relative;z-index:1}
-  .hour::before{content:"";position:absolute;z-index:0;width:90px;height:24px;border-radius:50%;background:rgba(255,255,255,.45);filter:blur(7px);right:-35px;top:18px;animation:hourDrift 8s ease-in-out infinite alternate}
-  @keyframes hourDrift{to{transform:translateX(-45px)}}
+  .hour::before{content:"";position:absolute;z-index:0;width:90px;height:24px;border-radius:50%;background:rgba(255,255,255,.45);filter:blur(7px);right:-35px;top:18px;animation:hourDrift 9s linear infinite}
+  @keyframes hourDrift{0%{transform:translateX(55px);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateX(-105px);opacity:0}}
   .hour.mode-rain,.hour.mode-rain-light,.hour.mode-rain-heavy,.hour.mode-drizzle,.hour.mode-drizzle-heavy,.hour.mode-storm{background:linear-gradient(180deg,rgba(27,42,66,.97),rgba(55,82,110,.92))}
   .hour.mode-snow{background:linear-gradient(180deg,rgba(35,65,105,.97),rgba(105,145,180,.9))}
   .hour.mode-night{background:linear-gradient(180deg,rgba(8,18,48,.97),rgba(35,55,105,.92))}
