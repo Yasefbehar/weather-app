@@ -1137,7 +1137,7 @@ function codeInfo(code, isDay, cover, precip){
      fully covered, never for sunny-with-clouds. */
   if(code >= 0 && code <= 3 && cover != null && !isNaN(cover)){
     if(cover <= 15) return { label:isDay ? tr("sunnyClear") : tr("clearNight"), kind:isDay ? "sunny" : "night", mode:isDay ? "sunny" : "night" };
-    if(cover <= 50) return { label:tr("partly"), kind:"partly", mode:isDay ? "partly" : "night" };
+    if(cover <= 65) return { label:tr("partly"), kind:"partly", mode:isDay ? "partly" : "night" };
     if(cover <= 85) return { label:tr("mostlyCloudy"), kind:"mostly", mode:"mostly" };
     return { label:tr("overcast"), kind:"cloudy", mode:"cloudy" };
   }
