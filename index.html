@@ -401,8 +401,8 @@
   .hour .t{font-size:14px;font-weight:800;color:#fff}
   .hour svg{width:34px;height:36px;margin:5px auto 2px;display:block}
   .hour .temp{font-size:21px;font-weight:900;color:#fff;line-height:1.1}
-  .hour .rain,.hour .hwind{font-size:13px;font-weight:800;color:#fff;line-height:1.25}
-  .hour .lab{display:block;font-size:10.5px;font-weight:700;opacity:.88;line-height:1.15;text-transform:capitalize}
+  .hour .rain,.hour .hwind{font-size:11.5px;font-weight:800;color:#fff;line-height:1.45;white-space:nowrap}
+  .hour .lab{display:inline;font-size:11.5px;font-weight:700;opacity:.88;line-height:1.15;text-transform:capitalize}
   .hours .hour.now-hour{outline:2.5px solid var(--warm)}
 
   .day{display:grid;grid-template-columns:76px 34px 1fr auto;gap:10px;align-items:center;
@@ -1959,8 +1959,8 @@ function renderWeather(c, data){
     hoursHtml += '<div class="hour mode-' + hi2.mode + (h === startIdx ? " now-hour" : "") + '"><div class="t">' +
       (h === startIdx ? tr("now") : fmtHour(hp.h)) + "</div>" + icon(hi2.kind) +
       '<div class="temp">' + deg(hourly.temperature_2m[h]) + "</div>" +
-      '<div class="rain">' + (rp == null ? "—" : rp + "%") + '<span class="lab">' + tr("rainWord") + '</span></div>' +
-      '<div class="hwind">' + (hw == null ? "—" : Math.round(hw)) + '<span class="lab">mph ' + tr("wind") + '</span></div></div>';
+      '<div class="rain">' + (rp == null ? "—" : rp + "%") + ' <span class="lab">' + tr("rainWord") + '</span></div>' +
+      '<div class="hwind">' + (hw == null ? "—" : Math.round(hw)) + ' <span class="lab">mph ' + tr("wind") + '</span></div></div>';
   }
   $("hours").innerHTML = hoursHtml;
   $("hourlyNote").textContent = tr("now") + " " + deg(cur.temperature_2m) + " · " + tr("next12",{name:c.name});
