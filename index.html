@@ -1119,12 +1119,19 @@ function dayCloudCover(hourly, dateStr){
   for(var i = 0; i < hourly.time.length; i++){
     if(hourly.time[i].slice(0, 10) !== dateStr) continue;
     if(hourly.is_day && !hourly.is_day[i]) continue; /* daytime sky decides the day's word */
-    if(hourly.cloud_cover[i] != null){ sum += hourly.cloud_cover[i]; n++; }
+    var hc = hourCover(hourly, i); if(hc != null){ sum += hc; n++; }
   }
   return n ? sum / n : null;
 }
 function curPrecip(cur){ return cur ? { p:(cur.precipitation||0), s:(cur.snowfall||0) } : null; }
 function hourPrecip(hourly, i){ return hourly && hourly.precipitation ? { p:(hourly.precipitation[i]||0), s:(hourly.snowfall ? hourly.snowfall[i]||0 : 0) } : null; }
+function effCover(total, low, mid, high){
+  if(low == null && mid == null && high == null) return total;
+  var e = Math.max(low || 0, mid || 0, (high || 0) * 0.35);
+  return total != null ? Math.min(total, e) : e;
+}
+function curCover(cur){ return cur ? effCover(cur.cloud_cover, cur.cloud_cover_low, cur.cloud_cover_mid, cur.cloud_cover_high) : null; }
+function hourCover(hourly, i){ return hourly ? effCover(hourly.cloud_cover ? hourly.cloud_cover[i] : null, hourly.cloud_cover_low ? hourly.cloud_cover_low[i] : null, hourly.cloud_cover_mid ? hourly.cloud_cover_mid[i] : null, hourly.cloud_cover_high ? hourly.cloud_cover_high[i] : null) : null; }
 function codeInfo(code, isDay, cover, precip){
   /* Rain check: if actual precipitation is falling, say rain/snow even
      when the model code only says cloudy/overcast (codes 0-3). */
@@ -1286,8 +1293,8 @@ var liveInFlight = {};
 function liveUrl(c){
   var p = new URLSearchParams({
     latitude: c.lat, longitude: c.lon,
-    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
-    hourly: "temperature_2m,weather_code,precipitation_probability,precipitation,rain,showers,snowfall,is_day,cloud_cover",
+    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+    hourly: "temperature_2m,weather_code,precipitation_probability,precipitation,rain,showers,snowfall,is_day,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset",
     temperature_unit: "fahrenheit", wind_speed_unit: "mph",
     timezone: "auto", forecast_days: "8"
@@ -1621,7 +1628,7 @@ function renderSaved(){
   box.innerHTML = added.map(function(c){
     var hit = cache[c.id];
     var cur = hit ? hit.data.current : null;
-    var info = cur ? codeInfo(cur.weather_code, cur.is_day, cur.cloud_cover, curPrecip(cur)) : null;
+    var info = cur ? codeInfo(cur.weather_code, cur.is_day, curCover(cur), curPrecip(cur)) : null;
     return '<div class="savedwrap">' +
       '<button class="savedcard" data-city="' + c.id + '" aria-pressed="' + (selectedId === c.id) + '">' +
       (info ? icon(info.kind) : icon("cloudy")) +
@@ -1812,7 +1819,7 @@ function dayDetailHtml(data, d){
         if(counts[code] > bestN){ bestN = counts[code]; bestCode = code; }
       });
       var covSum = 0, covN = 0;
-      if(hourly.cloud_cover) sel.forEach(function(i2){ if(hourly.cloud_cover[i2] != null){ covSum += hourly.cloud_cover[i2]; covN++; } });
+      if(hourly.cloud_cover) sel.forEach(function(i2){ var hc2 = hourCover(hourly, i2); if(hc2 != null){ covSum += hc2; covN++; } });
       var label = codeInfo(bestCode, def[1] >= 5 && def[1] <= 12, covN ? covSum / covN : null).label;
       parts.push({ first: parseLocal(hourly.time[sel[0]]).h,
         html: '<div class="period"><b>' + def[0] + "</b>" +
@@ -1835,7 +1842,7 @@ function dayDetailHtml(data, d){
     var hoursHtml = "";
     idx.forEach(function(i2){
       var hp = parseLocal(hourly.time[i2]);
-      var hi2 = codeInfo(hourly.weather_code[i2], hourly.is_day ? !!hourly.is_day[i2] : true, hourly.cloud_cover ? hourly.cloud_cover[i2] : null, hourPrecip(hourly, i2));
+      var hi2 = codeInfo(hourly.weather_code[i2], hourly.is_day ? !!hourly.is_day[i2] : true, hourCover(hourly, i2), hourPrecip(hourly, i2));
       var rp = hourly.precipitation_probability ? hourly.precipitation_probability[i2] : null;
       hoursHtml += '<div class="day-hour"><div class="t">' + fmtHour(hp.h) + "</div>" +
         icon(hi2.kind) + '<div class="temp">' + deg(hourly.temperature_2m[i2]) + "</div>" +
@@ -1855,7 +1862,7 @@ function dayDetailHtml(data, d){
 function renderWeather(c, data){
   var cur = data.current, daily = data.daily, hourly = data.hourly;
   var isDay = !!cur.is_day;
-  var info = codeInfo(cur.weather_code, isDay, cur.cloud_cover, curPrecip(cur));
+  var info = codeInfo(cur.weather_code, isDay, curCover(cur), curPrecip(cur));
   var p = parseLocal(cur.time);
   var tzName = (data.timezone || "").replace(/_/g, " ");
 
@@ -1933,7 +1940,7 @@ function renderWeather(c, data){
 
   /* The sky follows the actual condition by itself. */
   currentSky = { mode:info.mode, night:!isDay,
-                 cover:(cur.cloud_cover != null ? cur.cloud_cover : 50) };
+                 cover:(curCover(cur) != null ? curCover(cur) : 50) };
   applySky(currentSky.mode, currentSky.night, currentSky.cover);
 
   /* hourly: next 12 from the current hour */
@@ -1947,7 +1954,7 @@ function renderWeather(c, data){
   var hoursHtml = "";
   for(var h = startIdx; h < Math.min(startIdx + 12, hourly.time.length); h++){
     var hp = parseLocal(hourly.time[h]);
-    var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourly.cloud_cover ? hourly.cloud_cover[h] : null, hourPrecip(hourly, h));
+    var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourCover(hourly, h), hourPrecip(hourly, h));
     var rp = hourly.precipitation_probability ? hourly.precipitation_probability[h] : null;
     hoursHtml += '<div class="hour' + (h === startIdx ? " now-hour" : "") + '"><div class="t">' +
       (h === startIdx ? tr("now") : fmtHour(hp.h)) + "</div>" + icon(hi2.kind) +
@@ -2048,7 +2055,7 @@ function renderDetails(data, c){
       '<div class="bar" style="height:14px"><i style="left:0;width:' + hum +
       '%;background:linear-gradient(90deg,#63d6b8,#0e9b8a)"></i></div>' +
       '<div class="sub">' + tr("cloudCover") + ' <b>' +
-      (cur.cloud_cover != null ? Math.round(cur.cloud_cover) + "%" : "—") + "</b></div></div>" +
+      (curCover(cur) != null ? Math.round(curCover(cur)) + "%" : "—") + "</b></div></div>" +
 
     '<div class="detail"><div class="label">' + chipIcon.sun + tr("sun") + "</div>" +
       '<svg class="sunarc" viewBox="0 0 160 74" aria-hidden="true">' +
@@ -2068,7 +2075,7 @@ function renderWidgetForMain(){
 }
 function renderWidget(data){
   var cur = data.current, daily = data.daily;
-  var info = codeInfo(cur.weather_code, !!cur.is_day, cur.cloud_cover, curPrecip(cur));
+  var info = codeInfo(cur.weather_code, !!cur.is_day, curCover(cur), curPrecip(cur));
   $("wTemp").textContent = deg(cur.temperature_2m);
   $("wCond").textContent = info.label;
   $("wSub").textContent = tr("feels") + " " + deg(cur.apparent_temperature) + " · H " +
@@ -2081,7 +2088,7 @@ function renderWidget(data){
   var html = "";
   for(var h = startIdx; h < Math.min(startIdx + 5, hourly.time.length); h++){
     var hp = parseLocal(hourly.time[h]);
-    var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourly.cloud_cover ? hourly.cloud_cover[h] : null, hourPrecip(hourly, h));
+    var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourCover(hourly, h), hourPrecip(hourly, h));
     html += '<div class="w-hour"><div>' + (h === startIdx ? tr("now") : fmtHour(hp.h)) + "</div>" +
       icon(hi2.kind) + "<div>" + deg(hourly.temperature_2m[h]) + "</div></div>";
   }
