@@ -2508,9 +2508,14 @@ if($("citySearch")) $("citySearch").addEventListener("input", function(){
 });
 /* ---------- accordion: tap to open, opening one closes the previous ---------- */
 function setAcc(sec, open){
+  var body=sec.querySelector(".acc-body");
+  var was=sec.classList.contains("open");
   sec.classList.toggle("open", open);
   sec.querySelector(".acc-btn").setAttribute("aria-expanded", open ? "true" : "false");
-  sec.querySelector(".acc-body").hidden = !open;
+  if(open===was){body.hidden=!open;return;}
+  body.hidden=false;body.style.overflow="hidden";body.style.transition="height .35s ease,opacity .3s ease";
+  if(open){body.style.height="0px";body.style.opacity="0";requestAnimationFrame(function(){body.style.height=body.scrollHeight+"px";body.style.opacity="1";setTimeout(function(){body.style.height="";body.style.overflow="";},380);});}
+  else{body.style.height=body.scrollHeight+"px";body.style.opacity="1";requestAnimationFrame(function(){body.style.height="0px";body.style.opacity="0";setTimeout(function(){body.hidden=true;body.style.height="";body.style.overflow="";body.style.opacity="";},380);});}
 }
 function closeAllAcc(){
   var secs = document.querySelectorAll(".acc");
