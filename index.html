@@ -388,21 +388,21 @@
   .empty{color:var(--muted);font-weight:600;font-size:16px;line-height:1.55}
   .hours .empty,.details .empty{grid-column:1/-1;margin:6px 2px;padding:10px 4px}
 
-.hours{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow-y:auto;padding:2px}
-  .hour{position:relative;overflow:hidden;min-height:78px;line-height:1.15;flex:none;display:grid;grid-template-columns:72px 48px 1fr 1fr 1fr;align-items:center;gap:5px;text-align:center;border-radius:15px;padding:9px 11px;color:#fff;background:linear-gradient(90deg,rgba(4,34,72,.92),rgba(18,88,135,.8));border:1px solid rgba(255,255,255,.5)}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(min-width:560px){.hours{grid-template-columns:repeat(6,1fr)}}
+  .hour{position:relative;overflow:hidden;text-align:center;border-radius:18px;padding:11px 3px 9px;color:#fff;background:linear-gradient(180deg,rgba(10,70,135,.94),rgba(35,115,170,.88));border:1.5px solid rgba(255,255,255,.55)}
   .hour>*{position:relative;z-index:1}
-  .hour::before{content:"";position:absolute;z-index:0;width:130px;height:30px;border-radius:50%;background:rgba(255,255,255,.42);filter:blur(8px);right:-35px;top:7px;animation:hourDrift 8s ease-in-out infinite alternate}
-  .hour::after{content:"";position:absolute;z-index:0;width:100px;height:24px;border-radius:50%;background:rgba(255,255,255,.3);filter:blur(8px);right:70px;bottom:4px;animation:hourDrift 11s ease-in-out infinite alternate-reverse}
-  @keyframes hourDrift{to{transform:translateX(-65px)}}
-  .hour.mode-rain,.hour.mode-rain-light,.hour.mode-rain-heavy,.hour.mode-drizzle,.hour.mode-drizzle-heavy,.hour.mode-storm{background:linear-gradient(90deg,rgba(27,42,66,.96),rgba(55,82,110,.9))}
-  .hour.mode-snow{background:linear-gradient(90deg,rgba(35,65,105,.96),rgba(105,145,180,.88))}
-  .hour.mode-night{background:linear-gradient(90deg,rgba(8,18,48,.96),rgba(35,55,105,.9))}
-  .hour.mode-mostly,.hour.mode-cloudy{background:linear-gradient(90deg,rgba(35,62,92,.95),rgba(85,125,160,.88))}
-  .hour .t{font-size:23px;font-weight:600;text-align:left;color:#fff}
-  .hour svg{width:40px;height:42px;aspect-ratio:36/38;margin:auto;display:block}
-  .hour .temp,.hour .rain,.hour .hwind{font-size:21px;font-weight:800;color:#fff}
-  .hour .rain{display:block}
-  .hour .lab{display:block;font-size:11px;font-weight:600;opacity:.85;text-transform:capitalize}
+  .hour::before{content:"";position:absolute;z-index:0;width:90px;height:24px;border-radius:50%;background:rgba(255,255,255,.45);filter:blur(7px);right:-35px;top:18px;animation:hourDrift 8s ease-in-out infinite alternate}
+  @keyframes hourDrift{to{transform:translateX(-45px)}}
+  .hour.mode-rain,.hour.mode-rain-light,.hour.mode-rain-heavy,.hour.mode-drizzle,.hour.mode-drizzle-heavy,.hour.mode-storm{background:linear-gradient(180deg,rgba(27,42,66,.97),rgba(55,82,110,.92))}
+  .hour.mode-snow{background:linear-gradient(180deg,rgba(35,65,105,.97),rgba(105,145,180,.9))}
+  .hour.mode-night{background:linear-gradient(180deg,rgba(8,18,48,.97),rgba(35,55,105,.92))}
+  .hour.mode-mostly,.hour.mode-cloudy{background:linear-gradient(180deg,rgba(35,62,92,.96),rgba(85,125,160,.9))}
+  .hour .t{font-size:14px;font-weight:800;color:#fff}
+  .hour svg{width:34px;height:36px;margin:5px auto 2px;display:block}
+  .hour .temp{font-size:21px;font-weight:900;color:#fff;line-height:1.1}
+  .hour .rain,.hour .hwind{font-size:13px;font-weight:800;color:#fff;line-height:1.25}
+  .hour .lab{display:none}
   .hours .hour.now-hour{outline:2.5px solid var(--warm)}
 
   .day{display:grid;grid-template-columns:76px 34px 1fr auto;gap:10px;align-items:center;
