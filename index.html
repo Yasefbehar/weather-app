@@ -1708,7 +1708,7 @@ var DOT_FONT = {
 };
 /* degree ring: small 3x3 at the top, like the sign would draw it */
 var DOT_DEG = ["###","#.#","###"];
-function renderLed(){var s=lastTempStr===""?"—":lastTempStr;var f=s==="—"?999:(unit==="F"?Number(s):Number(s)*9/5+32);var cold=f<=45;var ci=$("coldIcons");if(ci)ci.innerHTML=cold?((f<40?'<span class="cold-hat"><svg width="38" height="33" viewBox="0 0 44 38"><path d="M6 28a16 16 0 0 1 32 0z" fill="#d62828"/><rect x="3" y="27" width="38" height="7" rx="3" fill="#fff"/><circle cx="22" cy="8" r="6" fill="#fff"/></svg></span>':'')+'<span class="cold-coat">🧥🧤</span>'):"";$("ledDisplay").innerHTML='<span class="big-temp">'+s+"°"+unit+"</span>";}
+function renderLed(){var s=lastTempStr===""?"—":lastTempStr;var f=s==="—"?999:(unit==="F"?Number(s):Number(s)*9/5+32);var cold=f<=45;var ci=$("coldIcons");if(ci)ci.innerHTML=cold?((f<40?'<span class="cold-hat"><svg width="38" height="33" viewBox="0 0 44 38"><path d="M6 28a16 16 0 0 1 32 0z" fill="#d62828"/><rect x="3" y="27" width="38" height="7" rx="3" fill="#fff"/><circle cx="22" cy="8" r="6" fill="#fff"/></svg></span>':'')+'<span class="cold-coat">🧥'+(f<40?'🧤':'')+'</span>'):"";$("ledDisplay").innerHTML='<span class="big-temp">'+s+"°"+unit+"</span>";}
 function setTemp(value){
   var s = (value == null || value === "…") ? "" : String(value);
   lastTempStr = s;
