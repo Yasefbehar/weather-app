@@ -748,6 +748,8 @@
   #tempCard,#condHiLo{cursor:pointer;transition:transform .35s ease;position:relative}
   #tempCard.popped{transform:scale(1.4);z-index:6}
   #condHiLo.popped{transform:scale(1.55);z-index:6}
+.big-temp{font-size:clamp(44px,11vw,58px);font-weight:900;color:#c9f2ff;line-height:1;letter-spacing:-.02em}
+.temp-card{background:linear-gradient(180deg,#2c4a6b,#1d3550)!important;border-color:#4a7296!important}
 </style>
 </head>
 <body>
@@ -1693,32 +1695,7 @@ var DOT_FONT = {
 };
 /* degree ring: small 3x3 at the top, like the sign would draw it */
 var DOT_DEG = ["###","#.#","###"];
-function renderLed(){
-  var s = lastTempStr === "" ? "-" : lastTempStr;
-  var chars = s.split("");
-  /* columns: 5 per char + 1 gap; degree 3 + 1 gap; unit 5 */
-  var cols = chars.length * 6 + 4 + 5;
-  var rows = 7, pitch = 10, r = 3.6;
-  var dots = [];
-  function put(x, y, on){
-    dots.push('<circle class="dot' + (on ? " on" : "") + '" cx="' + (x * pitch + 5) +
-      '" cy="' + (y * pitch + 5) + '" r="' + r + '"/>');
-  }
-  chars.forEach(function(ch, ci){
-    var glyph = DOT_FONT[ch] || DOT_FONT[" "];
-    for(var y = 0; y < rows; y++)
-      for(var x = 0; x < 5; x++) put(ci * 6 + x, y, glyph[y].charAt(x) === "#");
-  });
-  var degX = chars.length * 6;
-  for(var dy = 0; dy < 3; dy++)
-    for(var dx = 0; dx < 3; dx++) put(degX + dx, dy, DOT_DEG[dy].charAt(dx) === "#");
-  var unitGlyph = DOT_FONT[unit] || DOT_FONT["F"];
-  for(var uy = 0; uy < rows; uy++)
-    for(var ux = 0; ux < 5; ux++) put(degX + 4 + ux, uy, unitGlyph[uy].charAt(ux) === "#");
-  $("ledDisplay").innerHTML =
-    '<svg class="dot-matrix" viewBox="0 0 ' + (cols * pitch) + " " + (rows * pitch) +
-    '" aria-hidden="true">' + dots.join("") + "</svg>";
-}
+function renderLed(){var s=lastTempStr===""?"—":lastTempStr;$("ledDisplay").innerHTML='<span class="big-temp">'+s+"°"+unit+"</span>";}
 function setTemp(value){
   var s = (value == null || value === "…") ? "" : String(value);
   lastTempStr = s;
