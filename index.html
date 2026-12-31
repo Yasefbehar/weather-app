@@ -1139,13 +1139,13 @@ function codeInfo(code, isDay, cover, precip){
     if(cover <= 15) return { label:isDay ? tr("sunnyClear") : tr("clearNight"), kind:isDay ? "sunny" : "night", mode:isDay ? "sunny" : "night" };
     if(cover <= 50) return { label:tr("partly"), kind:"partly", mode:isDay ? "partly" : "night" };
     if(cover <= 85) return { label:tr("mostlyCloudy"), kind:"mostly", mode:"mostly" };
-    return { label:tr("mostlyCloudy"), kind:"mostly", mode:"mostly" };
+    return { label:tr("overcast"), kind:"cloudy", mode:"cloudy" };
   }
   var label, kind, mode;
   if(code === 0){ label = isDay ? tr("sunnyClear") : tr("clearNight"); kind = isDay ? "sunny" : "night"; mode = isDay ? "sunny" : "night"; }
   else if(code === 1){ label = tr("mostlyClear"); kind = isDay ? "sunny" : "night"; mode = isDay ? "partly" : "night"; }
   else if(code === 2){ label = tr("partly"); kind = "partly"; mode = isDay ? "partly" : "night"; }
-  else if(code === 3){ label = tr("mostlyCloudy"); kind = "mostly"; mode = "mostly"; }
+  else if(code === 3){ label = tr("overcast"); kind = "cloudy"; mode = "cloudy"; }
   else if(code === 45 || code === 48){ label = tr("foggy"); kind = "cloudy"; mode = "cloudy"; }
   else if(code >= 51 && code <= 57){ label = tr("drizzle"); kind = "rain"; mode = code >= 55 ? "drizzle-heavy" : "drizzle"; }
   else if(code >= 61 && code <= 67){ label = code >= 65 ? tr("heavyRain") : code === 61 ? tr("lightRain") : tr("rain"); kind = "rain"; mode = code >= 65 ? "rain-heavy" : code === 61 ? "rain-light" : "rain"; }
