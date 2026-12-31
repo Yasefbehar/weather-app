@@ -388,23 +388,22 @@
   .empty{color:var(--muted);font-weight:600;font-size:16px;line-height:1.55}
   .hours .empty,.details .empty{grid-column:1/-1;margin:6px 2px;padding:10px 4px}
 
-  .hours{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  @media(min-width:560px){.hours{grid-template-columns:repeat(6,1fr)}}
-  .hour{text-align:center;border-radius:18px;padding:13px 4px 11px;
-    background:linear-gradient(180deg,var(--p-peach),var(--card-solid));
-    border:1.5px solid var(--pb-peach)}
-  .hours .hour:nth-child(6n+2){background:linear-gradient(180deg,var(--p-mint),var(--card-solid));border-color:var(--pb-mint)}
-  .hours .hour:nth-child(6n+3){background:linear-gradient(180deg,var(--p-lav),var(--card-solid));border-color:var(--pb-lav)}
-  .hours .hour:nth-child(6n+4){background:linear-gradient(180deg,var(--p-sky),var(--card-solid));border-color:var(--pb-sky)}
-  .hours .hour:nth-child(6n+5){background:linear-gradient(180deg,var(--p-butter),var(--card-solid));border-color:var(--pb-butter)}
-  .hours .hour:nth-child(6n){background:linear-gradient(180deg,var(--p-rose),var(--card-solid));border-color:var(--pb-rose)}
-  .hour .t{font-size:14px;font-weight:700;color:var(--muted)}
-  .hour svg{width:32px;height:auto;aspect-ratio:36/38;margin:7px auto 3px;display:block}
-  .hour .temp{font-size:21px;font-weight:800}
-  .hour .rain{font-size:14px;font-weight:900;color:var(--rain);display:flex;align-items:center;justify-content:center;gap:2px;margin-top:2px}
-  .hour .rain svg{width:11px;height:11px;margin:0}
-  .hours .hour.now-hour{outline:2.5px solid var(--warm);
-    background:linear-gradient(180deg,#ffd9ae,var(--card-solid));border-color:var(--warm)}
+.hours{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow-y:auto;padding:2px}
+  .hour{position:relative;overflow:hidden;display:grid;grid-template-columns:72px 48px 1fr 1fr 1fr;align-items:center;gap:5px;text-align:center;border-radius:15px;padding:9px 11px;color:#fff;background:linear-gradient(90deg,rgba(4,34,72,.92),rgba(18,88,135,.8));border:1px solid rgba(255,255,255,.5)}
+  .hour>*{position:relative;z-index:1}
+  .hour::before{content:"";position:absolute;z-index:0;width:130px;height:30px;border-radius:50%;background:rgba(255,255,255,.42);filter:blur(8px);right:-35px;top:7px;animation:hourDrift 8s ease-in-out infinite alternate}
+  .hour::after{content:"";position:absolute;z-index:0;width:100px;height:24px;border-radius:50%;background:rgba(255,255,255,.3);filter:blur(8px);right:70px;bottom:4px;animation:hourDrift 11s ease-in-out infinite alternate-reverse}
+  @keyframes hourDrift{to{transform:translateX(-65px)}}
+  .hour.mode-rain,.hour.mode-rain-light,.hour.mode-rain-heavy,.hour.mode-drizzle,.hour.mode-drizzle-heavy,.hour.mode-storm{background:linear-gradient(90deg,rgba(27,42,66,.96),rgba(55,82,110,.9))}
+  .hour.mode-snow{background:linear-gradient(90deg,rgba(35,65,105,.96),rgba(105,145,180,.88))}
+  .hour.mode-night{background:linear-gradient(90deg,rgba(8,18,48,.96),rgba(35,55,105,.9))}
+  .hour.mode-mostly,.hour.mode-cloudy{background:linear-gradient(90deg,rgba(35,62,92,.95),rgba(85,125,160,.88))}
+  .hour .t{font-size:23px;font-weight:600;text-align:left;color:#fff}
+  .hour svg{width:40px;height:auto;aspect-ratio:36/38;margin:auto;display:block}
+  .hour .temp,.hour .rain,.hour .hwind{font-size:21px;font-weight:800;color:#fff}
+  .hour .rain{display:block}
+  .hour .lab{display:block;font-size:11px;font-weight:600;opacity:.85;text-transform:capitalize}
+  .hours .hour.now-hour{outline:2.5px solid var(--warm)}
 
   .day{display:grid;grid-template-columns:76px 34px 1fr auto;gap:10px;align-items:center;
     width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
@@ -1294,7 +1293,7 @@ function liveUrl(c){
   var p = new URLSearchParams({
     latitude: c.lat, longitude: c.lon,
     current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
-    hourly: "temperature_2m,weather_code,precipitation_probability,precipitation,rain,showers,snowfall,is_day,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
+    hourly: "temperature_2m,weather_code,precipitation_probability,precipitation,rain,showers,snowfall,is_day,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset",
     temperature_unit: "fahrenheit", wind_speed_unit: "mph",
     timezone: "auto", forecast_days: "8"
@@ -1956,10 +1955,12 @@ function renderWeather(c, data){
     var hp = parseLocal(hourly.time[h]);
     var hi2 = codeInfo(hourly.weather_code[h], hourly.is_day ? !!hourly.is_day[h] : true, hourCover(hourly, h), hourPrecip(hourly, h));
     var rp = hourly.precipitation_probability ? hourly.precipitation_probability[h] : null;
-    hoursHtml += '<div class="hour' + (h === startIdx ? " now-hour" : "") + '"><div class="t">' +
+    var hw = hourly.wind_speed_10m ? hourly.wind_speed_10m[h] : null;
+    hoursHtml += '<div class="hour mode-' + hi2.mode + (h === startIdx ? " now-hour" : "") + '"><div class="t">' +
       (h === startIdx ? tr("now") : fmtHour(hp.h)) + "</div>" + icon(hi2.kind) +
-      '<div class="temp">' + deg(hourly.temperature_2m[h]) + "</div>" +
-      '<div class="rain">' + chipIcon.drop + (rp == null ? "—" : rp + "%") + "</div></div>";
+      '<div class="temp">' + deg(hourly.temperature_2m[h]) + '<span class="lab">Temp</span></div>' +
+      '<div class="rain">' + (rp == null ? "—" : rp + "%") + '<span class="lab">' + tr("rainWord") + '</span></div>' +
+      '<div class="hwind">' + (hw == null ? "—" : Math.round(hw)) + '<span class="lab">mph ' + tr("wind") + '</span></div></div>';
   }
   $("hours").innerHTML = hoursHtml;
   $("hourlyNote").textContent = tr("now") + " " + deg(cur.temperature_2m) + " · " + tr("next12",{name:c.name});
