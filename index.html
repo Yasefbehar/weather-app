@@ -1697,7 +1697,7 @@ var DOT_FONT = {
 };
 /* degree ring: small 3x3 at the top, like the sign would draw it */
 var DOT_DEG = ["###","#.#","###"];
-function renderLed(){var s=lastTempStr===""?"—":lastTempStr;var f=s==="—"?999:(unit==="F"?Number(s):Number(s)*9/5+32);var cold=f<=40;var ci=$("coldIcons");if(ci)ci.textContent=cold?"🧥🧤":"";$("ledDisplay").innerHTML='<span class="big-temp">'+s+"°"+unit+"</span>";}
+function renderLed(){var s=lastTempStr===""?"—":lastTempStr;var f=s==="—"?999:(unit==="F"?Number(s):Number(s)*9/5+32);var cold=f<=40;var ci=$("coldIcons");if(ci)ci.textContent=cold?"🧢🧥🧤":"";$("ledDisplay").innerHTML='<span class="big-temp">'+s+"°"+unit+"</span>";}
 function setTemp(value){
   var s = (value == null || value === "…") ? "" : String(value);
   lastTempStr = s;
