@@ -1398,8 +1398,8 @@ function fetchMetCheck(c, data){
 var nwsCache = {}, nwsInFlight = {}, heavyWindGust = 0;
 function nwsIsUS(c){
   if(!c || typeof c.lat !== "number") return false;
-  if(c.country) return /united states|usa|puerto rico|guam|virgin islands/i.test(c.country);
-  var la=c.lat, lo=c.lon; /* my-location: rough US incl. AK/HI/PR boxes */
+  if(c.country && /united states|u\.s\.a?\.?|usa|puerto rico|guam|virgin islands/i.test(c.country)) return true;
+  var la=c.lat, lo=c.lon; /* coords decide if country missing/stale (saved cities) */
   return (la>=18&&la<=72&&lo>=-172&&lo<=-66)||(la>=51&&la<=72&&lo>=172)||(la>=13&&la<=20&&lo>=144&&lo<=146);
 }
 function nwsUntil(a){
@@ -1431,6 +1431,7 @@ function badgeList(c){
     out.push({key:"wind",emoji:"💨",label:"Wind",cls:"b-orange",wind:true});
   var t=c&&tideCache[c.id];
   if(t&&t.high) out.push({key:"tide",emoji:"🌙🌊",label:"Tide",cls:"b-blue",tide:t,two:true});
+  else if(c && tideStation(c)) out.push({key:"tide",emoji:"🌊",label:"Tide",cls:"b-blue",tidePending:true});
   return out;
 }
 function renderBadges(c){
@@ -1472,7 +1473,9 @@ function renderBadges(c){
     }
     h+="</div>";
   });
-  if(tide){
+  if(tide && tide.tidePending){
+    h+='<div class="bc-item"><h4>🌙🌊 High tide</h4><p>Loading tide times… tap Close and try again in a moment.</p></div>';
+  } else if(tide){
     var t=tide.tide;
     h+='<div class="bc-item"><h4>🌙🌊 High tide</h4>'+
        '<p class="bc-big">High tide '+esc(tideFmt(t.high.t))+
@@ -1538,19 +1541,30 @@ function fetchTide(c){
   var st=tideStation(c);
   if(!st){ if(c) tideCache[c.id]=null; renderTide(c); return; }
   if(tideInFlight[c.id]) return; tideInFlight[c.id]=true;
-  var d=new Date(), d2=new Date(Date.now()+2*864e5);
+  var d=new Date(Date.now()-864e5), d2=new Date(Date.now()+3*864e5);
   var f=function(x){return x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");};
-  var url="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&format=json&interval=hilo&time_zone=lst_ldt&units=english&datum=MLLW&station="+st[0]+"&begin_date="+f(d)+"&end_date="+f(d2)+"&application=weather-app";
-  fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function(j){
-    var preds=(j&&j.predictions)||[], now=new Date(), hi=null, lo=null;
-    preds.forEach(function(p){
-      var pt=new Date(p.t.replace(" ","T"));
-      if(pt>now){ if(p.type==="H"&&!hi)hi=p; if(p.type==="L"&&!lo)lo=p; }
-    });
-    tideCache[c.id]=hi?{high:hi,low:lo,station:st[1]}:null;
-  }).catch(function(){ tideCache[c.id]=null; })
-  .then(function(){ delete tideInFlight[c.id]; if(selectedId===c.id) renderTide(c); });
+  var sorted=TIDE_STATIONS.slice().sort(function(a,b){
+    var da=Math.pow((c.lat-a[2])*111,2)+Math.pow((c.lon-a[3])*84,2);
+    var db=Math.pow((c.lat-b[2])*111,2)+Math.pow((c.lon-b[3])*84,2); return da-db;});
+  var tries=[sorted[0],sorted[1]].filter(Boolean);
+  var attempt=function(i){
+    var stn=tries[i];
+    var url="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&format=json&interval=hilo&time_zone=lst_ldt&units=english&datum=MLLW&station="+stn[0]+"&begin_date="+f(d)+"&end_date="+f(d2)+"&application=weather-app";
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(j){
+      var preds=(j&&j.predictions)||[], now=new Date(), hi=null, lo=null;
+      preds.forEach(function(p){
+        var pt=new Date(p.t.replace(" ","T"));
+        if(pt>now){ if(p.type==="H"&&!hi)hi=p; if(p.type==="L"&&!lo)lo=p; }
+      });
+      if(!hi) throw new Error("no tide");
+      tideCache[c.id]={high:hi,low:lo,station:stn[1]};
+    }).catch(function(e){ if(i+1<tries.length) return attempt(i+1); throw e; });
+  };
+  attempt(0).catch(function(){
+    tideCache[c.id]=null;
+    setTimeout(function(){ if(selectedId===c.id) fetchTide(c); },30000); /* retry, badge stays */
+  }).then(function(){ delete tideInFlight[c.id]; if(selectedId===c.id) renderTide(c); });
 }
 function fetchLive(c){
   if(!c || typeof c.lat !== "number" || liveInFlight[c.id]) return;
@@ -1580,6 +1594,7 @@ function refreshAllLive(){
   var list = allCities();
   if(myLocationCity) list = list.concat([myLocationCity]);
   list.forEach(function(c){ if(!seen[c.id]){ seen[c.id] = true; fetchLive(c); } });
+  var sel=findCity(selectedId); if(sel){ fetchNws(sel); fetchTide(sel); }
 }
 function geocodeCities(q){
   var url = "https://geocoding-api.open-meteo.com/v1/search?" + new URLSearchParams({
