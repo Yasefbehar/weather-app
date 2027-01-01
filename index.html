@@ -317,6 +317,58 @@
   @keyframes needleSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
   .sun-dot{transform-box:fill-box;transform-origin:center;animation:sunPulse 2.4s ease-in-out infinite}
   @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+
+  /* Tiny tappable badges (alerts + tide): absolute overlay, zero layout shift */
+  .badges{position:absolute;top:2px;right:4px;z-index:45;display:flex;gap:7px}
+  .badge{position:relative;width:49px;height:49px;border-radius:50%;padding:3px 0 2px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    color:#fff;font:inherit;border:2px solid rgba(255,255,255,.8);
+    background:rgba(10,40,70,.55);backdrop-filter:blur(6px);box-shadow:0 5px 14px rgba(0,10,30,.35)}
+  .badge:active{transform:scale(.93)}
+  .badge.b-red{background:rgba(160,25,25,.78);border-color:#ffb3ab}
+  .badge.b-orange{background:rgba(190,95,0,.8);border-color:#ffd9a8}
+  .badge.b-blue{background:rgba(8,80,125,.68);border-color:#a8e2ff}
+  .badge-emoji{font-size:21px;line-height:1.08;animation:coldbob 1.4s ease-in-out infinite}
+  .badge-emoji.two{font-size:17px;letter-spacing:-3px;padding-right:3px}
+  .badge-label{font-size:9px;font-weight:900;letter-spacing:.03em;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .badge-dot{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;
+    border:2px solid #fff;animation:badgePulse 1.1s ease-in-out infinite}
+  .b-red .badge-dot{background:#ff3b30}
+  .b-orange .badge-dot{background:#ff9500}
+  @keyframes badgePulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,80,60,.55)}
+    50%{transform:scale(1.25);box-shadow:0 0 0 6px rgba(255,80,60,0)}}
+  .badge-scrim{position:absolute;inset:0;z-index:35;background:rgba(0,18,38,.38)}
+  .badge-scrim[hidden]{display:none}
+  .badge-card{position:absolute;top:62px;max-height:72%;overflow:auto;left:14px;right:14px;z-index:40;border-radius:20px;
+    padding:16px 18px 15px;color:#fff;border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 14px 34px rgba(0,10,30,.45);text-align:left}
+  .badge-card[hidden]{display:none}
+  .badge-card.bc-red{background:linear-gradient(180deg,#c81e1e,#8f1212)}
+  .badge-card.bc-orange{background:linear-gradient(180deg,#e8760a,#b45300)}
+  .badge-card.bc-blue{background:linear-gradient(180deg,#0b6ea8,#084a73)}
+  .badge-card h3{margin:0 34px 6px 0;font-size:20px;font-weight:900;line-height:1.25}
+  .badge-card .bc-until{font-size:13.5px;font-weight:800;opacity:.95;margin-bottom:8px}
+  .badge-card p{margin:0 0 8px;font-size:15.5px;font-weight:600;line-height:1.45}
+  .badge-card .bc-big{font-size:19px;font-weight:900}
+  .badge-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.22);color:#fff;
+    font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+  .badge-close{margin-top:4px;background:rgba(255,255,255,.22);color:#fff;
+    border:1.5px solid rgba(255,255,255,.85);border-radius:999px;padding:8px 18px;
+    font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;min-height:42px}
+
+
+  .badge.b-flash{animation:alertFlash .85s ease-in-out infinite;border-color:#fff}
+  @keyframes alertFlash{0%,100%{background:rgba(185,18,18,.92);box-shadow:0 0 0 0 rgba(255,45,35,.75),0 5px 14px rgba(0,10,30,.35);transform:scale(1)}
+    50%{background:rgba(255,59,48,.98);box-shadow:0 0 0 9px rgba(255,45,35,0),0 5px 18px rgba(255,0,0,.55);transform:scale(1.09)}}
+  .badge-count{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;border-radius:999px;background:#fff;color:#b31212;
+    font-size:11px;font-weight:900;line-height:19px;text-align:center;border:2px solid #b31212}
+  .bc-item{border-top:1px solid rgba(255,255,255,.35);padding-top:10px;margin-top:10px}
+  .bc-item:first-of-type{border-top:0;padding-top:0;margin-top:2px}
+  .bc-item h4{margin:0 0 3px;font-size:17.5px;font-weight:900;line-height:1.25}
+  .bc-item .bc-until{margin-bottom:5px}
+  .bc-item p{font-size:14.5px;margin-bottom:5px}
+
   .alert{margin-top:16px;display:flex;gap:11px;align-items:flex-start;background:rgba(150,32,32,.8);
     border:1px solid rgba(255,190,160,.65);border-radius:18px;padding:14px 16px;font-size:16px;font-weight:600;
     backdrop-filter:blur(8px);max-width:660px;line-height:1.45}
@@ -871,6 +923,9 @@ button,.chip,.acc-head,.hour,.day{-webkit-tap-highlight-color:transparent;transi
     </svg>
 
     <div class="sky-inner">
+      <div class="badges" id="badgeBar"></div>
+      <div class="badge-scrim" id="badgeScrim" hidden></div>
+      <div class="badge-card" id="badgeCard" role="alertdialog" hidden></div>
       <div class="toprow">
         <div class="langbar" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true">English</button>
@@ -1338,6 +1393,165 @@ function fetchMetCheck(c, data){
     }
   }).catch(function(){}).then(function(){ delete metInFlight[c.id]; });
 }
+
+/* ---------- NWS alerts (US only, free, no key; silent elsewhere) ---------- */
+var nwsCache = {}, nwsInFlight = {}, heavyWindGust = 0;
+function nwsIsUS(c){
+  if(!c || typeof c.lat !== "number") return false;
+  if(c.country) return /united states|usa|puerto rico|guam|virgin islands/i.test(c.country);
+  var la=c.lat, lo=c.lon; /* my-location: rough US incl. AK/HI/PR boxes */
+  return (la>=18&&la<=72&&lo>=-172&&lo<=-66)||(la>=51&&la<=72&&lo>=172)||(la>=13&&la<=20&&lo>=144&&lo<=146);
+}
+function nwsUntil(a){
+  var t=a.ends||a.expires; if(!t) return "";
+  var d=new Date(t); if(isNaN(d)) return "";
+  return "until "+d.toLocaleString(LOCALES[lang]||"en-US",{weekday:"short",hour:"numeric",minute:"2-digit"});
+}
+var openBadge = null; /* "nws0" | "wind" | "tide" | null */
+function badgeKind(ev){
+  ev=String(ev||"").toLowerCase();
+  if(/coastal|flood|surge|tsunami/.test(ev)) return ["🌊","Flood"];
+  if(/wind/.test(ev)) return ["💨","Wind"];
+  if(/winter|snow|blizzard|ice|freez|frost|cold/.test(ev)) return ["❄️","Snow"];
+  if(/thunder|tornado/.test(ev)) return ["⛈️","Storm"];
+  if(/hurricane|tropical/.test(ev)) return ["🌀","Storm"];
+  if(/heat/.test(ev)) return ["🥵","Heat"];
+  if(/fog/.test(ev)) return ["🌫️","Fog"];
+  if(/fire|smoke/.test(ev)) return ["🔥","Fire"];
+  return ["⚠","Alert"];
+}
+function badgeList(c){
+  var list=(c&&nwsCache[c.id])||[], out=[];
+  list.slice(0,3).forEach(function(a,i){
+    var k=badgeKind(a.event), warn=/warning/i.test(a.event||"");
+    out.push({key:"nws"+i,emoji:k[0],label:k[1],cls:warn?"b-red":"b-orange",alert:a});
+  });
+  var hasWind=list.some(function(a){return /wind/i.test(a.event||"");});
+  if(!hasWind && heavyWindGust>=35)
+    out.push({key:"wind",emoji:"💨",label:"Wind",cls:"b-orange",wind:true});
+  var t=c&&tideCache[c.id];
+  if(t&&t.high) out.push({key:"tide",emoji:"🌙🌊",label:"Tide",cls:"b-blue",tide:t,two:true});
+  return out;
+}
+function renderBadges(c){
+  var bar=$("badgeBar"), card=$("badgeCard"), scrim=$("badgeScrim");
+  if(!bar) return;
+  var items=badgeList(c);
+  var danger=items.filter(function(b){return b.cls!=="b-blue";});
+  var tide=null; items.forEach(function(b){ if(b.tide) tide=b; });
+  if(!items.length){ bar.innerHTML=""; openBadge=null; card.hidden=true; scrim.hidden=true; return; }
+  var isAlert=danger.length>0;
+  bar.innerHTML='<button type="button" class="badge '+(isAlert?"b-red b-flash":"b-blue")+'" data-badge="all" '+
+    'aria-label="'+(isAlert?"Weather alert — tap for details":"Tide — tap for details")+'" aria-expanded="'+(openBadge==="all")+'">'+
+    '<span class="badge-emoji" aria-hidden="true">'+(isAlert?"⚠":"🌊")+'</span>'+
+    '<span class="badge-label">'+(isAlert?"Alert":"Tide")+'</span>'+
+    (danger.length>1?'<span class="badge-count" aria-hidden="true">'+danger.length+'</span>':"")+
+    '</button>';
+  bar.querySelector("[data-badge]").onclick=function(){
+    openBadge=(openBadge==="all")?null:"all"; renderBadges(c);
+  };
+  if(openBadge!=="all"){ openBadge=null; card.hidden=true; card.innerHTML=""; scrim.hidden=true; return; }
+  card.className="badge-card "+(isAlert?"bc-red":"bc-blue");
+  var h='<button type="button" class="badge-x" id="badgeX" aria-label="Close">✕</button>';
+  h+="<h3>"+(isAlert?"⚠ Weather Alert":"🌊 Tide")+"</h3>";
+  danger.forEach(function(b){
+    h+='<div class="bc-item">';
+    if(b.alert){
+      var a=b.alert;
+      h+="<h4>"+b.emoji+" "+esc(a.event||"Weather alert")+"</h4>"+
+         '<div class="bc-until">'+esc(nwsUntil(a))+"</div>";
+      var txt=String(a.headline||"").trim();
+      var ins=String(a.instruction||"").replace(/\s+/g," ").trim();
+      if(ins.length>220) ins=ins.slice(0,217)+"…";
+      if(txt) h+="<p>"+esc(txt)+"</p>";
+      if(ins) h+="<p>"+esc(ins)+"</p>";
+    } else if(b.wind){
+      h+="<h4>💨 Heavy wind</h4>"+
+         '<div class="bc-until">gusts '+Math.round(heavyWindGust)+' mph</div>'+
+         "<p>Strong gusts right now. Secure loose outdoor items and take care driving, especially on bridges.</p>";
+    }
+    h+="</div>";
+  });
+  if(tide){
+    var t=tide.tide;
+    h+='<div class="bc-item"><h4>🌙🌊 High tide</h4>'+
+       '<p class="bc-big">High tide '+esc(tideFmt(t.high.t))+
+       (t.low?" &nbsp;·&nbsp; Low tide "+esc(tideFmt(t.low.t)):"")+"</p>"+
+       "<p>"+esc(t.station)+"</p></div>";
+  }
+  h+='<button type="button" class="badge-close" id="badgeClose">✕ Close</button>';
+  card.innerHTML=h; card.hidden=false; scrim.hidden=false;
+  var close=function(){ openBadge=null; renderBadges(c); };
+  $("badgeX").onclick=close; $("badgeClose").onclick=close; scrim.onclick=close;
+}
+function renderNws(c){ renderBadges(c); }
+function fetchNws(c){
+  if(!nwsIsUS(c)){ if(c) nwsCache[c.id]=[]; renderNws(c); return; }
+  if(nwsInFlight[c.id]) return;
+  nwsInFlight[c.id]=true;
+  var url="https://api.weather.gov/alerts/active?point="+Number(c.lat).toFixed(4)+","+Number(c.lon).toFixed(4);
+  fetch(url,{headers:{"Accept":"application/geo+json"}})
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(j){
+    var feats=(j&&j.features)||[];
+    var rank=function(e){ return /warning/i.test(e)?0:/watch/i.test(e)?1:2; };
+    nwsCache[c.id]=feats.map(function(f){return f.properties||{};})
+      .filter(function(a){return a.event;})
+      .sort(function(x,y){return rank(x.event)-rank(y.event);});
+  }).catch(function(){ nwsCache[c.id]=[]; })
+  .then(function(){ delete nwsInFlight[c.id]; if(selectedId===c.id) renderNws(c); });
+}
+
+/* ---------- NOAA tides (free CO-OPS predictions, coastal US only) ---------- */
+var TIDE_STATIONS=[
+ ["8516661","Bay Park, Hewlett Bay",40.6300,-73.6700],["8516501","Baldwin, Parsonage Cove",40.6333,-73.6167],
+ ["8516881","East Rockaway Inlet",40.5950,-73.7433],["8518750","The Battery, NY",40.7006,-74.0142],
+ ["8531680","Sandy Hook, NJ",40.4669,-74.0094],["8534720","Atlantic City, NJ",39.3550,-74.4183],
+ ["8443970","Boston, MA",42.3539,-71.0503],["8418150","Portland, ME",43.6567,-70.2467],
+ ["8467150","Bridgeport, CT",41.1756,-73.1819],["8516945","Kings Point, NY",40.8100,-73.7650],
+ ["8638610","Sewells Point, VA",36.9467,-76.3300],["8665530","Charleston, SC",32.7800,-79.9233],
+ ["8720030","Fernandina Beach, FL",30.6714,-81.4658],["8723170","Miami Beach, FL",25.7683,-80.1317],
+ ["8724580","Key West, FL",24.5508,-81.8081],["8726520","St. Petersburg, FL",27.7606,-82.6269],
+ ["8727520","Cedar Key, FL",29.1350,-83.0317],["8761724","Grand Isle, LA",29.2633,-89.9567],
+ ["8771450","Galveston Pier 21, TX",29.3100,-94.7933],["8775870","Bob Hall Pier, TX",27.5800,-97.2167],
+ ["9410170","San Diego, CA",32.7133,-117.1733],["9410660","Los Angeles, CA",33.7200,-118.2717],
+ ["9414290","San Francisco, CA",37.8063,-122.4659],["9439040","Astoria, OR",46.2073,-123.7683],
+ ["9447130","Seattle, WA",47.6026,-122.3393],["9455920","Anchorage, AK",61.2375,-149.8903],
+ ["1612340","Honolulu, HI",21.3067,-157.8667],["9755371","San Juan, PR",18.4589,-66.1164]];
+var tideCache={}, tideInFlight={};
+function tideStation(c){
+  if(!nwsIsUS(c)) return null;
+  var best=null,bd=1e9;
+  TIDE_STATIONS.forEach(function(st){
+    var dLat=(c.lat-st[2])*111, dLon=(c.lon-st[3])*111*Math.cos(c.lat*Math.PI/180);
+    var d=Math.sqrt(dLat*dLat+dLon*dLon);
+    if(d<bd){bd=d;best=st;}
+  });
+  return bd<=60?best:null; /* inland / no near station: hide */
+}
+function tideFmt(t){ /* "2027-01-01 14:54" station-local */
+  var h=+t.slice(11,13), m=t.slice(14,16), ap=h>=12?"PM":"AM"; h=h%12||12;
+  return h+":"+m+" "+ap;
+}
+function renderTide(c){ renderBadges(c); }
+function fetchTide(c){
+  var st=tideStation(c);
+  if(!st){ if(c) tideCache[c.id]=null; renderTide(c); return; }
+  if(tideInFlight[c.id]) return; tideInFlight[c.id]=true;
+  var d=new Date(), d2=new Date(Date.now()+2*864e5);
+  var f=function(x){return x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");};
+  var url="https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&format=json&interval=hilo&time_zone=lst_ldt&units=english&datum=MLLW&station="+st[0]+"&begin_date="+f(d)+"&end_date="+f(d2)+"&application=weather-app";
+  fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(j){
+    var preds=(j&&j.predictions)||[], now=new Date(), hi=null, lo=null;
+    preds.forEach(function(p){
+      var pt=new Date(p.t.replace(" ","T"));
+      if(pt>now){ if(p.type==="H"&&!hi)hi=p; if(p.type==="L"&&!lo)lo=p; }
+    });
+    tideCache[c.id]=hi?{high:hi,low:lo,station:st[1]}:null;
+  }).catch(function(){ tideCache[c.id]=null; })
+  .then(function(){ delete tideInFlight[c.id]; if(selectedId===c.id) renderTide(c); });
+}
 function fetchLive(c){
   if(!c || typeof c.lat !== "number" || liveInFlight[c.id]) return;
   liveInFlight[c.id] = true;
@@ -1727,7 +1941,7 @@ function setTempUnit(){
 }
 
 function showLoading(c){
-  umbrellaOn = false;
+  umbrellaOn = false; heavyWindGust = 0;
   $("cityName").textContent = c.name + (c.region && c.region !== c.name ? ", " + c.region : "");
   $("cityWhen").textContent = tr("moment");
   setTemp("…");
@@ -1742,7 +1956,7 @@ function showLoading(c){
   setSilhouette(c);
 }
 function showError(c){
-  umbrellaOn = false;
+  umbrellaOn = false; heavyWindGust = 0;
   $("cityName").textContent = c.name + (c.region && c.region !== c.name ? ", " + c.region : "");
   $("cityWhen").textContent = tr("couldntLoad");
   setTemp("");
@@ -1769,6 +1983,7 @@ function setSilhouette(c){
 
 function renderSelected(fetchIt){
   var c = findCity(selectedId);
+  openBadge = null; renderNws(c); fetchNws(c); renderTide(c); fetchTide(c);
   var hit = cache[c.id];
   var data = hit ? hit.data : savedData(c);
   if(data){ renderWeather(c, data); renderFavBar(); renderSaved(); }
@@ -1926,11 +2141,10 @@ function renderWeather(c, data){
     chip("chip-moon", chipIcon.moon, tr("moon"),
       m.name + " · " + Math.round(m.illum * 100) + "% " + tr("lit"));
 
+  heavyWindGust = cur.wind_gusts_10m || 0; renderNws(c);
   var ab = $("alertBox");
-  if(cur.wind_gusts_10m >= 40){
-    ab.hidden = false;
-    ab.innerHTML = chipIcon.warn + "<span>" + esc(tr("strongWind",{n:Math.round(cur.wind_gusts_10m)})) + "</span>";
-  } else if(cur.weather_code >= 95){
+  /* heavy wind is the 💨 badge now — no in-flow box, no layout shift */
+  if(cur.weather_code >= 95){
     ab.hidden = false;
     ab.innerHTML = chipIcon.warn + "<span>" + esc(tr("thunderOver",{name:c.name})) + "</span>";
   } else { ab.hidden = true; ab.innerHTML = ""; }
@@ -2862,6 +3076,8 @@ if(!reduced) requestAnimationFrame(frame); else frame();
     });
   });
 })();
+
+/* badges handle their own taps */
 </script>
 </body>
 </html>
